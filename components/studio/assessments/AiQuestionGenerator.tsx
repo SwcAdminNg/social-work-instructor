@@ -38,6 +38,7 @@ import {
   classifyAiError,
   draftIssues,
   draftToPayload,
+  DEFAULT_PROVIDER,
   providerLabel,
   toDraft,
   validateDocument,
@@ -88,7 +89,7 @@ export function AiQuestionGenerator({
   const [count, setCount] = useState(() => (drawCount ? Math.min(LIMITS.countMax, Math.max(10, drawCount * 2)) : 10));
   const [perQuestion, setPerQuestion] = useState(4);
   const [review, setReview] = useState(true);
-  const [provider, setProvider] = useState<AiProvider>("GEMINI");
+  const [provider, setProvider] = useState<AiProvider>(DEFAULT_PROVIDER);
   const [model, setModel] = useState("");
   const [advanced, setAdvanced] = useState(false);
 
@@ -432,7 +433,7 @@ export function AiQuestionGenerator({
                     icon={Sparkles}
                     options={PROVIDERS.map((p) => ({
                       value: p.value,
-                      label: p.value === "GEMINI" ? `${p.label} (default)` : p.label,
+                      label: p.value === DEFAULT_PROVIDER ? `${p.label} (default)` : p.label,
                       description: `Model: ${p.defaultModel}`,
                       icon: Sparkles,
                     }))}

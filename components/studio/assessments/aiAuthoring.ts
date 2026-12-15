@@ -4,10 +4,12 @@ import { ABORTED, ApiError, TIMED_OUT } from "@/lib/studio/api";
 import type { AiProvider, GeneratedQuestion, MultiAnswerMode, QuestionPayload } from "@/lib/studio/types";
 
 export const PROVIDERS: { value: AiProvider; label: string; defaultModel: string }[] = [
+  { value: "DEEPSEEK", label: "DeepSeek", defaultModel: "deepseek-flash" },
   { value: "GEMINI", label: "Google Gemini", defaultModel: "gemini-3.7-flash" },
   { value: "OPENAI", label: "OpenAI", defaultModel: "gpt-4o-mini" },
-  { value: "DEEPSEEK", label: "DeepSeek", defaultModel: "deepseek-v4-flash" },
 ];
+
+export const DEFAULT_PROVIDER: AiProvider = "DEEPSEEK";
 
 export function providerLabel(value?: string | null) {
   return PROVIDERS.find((p) => p.value === value)?.label ?? value ?? "";
