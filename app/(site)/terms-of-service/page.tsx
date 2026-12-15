@@ -3,16 +3,16 @@ import { TermsHero } from "@/components/terms/TermsHero";
 import { TermsContent } from "@/components/terms/TermsContent";
 import { JsonLd, pageJsonLd, pageMetadata } from "@/lib/site";
 
-const title = "Terms of Service | Social Work Nigeria Instructors";
+const title = "Terms and Conditions | Social Work Nigeria Instructors";
 const description =
-  "Terms of Service for the Social Work Consultancy Ltd (SWCL) learning and instructor platform.";
+  "The terms that apply to the Social Work Consultancy Ltd learning platform, including refunds, acceptable use and academic integrity.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/terms-of-service" });
 
 export default function TermsOfServicePage() {
   return (
     <>
-      <JsonLd data={pageJsonLd({ path: "/terms-of-service", name: title, description, crumbs: [{ name: "Terms of Service", path: "/terms-of-service" }] })} />
+      <JsonLd data={pageJsonLd({ path: "/terms-of-service", name: title, description, crumbs: [{ name: "Terms and Conditions", path: "/terms-of-service" }] })} />
       <TermsHero />
       <TermsContent />
     </>

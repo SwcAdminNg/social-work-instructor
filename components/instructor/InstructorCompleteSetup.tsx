@@ -416,6 +416,26 @@ export default function InstructorCompleteSetup() {
       </form>
 
       <p className="mt-6 text-center text-[0.85rem] text-gray-500 dark:text-gray-400">
+        By setting up your account, you agree to our{" "}
+        <Link
+          href="/terms-of-service"
+          target="_blank"
+          className="font-semibold text-[#2D6A4F] underline underline-offset-2 hover:no-underline dark:text-[#52b788]"
+        >
+          Terms and Conditions
+        </Link>
+        . Our{" "}
+        <Link
+          href="/privacy-policy"
+          target="_blank"
+          className="font-semibold text-[#2D6A4F] underline underline-offset-2 hover:no-underline dark:text-[#52b788]"
+        >
+          Privacy Policy
+        </Link>{" "}
+        explains how we use your personal data.
+      </p>
+
+      <p className="mt-6 text-center text-[0.85rem] text-gray-500 dark:text-gray-400">
         Link expired or already used? Contact support for a new one.
       </p>
 

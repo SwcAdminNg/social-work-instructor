@@ -272,7 +272,7 @@ export default function Login({ statsData }: { statsData?: any }) {
       <p className="mt-6 border-t border-swc-line pt-5 text-center text-[0.8rem] leading-relaxed text-swc-ink-3">
         By signing in, you agree to our{" "}
         <Link href="/terms-of-service" className={authLink}>
-          Terms of Service
+          Terms and Conditions
         </Link>{" "}
         and{" "}
         <Link href="/privacy-policy" className={authLink}>

@@ -1,6 +1,6 @@
 import { CalendarDays } from "lucide-react";
 import type { ReactNode } from "react";
-import { PageHero, cx } from "@/components/swcl/ui";
+import { PageHero } from "@/components/swcl/ui";
 
 /** Compact text-only hero for the legal pages. */
 export function LegalHero({ id, title, lead, updated }: { id: string; title: string; lead: string; updated: string }) {
@@ -28,7 +28,7 @@ export function LegalBody({
     <div className="swc-section bg-swc-white">
       <div className="swc-wrap grid gap-12 min-[1001px]:grid-cols-[240px_minmax(0,760px)] min-[1001px]:justify-between">
         <nav aria-label={label} className="hidden min-[1001px]:block">
-          <div className="sticky top-28">
+          <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#8aa39a_transparent]">
             <p className="swc-eyebrow">{label}</p>
             <ol className="m-0 mt-4 list-none border-l border-swc-line p-0">
               {sections.map((s) => (
@@ -52,7 +52,7 @@ export function LegalBody({
 
 export function LegalSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={`${id}-title`} id={id} className="border-t border-swc-line py-10 first:border-t-0 first:pt-0 last:pb-0">
+    <section aria-labelledby={`${id}-title`} id={id} className="scroll-mt-28 border-t border-swc-line py-10 first:border-t-0 first:pt-0 last:pb-0">
       <h2 id={`${id}-title`} className="swc-h3 text-swc-ink">
         {title}
       </h2>
@@ -60,9 +60,3 @@ export function LegalSection({ id, title, children }: { id: string; title: strin
     </section>
   );
 }
-
-export function LegalList({ children, className }: { children: ReactNode; className?: string }) {
-  return <ul className={cx("m-0 flex list-disc flex-col gap-2.5 pl-5 marker:text-swc-label", className)}>{children}</ul>;
-}
-
-export const legalLink = "font-semibold text-swc-label underline underline-offset-4 hover:text-swc-ink";

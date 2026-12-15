@@ -5,7 +5,7 @@ import { JsonLd, pageJsonLd, pageMetadata } from "@/lib/site";
 
 const title = "Privacy Policy | Social Work Nigeria Instructors";
 const description =
-  "Privacy Policy, Terms of Use and Safeguarding Statement for Social Work Consultancy Ltd.";
+  "How Social Work Consultancy Ltd collects, uses, shares and protects your personal data, and the rights you have.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/privacy-policy" });
 

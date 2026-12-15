@@ -85,7 +85,7 @@ export default function SiteFooter() {
             </li>
             <li>
               <Link href="/terms-of-service" className="text-swc-ink-3 no-underline hover:text-swc-ink hover:underline">
-                Terms of Service
+                Terms and Conditions
               </Link>
             </li>
             <li>

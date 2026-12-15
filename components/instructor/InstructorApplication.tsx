@@ -276,7 +276,15 @@ export default function InstructorApplication() {
         </button>
 
         <p className="m-0 text-[0.84rem] leading-[1.5] text-swc-ink-3">
-          Submitting an expression of interest does not guarantee selection or a commission.
+          Submitting an expression of interest does not guarantee selection or a commission. Please read our{" "}
+          <Link href="/terms-of-service" target="_blank" className={authLink}>
+            Terms and Conditions
+          </Link>{" "}
+          and our{" "}
+          <Link href="/privacy-policy" target="_blank" className={authLink}>
+            Privacy Policy
+          </Link>
+          , which explains how we use the details and CV you send.
         </p>
       </form>
 

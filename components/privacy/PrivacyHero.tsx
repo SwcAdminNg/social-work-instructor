@@ -1,12 +1,13 @@
 import { LegalHero } from "@/components/legal/LegalLayout";
+import { privacyPolicy } from "@/lib/legal/privacy";
 
 export function PrivacyHero() {
   return (
     <LegalHero
       id="privacy-heading"
       title="Privacy Policy"
-      lead="How we collect, use and protect your information, together with our terms of use and safeguarding statement."
-      updated="9 July 2026"
+      lead="What personal data we collect through our websites, why we collect it, how we protect it and the rights you have."
+      updated={privacyPolicy.updated}
     />
   );
 }

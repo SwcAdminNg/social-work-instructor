@@ -449,7 +449,7 @@ export default function SignUp({ statsData }: { statsData?: any }) {
           href="/terms-of-service"
           className="underline hover:text-[#2D6A4F] dark:hover:text-[#52b788] transition-colors duration-150"
         >
-          Terms of Service
+          Terms and Conditions
         </Link>{" "}
         and{" "}
         <Link
