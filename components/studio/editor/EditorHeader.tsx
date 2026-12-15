@@ -11,6 +11,7 @@ import {
   Clock3,
   EyeOff,
   History,
+  Hourglass,
   ImagePlus,
   MonitorPlay,
   MoreHorizontal,
@@ -22,7 +23,7 @@ import {
 } from "lucide-react";
 import { Badge, Button, cn } from "@/components/ui/primitives";
 import { ConfirmDialog, Menu, type MenuItem } from "@/components/ui/overlays";
-import { LifecycleBadge, RevisionStatusBadge, VersionBadge } from "@/components/studio/StatusBadges";
+import { ComingSoonBadge, LifecycleBadge, RevisionStatusBadge, VersionBadge } from "@/components/studio/StatusBadges";
 import { LearnerPreviewSheet } from "@/components/studio/review/LearnerPreviewSheet";
 import { SubmitForReviewDialog } from "@/components/studio/review/SubmitForReviewDialog";
 import { studioApi } from "@/lib/studio/api";
@@ -40,6 +41,7 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
   const [previewOpen, setPreviewOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmPublish, setConfirmPublish] = useState(false);
+  const [confirmSoon, setConfirmSoon] = useState(false);
 
   if (!course) return null;
 
@@ -50,6 +52,10 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
   const returned = revision?.status === "RETURNED_FOR_REVISION";
   const editableDraft = lifecycle !== "ARCHIVED" && (revision ? revision.is_editable !== false && !inReview : lifecycle === "DRAFT");
   const published = !!course.is_published;
+  const comingSoon = !!course.is_coming_soon;
+  const soonLabel = comingSoon ? "Remove Coming Soon" : "Show as Coming Soon";
+  // Unfinished courses get a visible button; a live course only needs it now and then, so it's in the menu.
+  const showSoonButton = lifecycle !== "ARCHIVED" && (!published || comingSoon);
 
   let primary: React.ReactNode = null;
   if (governanceEnabled) {
@@ -93,6 +99,8 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
   const menuItems: MenuItem[] = [
     { label: "Reload course", icon: RefreshCw, onSelect: () => void queryClient.invalidateQueries({ queryKey: ["studio", "course", courseId] }) },
   ];
+  if (lifecycle !== "ARCHIVED" && !showSoonButton)
+    menuItems.push({ label: soonLabel, icon: Hourglass, onSelect: () => setConfirmSoon(true) });
   if (governanceEnabled) menuItems.push({ label: "Review & history", icon: History, onSelect: () => onGoToTab("review") });
   if (lifecycle === "DRAFT") menuItems.push("separator", { label: "Delete course", icon: Trash2, danger: true, onSelect: () => setConfirmDelete(true) });
 
@@ -105,7 +113,7 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
         <ArrowLeft className="h-4 w-4" /> My courses
       </Link>
 
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex min-w-0 items-center gap-4">
           <button
             type="button"
@@ -126,6 +134,7 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
               <LifecycleBadge lifecycle={lifecycle} size="xs" />
+              {comingSoon && <ComingSoonBadge size="xs" />}
               {currentLabel && <VersionBadge label={currentLabel} size="xs" />}
               {governanceEnabled && revision && revision.status !== "DRAFT" && <RevisionStatusBadge status={revision.status} size="xs" />}
               {governanceEnabled && revision?.status === "DRAFT" && lifecycle === "PUBLISHED" && (
@@ -167,6 +176,11 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
           <Button variant="outline" icon={MonitorPlay} onClick={() => setPreviewOpen(true)}>
             Preview as learner
           </Button>
+          {showSoonButton && (
+            <Button variant="outline" icon={Hourglass} onClick={() => setConfirmSoon(true)}>
+              {soonLabel}
+            </Button>
+          )}
           {primary}
           <Menu trigger={<Button variant="ghost" iconOnly icon={MoreHorizontal} aria-label="More course actions" />} items={menuItems} />
         </div>
@@ -197,6 +211,33 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
           if (!ok) throw new Error("failed");
           void queryClient.invalidateQueries({ queryKey: ["studio", "courses"] });
           router.replace("/dashboard/courses");
+        }}
+      />
+
+      <ConfirmDialog
+        open={confirmSoon}
+        onOpenChange={setConfirmSoon}
+        tone={comingSoon || published ? "warning" : "brand"}
+        title={comingSoon ? "Remove the Coming Soon label?" : "Show this course as Coming Soon?"}
+        description={
+          comingSoon
+            ? published
+              ? "The course opens again: learners can enrol in it straight away."
+              : "The course disappears from the site until you publish it or show it as Coming Soon again."
+            : published
+              ? "It stays in the catalogue, but nobody new can enrol or pay and its lessons are hidden. Learners who already have it keep their access."
+              : "Everyone will see its title, description and cover image in the catalogue with a Coming Soon label. Lessons stay hidden and nobody can enrol or pay. The label goes away when you publish."
+        }
+        confirmLabel={comingSoon ? "Remove label" : "Show as Coming Soon"}
+        onConfirm={async () => {
+          const ok = await run(
+            async () => {
+              await studioApi.setComingSoon(courseId, !comingSoon);
+              return true;
+            },
+            { success: comingSoon ? "Coming Soon label removed" : "Course is now shown as Coming Soon" },
+          );
+          if (!ok) throw new Error("failed");
         }}
       />
 

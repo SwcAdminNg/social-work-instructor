@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { Clock3, ExternalLink, MoreHorizontal, PencilLine, Star, Trash2 } from "lucide-react";
 import { Badge, Skeleton, cn } from "@/components/ui/primitives";
 import { Menu, type MenuItem } from "@/components/ui/overlays";
-import { LifecycleBadge, VersionBadge } from "@/components/studio/StatusBadges";
+import { ComingSoonBadge, LifecycleBadge, VersionBadge } from "@/components/studio/StatusBadges";
 import { CATEGORY_LABELS, LEVEL_LABELS, formatMinutes, formatMoney } from "@/lib/studio/labels";
 import type { ManagedCourse } from "@/lib/studio/types";
 import { CourseCover } from "./CourseCover";
@@ -53,7 +53,7 @@ export function CourseCard({ course, view, governanceEnabled, knownRevision, onD
   const items: MenuItem[] = [
     { label: "Open editor", icon: PencilLine, onSelect: () => router.push(href) },
   ];
-  if (lifecycle === "PUBLISHED" && course.slug) {
+  if ((lifecycle === "PUBLISHED" || course.is_coming_soon) && course.slug) {
     items.push({
       label: "Preview on site",
       icon: ExternalLink,
@@ -85,6 +85,7 @@ export function CourseCard({ course, view, governanceEnabled, knownRevision, onD
   const badges = (
     <div className="flex flex-wrap items-center gap-1.5">
       <LifecycleBadge lifecycle={lifecycle} size="xs" />
+      {course.is_coming_soon && <ComingSoonBadge size="xs" />}
       <VersionBadge label={course.current_version_label} size="xs" />
       {loading ? (
         <Skeleton className="h-5 w-20 rounded-full" />
