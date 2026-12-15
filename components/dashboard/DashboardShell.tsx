@@ -14,16 +14,16 @@ import { canShowNavItem, dashboardTabs, isNavItemActive } from "./nav-items";
 
 function ProfilePhotoBanner() {
   return (
-    <div className="lms-rise mx-auto mb-6 flex w-full max-w-[1500px] flex-col gap-4 rounded-[24px] bg-clay-wash p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--sw-clay)_30%,transparent)] sm:flex-row sm:items-center sm:justify-between sm:p-5">
-      <div className="flex items-start gap-3.5">
-        <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-clay text-white">
-          <Camera className="h-5 w-5" />
+    <div className="lms-rise mx-auto mb-6 flex w-full max-w-[1500px] items-center justify-between gap-3 rounded-[20px] bg-clay-wash p-2.5 pl-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--sw-clay)_30%,transparent)] sm:gap-4 sm:rounded-[24px] sm:p-5">
+      <div className="flex min-w-0 items-center gap-2.5 sm:items-start sm:gap-3.5">
+        <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-clay text-white sm:h-11 sm:w-11">
+          <Camera className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
         </span>
-        <div>
-          <p className="m-0 text-[0.95rem] font-semibold text-ink">
+        <div className="min-w-0">
+          <p className="m-0 text-[0.88rem] font-semibold leading-snug text-ink sm:text-[0.95rem]">
             Add a professional profile photo
           </p>
-          <p className="m-0 mt-1 max-w-3xl text-sm leading-relaxed text-ink-2">
+          <p className="m-0 mt-1 hidden max-w-3xl text-sm leading-relaxed text-ink-2 sm:block">
             Your photo helps learners, fellow instructors and community members
             recognise you across discussions and profile reviews.
           </p>
@@ -31,7 +31,7 @@ function ProfilePhotoBanner() {
       </div>
       <Link
         href="/dashboard/settings?profile_photo=instructor"
-        className="lms-btn flex-none self-start sm:self-auto"
+        className="lms-btn flex-none max-sm:px-4"
       >
         Add photo
       </Link>

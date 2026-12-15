@@ -339,7 +339,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       {...aria}
       className={cn(
         "group flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-line bg-card pl-3 text-left text-ink outline-none transition hover:border-slate-300 focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 aria-expanded:border-brand-400 aria-expanded:ring-4 aria-expanded:ring-brand-400/15 dark:hover:border-white/20 dark:disabled:bg-white/[0.03]",
-        size === "sm" ? "h-9 text-[13px]" : "h-10 text-sm",
+        size === "sm" ? "h-9 text-[13px]" : "h-11 text-sm",
         canClear ? "pr-14" : "pr-9",
         invalid && "border-rose-400",
       )}

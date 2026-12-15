@@ -63,7 +63,7 @@ function GuestLecturers({ section, readOnly }: { section: Section; readOnly: boo
       <button
         type="button"
         onClick={() => setAdding(true)}
-        className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/6 dark:hover:text-slate-300"
+        className="-ml-2 inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/6 dark:hover:text-slate-300"
       >
         <UserPlus className="h-3.5 w-3.5" /> Add guest lecturer
       </button>
@@ -86,7 +86,7 @@ function GuestLecturers({ section, readOnly }: { section: Section; readOnly: boo
               disabled={busy}
               aria-label={`Remove ${g.name}`}
               onClick={() => save(guests.filter((x) => x.name !== g.name).map((x) => x.name))}
-              className="-mr-1 cursor-pointer rounded-full p-0.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+              className="-mr-1 cursor-pointer rounded-full p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
             >
               <X className="h-3 w-3" />
             </button>
@@ -113,14 +113,14 @@ function GuestLecturers({ section, readOnly }: { section: Section; readOnly: boo
             }}
             placeholder="Full name, then Enter"
             aria-label="Guest lecturer name"
-            className="h-6 w-44 rounded-full border border-brand-300 bg-card px-2.5 text-xs outline-none ring-4 ring-brand-400/15 dark:border-brand-400/60 dark:text-white"
+            className="h-8 w-44 max-w-full rounded-full border border-brand-300 bg-card px-2.5 text-xs outline-none ring-4 ring-brand-400/15 dark:border-brand-400/60 dark:text-white"
           />
         ) : (
           <button
             type="button"
             onClick={() => setAdding(true)}
             aria-label="Add guest lecturer"
-            className="grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-dashed border-slate-300 text-slate-400 transition hover:border-brand-400 hover:text-brand-600 dark:border-ink-line dark:hover:text-brand-300"
+            className="grid h-8 w-8 cursor-pointer place-items-center rounded-full border border-dashed border-slate-300 text-slate-400 transition hover:border-brand-400 hover:text-brand-600 dark:border-ink-line dark:hover:text-brand-300"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -223,7 +223,7 @@ export function SectionCard({
               value={section.title}
               disabled={readOnly}
               ariaLabel="Module title"
-              className="font-display text-[15px] font-bold tracking-tight text-ink"
+              className="min-h-8 font-display text-[15px] font-bold tracking-tight text-ink [&>span]:line-clamp-2 [&>span]:whitespace-normal"
               onSave={(title) => run(() => studioApi.updateSection(courseId, section.id, { title }), { success: "Module renamed" })}
             />
           </div>
@@ -235,7 +235,7 @@ export function SectionCard({
         </div>
         {!readOnly && (
           <div className="flex flex-shrink-0 items-center gap-1">
-            <Button variant="ghost" size="sm" icon={Plus} onClick={onAddItem} className="hidden sm:inline-flex">
+            <Button variant="ghost" size="sm" icon={Plus} onClick={onAddItem} className="max-sm:hidden">
               Add item
             </Button>
             <Menu

@@ -316,7 +316,7 @@ export function CertificateTab() {
         </Card>
       </div>
 
-      <div className="lg:sticky lg:top-6">
+      <div className="lg:sticky lg:top-24">
         <CertificatePreview title={course?.title ?? ""} enabled={enabled} passMark={mark} />
         <p className="mt-3 text-center text-xs text-slate-400">Illustration — the final design is set by the platform.</p>
       </div>

@@ -284,13 +284,13 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setSearchInput("")}
-                className="absolute inset-y-0 right-2 my-auto grid h-6 w-6 cursor-pointer place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+                className="absolute inset-y-0 right-1.5 my-auto grid h-8 w-8 cursor-pointer place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <div className="grid gap-2 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center">
             <Select
               aria-label="Filter by category"
               value={category}
@@ -311,11 +311,12 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
               icon={BarChart3}
               options={[{ value: "", label: "All levels" }, ...(Object.keys(LEVEL_LABELS) as CourseLevel[]).map((k) => ({ value: k, label: LEVEL_LABELS[k] }))]}
             />
+            <div className="flex gap-2 min-[360px]:col-span-2 sm:contents">
             <Select
               aria-label="Sort courses"
               value={sort}
               onChange={(value) => setSort(value as SortKey)}
-              className="sm:w-48"
+              className="min-w-0 flex-1 sm:w-48 sm:flex-none"
               options={[
                 { value: "recent", label: "Recently created", icon: Clock3 },
                 { value: "title", label: "Title A–Z", icon: ArrowDownAZ },
@@ -323,7 +324,7 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
             />
             <Segmented
               size="md"
-              className="justify-self-start"
+              className="flex-none"
               value={view}
               onChange={storeView}
               options={[
@@ -331,6 +332,7 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
                 { key: "list", label: <span className="sr-only">List view</span>, icon: List },
               ]}
             />
+            </div>
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">

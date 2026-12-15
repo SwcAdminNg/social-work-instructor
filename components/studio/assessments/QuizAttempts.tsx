@@ -103,7 +103,7 @@ export function QuizAttempts({
       <div>
         <Link
           href="/dashboard/assessments"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 no-underline hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+          className="-my-1 inline-flex min-h-9 w-fit items-center gap-1.5 text-sm font-semibold text-slate-500 no-underline hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
         >
           <ArrowLeft className="h-4 w-4" />
           Assessments
@@ -222,9 +222,9 @@ function AttemptCard({ attempt }: { attempt: QuizAttemptReview }) {
           className="flex w-full cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3.5 text-left sm:px-5"
         >
           <Avatar name={attempt.user_full_name} size="sm" />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate font-semibold text-ink">{attempt.user_full_name}</span>
-            <span className="block truncate text-xs text-ink-3">
+          <span className="min-w-0 flex-1 max-sm:basis-[calc(100%-4rem)]">
+            <span className="block font-semibold text-ink [overflow-wrap:anywhere]">{attempt.user_full_name}</span>
+            <span className="mt-0.5 block text-xs leading-5 text-ink-3 [overflow-wrap:anywhere]">
               {attempt.user_email} · Attempt {attempt.attempt_number}
               {when ? ` · ${formatDateTime(when)}` : ""}
             </span>

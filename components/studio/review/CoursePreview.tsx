@@ -213,7 +213,7 @@ export function CoursePreview({ sections, course, fallbackTitle, loading, error,
 
       {/* Outcomes + requirements */}
       {(!!course?.what_you_will_learn?.length || !!course?.requirements?.length || !!course?.material_includes?.length || course?.prerequisite) && (
-        <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           {!!course?.what_you_will_learn?.length && (
             <section className="rounded-2xl border border-line bg-card p-5">
               <h3 className="font-display text-base font-bold text-ink">What you&apos;ll learn</h3>
@@ -371,12 +371,12 @@ function LessonRow({ item, revisionId }: { item: PreviewItem; revisionId?: strin
 
   return (
     <li>
-      <div className="flex items-start gap-3 px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-start gap-x-3 gap-y-2 px-4 py-3 sm:flex-nowrap sm:px-5">
         <span className="mt-0.5 grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-400/10 dark:text-brand-300">
           <Icon className="h-4 w-4" strokeWidth={1.9} />
         </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium text-ink">{item.link?.label || item.title || "Untitled lesson"}</p>
+        <div className="min-w-0 flex-1 max-sm:basis-[calc(100%-3rem)]">
+          <p className="text-sm font-medium text-ink [overflow-wrap:anywhere]">{item.link?.label || item.title || "Untitled lesson"}</p>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-3">
             <span>{typeLabel}</span>
             {mins > 0 && type !== "LIVE_SESSION" && <span>· {formatMinutes(mins)}</span>}
@@ -388,7 +388,7 @@ function LessonRow({ item, revisionId }: { item: PreviewItem; revisionId?: strin
             )}
           </div>
         </div>
-        <div className="flex flex-shrink-0 items-center gap-1.5">
+        <div className="flex flex-shrink-0 items-center gap-1.5 empty:hidden max-sm:pl-11">
           {item.is_preview && (
             <Badge size="xs" tone="warning" icon={Eye}>
               Free preview
@@ -405,7 +405,7 @@ function LessonRow({ item, revisionId }: { item: PreviewItem; revisionId?: strin
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open link"
-              className="grid h-7 w-7 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/8"
+              className="grid h-9 w-9 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/8"
             >
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
@@ -416,7 +416,7 @@ function LessonRow({ item, revisionId }: { item: PreviewItem; revisionId?: strin
               onClick={() => setExpanded((v) => !v)}
               aria-expanded={expanded}
               aria-label={expanded ? "Hide details" : "Show details"}
-              className="grid h-7 w-7 cursor-pointer place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/8"
+              className="grid h-9 w-9 cursor-pointer place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/8"
             >
               <ChevronDown className={cn("h-4 w-4 transition-transform", expanded && "rotate-180")} />
             </button>

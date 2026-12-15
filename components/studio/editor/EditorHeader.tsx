@@ -108,7 +108,7 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
     <header className="flex flex-col gap-4">
       <Link
         href="/dashboard/courses"
-        className="inline-flex w-fit items-center gap-1.5 rounded-md text-[13px] font-semibold text-slate-500 no-underline transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+        className="-my-1 inline-flex min-h-9 w-fit items-center gap-1.5 rounded-md text-[13px] font-semibold text-slate-500 no-underline transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
       >
         <ArrowLeft className="h-4 w-4" /> My courses
       </Link>

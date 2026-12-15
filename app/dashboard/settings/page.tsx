@@ -1,5 +1,5 @@
 import { ProfileSettings } from "@/components/dashboard/ProfileSettings";
-import { PasskeySettings } from "@/components/dashboard/PasskeySettings";
+import { PageHeader } from "@/components/ui/primitives";
 
 export const metadata = {
   title: "Profile Settings | Social Work Nigeria Instructor",
@@ -8,12 +8,9 @@ export const metadata = {
 
 export default function SettingsPage() {
   return (
-    <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 pb-12">
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6">
+      <PageHeader eyebrow="Account" title="Settings" description="Keep your profile, documents and sign-in methods up to date." />
       <ProfileSettings />
-      <div className="flex flex-col gap-8">
-        <p className="m-0 -mb-4 px-1 text-[1.25rem] font-bold tracking-[-0.02em] text-ink">Sign-In &amp; Security</p>
-        <PasskeySettings />
-      </div>
     </div>
   );
 }

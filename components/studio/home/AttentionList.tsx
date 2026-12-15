@@ -75,8 +75,8 @@ export function AttentionList({
                       {item.eyebrow}
                       {item.meta && <span className="text-ink-3">· {item.meta}</span>}
                     </span>
-                    <span className="mt-0.5 block truncate text-[0.95rem] font-semibold text-ink">{item.title}</span>
-                    {item.description && <span className="mt-0.5 block truncate text-[0.84rem] text-ink-2">{item.description}</span>}
+                    <span className="mt-0.5 line-clamp-2 text-[0.95rem] leading-snug font-semibold text-ink">{item.title}</span>
+                    {item.description && <span className="mt-0.5 line-clamp-2 text-[0.84rem] leading-snug text-ink-2">{item.description}</span>}
                   </span>
                   <span className="flex flex-none items-center gap-0.5 text-[0.88rem] font-semibold text-accent">
                     <span className="hidden sm:inline">{item.cta}</span>

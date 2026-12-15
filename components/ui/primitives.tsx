@@ -32,7 +32,7 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  xs: "h-7 gap-1 px-2.5 text-xs",
+  xs: "h-8 gap-1 px-2.5 text-xs max-sm:h-9 max-sm:px-3",
   sm: "h-9 gap-1.5 px-3.5 text-[13px]",
   md: "h-11 gap-2 px-5 text-sm",
   lg: "h-12 gap-2 px-6 text-[15px]",
@@ -523,7 +523,7 @@ export function Segmented<K extends string>({
   className?: string;
 }) {
   return (
-    <div className={cn("lms-segmented lms-scroll-x", className)}>
+    <div className={cn("lms-segmented lms-scroll-x max-w-full overflow-x-auto", className)}>
       {options.map((o) => {
         const active = o.key === value;
         const Icon = o.icon;
@@ -751,7 +751,7 @@ export function Meta({ label, children, className }: { label: React.ReactNode; c
   return (
     <div className={cn("min-w-0", className)}>
       <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-ink-3">{label}</p>
-      <div className="mt-1 truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{children}</div>
+      <div className="mt-1 text-sm font-semibold text-slate-800 [overflow-wrap:anywhere] dark:text-slate-100">{children}</div>
     </div>
   );
 }

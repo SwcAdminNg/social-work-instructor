@@ -258,7 +258,7 @@ export default function HowItWorks() {
             <SectionIntro id="teaching-heading" eyebrow="Part four" title="Teaching once you are live" />
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Button href="/register">Express Interest</Button>
-              <Link href="/faq" className="font-semibold text-swc-label underline underline-offset-4">
+              <Link href="/faq" className="inline-flex min-h-9 items-center font-semibold text-swc-label underline underline-offset-4">
                 Questions? Read the FAQ
               </Link>
             </div>

@@ -281,7 +281,7 @@ export function DatePicker({
         disabled={disabled}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className={cn(TRIGGER, "h-10 pl-3", clearable && parsed && !disabled ? "pr-10" : "pr-3", invalid && "border-rose-400 dark:border-rose-500/60")}
+        className={cn(TRIGGER, "h-11 pl-3", clearable && parsed && !disabled ? "pr-10" : "pr-3", invalid && "border-rose-400 dark:border-rose-500/60")}
       >
         <CalendarDays className="h-4 w-4 flex-shrink-0 text-slate-400" />
         <span className={cn("min-w-0 truncate", parsed ? "font-medium text-ink" : "text-slate-400")}>

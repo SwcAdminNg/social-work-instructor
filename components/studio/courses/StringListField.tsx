@@ -109,7 +109,7 @@ export function StringListField({
                   remove(i);
                 }
               }}
-              className="h-10 min-w-0 flex-1 rounded-lg border border-line bg-card px-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 dark:placeholder:text-slate-500"
+              className="h-11 min-w-0 flex-1 rounded-[14px] border border-line bg-card px-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 dark:placeholder:text-slate-500"
             />
             <div className="flex flex-shrink-0 items-center opacity-100 transition sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
               <Button
@@ -120,7 +120,7 @@ export function StringListField({
                 aria-label="Move up"
                 disabled={disabled || i === 0}
                 onClick={() => move(i, -1)}
-                className="hidden sm:inline-flex"
+                className="max-sm:hidden"
               />
               <Button
                 variant="ghost"
@@ -130,7 +130,7 @@ export function StringListField({
                 aria-label="Move down"
                 disabled={disabled || i === rows.length - 1}
                 onClick={() => move(i, 1)}
-                className="hidden sm:inline-flex"
+                className="max-sm:hidden"
               />
               <Button
                 variant="ghost"

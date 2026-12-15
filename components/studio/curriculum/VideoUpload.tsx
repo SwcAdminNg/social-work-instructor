@@ -23,7 +23,7 @@ export function UploadProgressCard({ upload, onCancel, onRetry }: { upload: Uplo
           {failed ? <AlertTriangle className="h-5 w-5" /> : <Loader2 className="h-5 w-5 animate-spin" />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-ink">{upload.fileName}</p>
+          <p className="line-clamp-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{upload.fileName}</p>
           <p className="text-xs text-ink-3">
             {failed
               ? upload.error ?? "Upload failed"

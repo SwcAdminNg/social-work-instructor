@@ -45,10 +45,10 @@ export default function SiteFooter() {
         {columns.map((col) => (
           <nav key={col.label} aria-label={col.label}>
             <ColumnLabel>{col.label}</ColumnLabel>
-            <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+            <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
               {col.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-[0.92rem] text-swc-ink-2 no-underline hover:text-swc-ink hover:underline">
+                  <Link href={link.href} className="inline-flex min-h-9 items-center text-[0.92rem] text-swc-ink-2 no-underline hover:text-swc-ink hover:underline">
                     {link.label}
                   </Link>
                 </li>
@@ -59,14 +59,14 @@ export default function SiteFooter() {
 
         <div>
           <ColumnLabel>Contact</ColumnLabel>
-          <address className="flex flex-col gap-2.5 text-[0.92rem] not-italic text-swc-ink-2">
-            <span>Flat C3, Okonkwo Estate, Jos, Plateau State.</span>
-            <a href="tel:+2348034471063" className="text-swc-ink-2 no-underline hover:text-swc-ink hover:underline">
+          <address className="flex flex-col gap-0.5 text-[0.92rem] not-italic text-swc-ink-2">
+            <span className="py-1.5">Flat C3, Okonkwo Estate, Jos, Plateau State.</span>
+            <a href="tel:+2348034471063" className="inline-flex min-h-9 items-center text-swc-ink-2 no-underline hover:text-swc-ink hover:underline">
               +234 803 447 1063
             </a>
             <a
               href="mailto:support@socialworknigeria.org"
-              className="break-words text-swc-ink-2 no-underline hover:text-swc-ink hover:underline"
+              className="inline-flex min-h-9 items-center text-swc-ink-2 [overflow-wrap:anywhere] no-underline hover:text-swc-ink hover:underline"
             >
               support@socialworknigeria.org
             </a>
@@ -79,17 +79,17 @@ export default function SiteFooter() {
           <p className="m-0">© {new Date().getFullYear()} Social Work Consultancy Ltd. All Rights Reserved.</p>
           <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0">
             <li>
-              <Link href="/privacy-policy" className="text-swc-ink-3 no-underline hover:text-swc-ink hover:underline">
+              <Link href="/privacy-policy" className="inline-flex min-h-8 items-center text-swc-ink-3 no-underline hover:text-swc-ink hover:underline">
                 Privacy Policy
               </Link>
             </li>
             <li>
-              <Link href="/terms-of-service" className="text-swc-ink-3 no-underline hover:text-swc-ink hover:underline">
+              <Link href="/terms-of-service" className="inline-flex min-h-8 items-center text-swc-ink-3 no-underline hover:text-swc-ink hover:underline">
                 Terms and Conditions
               </Link>
             </li>
             <li>
-              <Link href="/register" className="text-swc-ink-3 no-underline hover:text-swc-ink hover:underline">
+              <Link href="/register" className="inline-flex min-h-8 items-center text-swc-ink-3 no-underline hover:text-swc-ink hover:underline">
                 Instructor opportunities
               </Link>
             </li>

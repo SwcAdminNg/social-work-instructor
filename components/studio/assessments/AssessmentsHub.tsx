@@ -232,7 +232,7 @@ export function AssessmentsHub({
               />
             ) : (
               <Card padded={false} className="overflow-hidden">
-                <div className="flex flex-col gap-3 border-b border-line p-4 lg:flex-row lg:items-center">
+                <div className="flex flex-col gap-3 border-b border-line p-4 xl:flex-row xl:items-center">
                   <div className="-mx-1 overflow-x-auto px-1">
                     <Segmented<TypeFilter>
                       value={type}
@@ -245,13 +245,13 @@ export function AssessmentsHub({
                       ]}
                     />
                   </div>
-                  <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center lg:justify-end">
+                  <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center xl:justify-end">
                     <button
                       type="button"
                       aria-pressed={finalOnly}
                       onClick={() => setFinalOnly((v) => !v)}
                       className={cn(
-                        "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition",
+                        "inline-flex h-11 flex-none cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[14px] border px-3.5 text-[13px] font-semibold transition",
                         finalOnly
                           ? "border-violet-300 bg-violet-50 text-violet-700 dark:border-violet-400/40 dark:bg-violet-500/12 dark:text-violet-300"
                           : "border-line bg-card text-slate-600 hover:bg-slate-50 dark:text-slate-300",
@@ -264,7 +264,7 @@ export function AssessmentsHub({
                       aria-label="Filter by course"
                       value={courseId}
                       onChange={setCourseId}
-                      className="sm:w-56"
+                      className="min-w-0 sm:flex-1 xl:w-56 xl:flex-none"
                       icon={BookOpen}
                       searchPlaceholder="Search courses…"
                       menuWidth="auto"
@@ -273,7 +273,7 @@ export function AssessmentsHub({
                         ...coursesWithAssessments.map(([id, title]) => ({ value: id, label: title || "Untitled course" })),
                       ]}
                     />
-                    <div className="sm:w-64">
+                    <div className="min-w-0 sm:flex-1 xl:w-64 xl:flex-none">
                       <Input
                         aria-label="Search assessments"
                         placeholder="Search assessments…"
@@ -335,7 +335,7 @@ function AssessmentRow({ row: r, canMark }: { row: Row; canMark: boolean }) {
         </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
-            <p className="truncate font-semibold text-ink">{r.item.title}</p>
+            <p className="min-w-0 font-semibold text-ink [overflow-wrap:anywhere]">{r.item.title}</p>
             <Badge size="xs" tone={r.type === "QUIZ" ? "info" : r.type === "ESSAY" ? "warning" : "violet"}>
               {ASSESSMENT_TYPE_LABELS[r.type]}
             </Badge>
@@ -356,9 +356,9 @@ function AssessmentRow({ row: r, canMark }: { row: Row; canMark: boolean }) {
             )}
           </div>
           <p className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs text-ink-3">
-            <span className="truncate">{r.courseTitle}</span>
+            <span className="line-clamp-2 min-w-0">{r.courseTitle}</span>
             <span aria-hidden>›</span>
-            <span className="truncate">
+            <span className="min-w-0">
               Module {r.sectionNumber}: {r.sectionTitle}
             </span>
             <LifecycleBadge lifecycle={r.lifecycle} size="xs" />

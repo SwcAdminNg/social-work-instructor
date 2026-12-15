@@ -111,7 +111,7 @@ export function ScormPanel({
           <Boxes className="h-5 w-5" strokeWidth={1.9} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-ink">{pkg.manifest_title || pkg.file_name || "Untitled package"}</p>
+          <p className="line-clamp-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{pkg.manifest_title || pkg.file_name || "Untitled package"}</p>
           <p className="truncate text-xs text-ink-3">
             {[pkg.file_name, details].filter(Boolean).join(" · ") || "No package details yet"}
           </p>

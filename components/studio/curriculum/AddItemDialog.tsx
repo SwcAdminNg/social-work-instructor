@@ -55,7 +55,7 @@ function SelectedFile({ file, onClear }: { file: File; onClear: () => void }) {
         <Icon className="h-5 w-5" strokeWidth={1.9} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-ink">{file.name}</p>
+        <p className="line-clamp-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{file.name}</p>
         <p className="text-xs text-ink-3">{formatBytes(file.size)} · uploads in the background after you add it</p>
       </div>
       <Button variant="ghost" size="sm" iconOnly icon={X} aria-label="Remove file" onClick={onClear} />

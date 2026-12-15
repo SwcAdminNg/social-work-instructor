@@ -63,7 +63,7 @@ const VALUES = [
 
 const CREDITS = Object.values(photos);
 
-const externalLink = "inline-flex items-center gap-1.5 font-semibold underline underline-offset-4";
+const externalLink = "inline-flex min-h-9 items-center gap-1.5 font-semibold underline underline-offset-4";
 
 export default function About() {
   return (
@@ -239,7 +239,7 @@ export default function About() {
               learning; the people pictured are not our instructors, learners or people who use social work services.
             </p>
           </div>
-          <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-x-4 gap-y-5 p-0 min-[701px]:grid-cols-3 min-[1001px]:grid-cols-5">
+          <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-x-4 min-[400px]:grid-cols-2 gap-y-5 p-0 min-[701px]:grid-cols-3 min-[1001px]:grid-cols-5">
             {CREDITS.map((photo) => (
               <li key={photo.ref}>
                 <a
@@ -252,8 +252,8 @@ export default function About() {
                     <Image src={photo.src} alt="" fill sizes="96px" className="object-cover" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold group-hover:underline">{photo.by}</span>
-                    <span className="block truncate text-xs text-swc-ink-3">{photo.place ?? "Unsplash"}</span>
+                    <span className="line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">{photo.by}</span>
+                    <span className="block text-xs text-swc-ink-3">{photo.place ?? "Unsplash"}</span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </span>
                 </a>

@@ -1331,7 +1331,7 @@ export default function CommunityChat({
               <h2 className="m-0 truncate text-[0.98rem] font-semibold tracking-[-0.01em] text-ink">{activeCommunity?.name}</h2>
               <p className="m-0 flex items-center gap-1 truncate text-[0.75rem] text-ink-3">{roomSubtitle}</p>
             </div>
-            {activeCommunity?.type && <span className="lms-chip-milk hidden sm:inline-flex">{communityTypeBadge(activeCommunity.type)}</span>}
+            {activeCommunity?.type && <span className="lms-chip-milk max-sm:hidden">{communityTypeBadge(activeCommunity.type)}</span>}
           </header>
           {messagesArea}
           {composerArea}
@@ -1537,7 +1537,7 @@ function RoomRow({ community, active, onClick }: { community: Community; active:
     <button type="button" onClick={onClick} aria-current={active ? "true" : undefined} className="lms-room-row group">
       <RoomAvatar type={community.type} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[0.92rem] font-semibold tracking-[-0.01em]">{community.name}</span>
+        <span className="line-clamp-2 text-[0.92rem] font-semibold leading-snug tracking-[-0.01em]" title={community.name}>{community.name}</span>
         <span className="lms-room-sub block truncate text-[0.78rem]">
           {communityTypeLabel(community.type)}
           {typeof community.member_count === "number" ? ` · ${community.member_count} members` : ""}
@@ -1575,7 +1575,7 @@ function MessageBubble({
             <button
               type="button"
               onClick={() => message.sender && onMemberClick(message.sender)}
-              className="block rounded-full"
+              className="relative block rounded-full before:absolute before:-inset-1 before:content-['']"
               aria-label={`View ${name}'s profile`}
               title={name}
             >
@@ -1589,7 +1589,7 @@ function MessageBubble({
           <button
             type="button"
             onClick={() => message.sender && onMemberClick(message.sender)}
-            className="mb-0.5 ml-3 flex items-center gap-1.5 text-[0.72rem] font-medium text-ink-3 hover:text-ink"
+            className="ml-3 flex min-h-7 items-center gap-1.5 text-[0.72rem] font-medium text-ink-3 hover:text-ink"
           >
             {name}
             {staffLabel && <StaffBadge label={staffLabel} />}

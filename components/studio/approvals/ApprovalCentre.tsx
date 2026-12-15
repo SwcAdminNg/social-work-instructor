@@ -284,7 +284,7 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
   const isMark = r.kind === "ESSAY_MARK";
   const href = isMark ? `/dashboard/approval-centre/marks/${r.id}` : `/dashboard/approval-centre/revisions/${r.id}`;
   const Icon = isMark ? PenLine : BookOpen;
-  const typeLabel = (r.item_type && APPROVAL_ITEM_TYPES[r.item_type]) || r.item_type || (isMark ? "Essay mark" : "Course revision");
+  const typeLabel = (r.item_type && APPROVAL_ITEM_TYPES[r.item_type]) || (r.item_type && humanize(r.item_type)) || (isMark ? "Essay mark" : "Course revision");
   const showCourse = r.course_title && r.course_title !== r.item_title;
   const decision = r.decision ? DECISION[r.decision as Decision] ?? { label: humanize(r.decision), tone: "neutral" as const } : null;
 
@@ -292,7 +292,7 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
     <li>
       <Link
         href={href}
-        className="group grid gap-3 px-4 py-4 transition-colors hover:bg-slate-50/80 sm:px-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1.2fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-5 dark:hover:bg-white/[0.02]"
+        className="group grid gap-3 px-4 py-4 transition-colors hover:bg-slate-50/80 sm:px-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1.2fr)_minmax(0,1fr)_10.5rem] xl:items-center xl:gap-5 dark:hover:bg-white/[0.02]"
       >
         {/* Title */}
         <div className="flex min-w-0 items-start gap-3">
@@ -307,10 +307,10 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
             <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
           </span>
           <div className="min-w-0">
-            <p className="truncate font-semibold text-ink group-hover:text-brand-700 dark:group-hover:text-brand-300">
+            <p className="line-clamp-2 font-semibold leading-snug text-ink group-hover:text-brand-700 dark:group-hover:text-brand-300">
               {r.item_title || r.course_title || "Untitled"}
             </p>
-            <p className="mt-0.5 truncate text-xs text-ink-3">
+            <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-ink-3">
               {typeLabel}
               {showCourse && <> · {r.course_title}</>}
             </p>
@@ -318,7 +318,7 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
         </div>
 
         {/* Status */}
-        <div className="flex flex-wrap items-center gap-1.5 pl-[52px] lg:pl-0">
+        <div className="flex flex-wrap items-center gap-1.5 pl-[52px] xl:pl-0">
           {recent && decision ? (
             <Badge size="xs" tone={decision.tone}>
               {decision.label}
@@ -343,7 +343,7 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
         </div>
 
         {/* People */}
-        <div className="flex min-w-0 items-center gap-4 pl-[52px] text-xs text-slate-500 lg:pl-0 dark:text-slate-400">
+        <div className="flex min-w-0 items-center gap-4 pl-[52px] text-xs text-slate-500 xl:pl-0 dark:text-slate-400">
           {submitted ? (
             <span className="flex min-w-0 flex-col gap-1">
               <span className="truncate">
@@ -385,7 +385,7 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
         </div>
 
         {/* Due */}
-        <div className="flex items-center justify-between gap-3 pl-[52px] lg:justify-end lg:pl-0">
+        <div className="flex items-center justify-between gap-3 pl-[52px] xl:justify-end xl:pl-0">
           {r.due_at && !recent ? (
             <span
               className={cn(

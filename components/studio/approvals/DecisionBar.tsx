@@ -111,7 +111,7 @@ export function DecisionBar({ revision, perform }: { revision: Revision; perform
               <p className="text-sm font-bold text-ink">
                 {has("PUBLISH") ? "Ready to publish" : stage ? `Your decision · ${STAGE[stage]?.label ?? stageLabel(stage)}` : "Your actions"}
               </p>
-              <p className="truncate text-xs text-ink-3">
+              <p className="line-clamp-2 text-xs text-ink-3">
                 {has("PUBLISH")
                   ? `Goes live as version ${revision.proposed_version_label ?? "—"}`
                   : currentRow?.assigned_reviewer?.name
@@ -122,7 +122,7 @@ export function DecisionBar({ revision, perform }: { revision: Revision; perform
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 max-sm:gap-1.5 max-sm:[&_button]:!px-3 lg:justify-end">
+          <div className="flex flex-wrap items-center gap-2 max-sm:gap-1.5 max-sm:[&_button]:!px-3 max-sm:[&>button:not([aria-label])]:flex-auto lg:justify-end">
             {has("WITHDRAW") && (
               <Button variant="outline" icon={Undo2} onClick={() => setDialog("WITHDRAW")}>
                 Withdraw

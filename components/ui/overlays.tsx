@@ -122,7 +122,7 @@ export function Sheet({
         >
           <div className="flex items-start gap-3 border-b border-line px-5 py-4 sm:px-6">
             <div className="min-w-0 flex-1">
-              <RadixDialog.Title className="truncate font-display text-[1.25rem] font-bold leading-tight tracking-[-0.02em] text-ink">
+              <RadixDialog.Title className="line-clamp-2 font-display text-[1.25rem] font-bold leading-tight tracking-[-0.02em] text-ink">
                 {title}
               </RadixDialog.Title>
               {description ? (

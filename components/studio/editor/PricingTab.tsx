@@ -326,14 +326,14 @@ function InstructorCredits({ blocked }: { blocked: boolean }) {
       <CardHeader icon={Users} title="Instructor credits" description="Who's named as teaching this course, in this order." actions={<LiveHint />} />
       <ul className="flex flex-col divide-y divide-slate-100 rounded-xl border border-line dark:divide-ink-line">
         {list.map((c, i) => (
-          <li key={`${c.user_id ?? "ext"}-${c.name}`} className="flex items-center gap-3 px-3 py-2.5">
+          <li key={`${c.user_id ?? "ext"}-${c.name}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5">
             <Avatar name={c.name} src={c.profile_picture_url} size="sm" />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-ink">{c.name}</p>
+            <div className="min-w-0 flex-1 max-[400px]:basis-[calc(100%-3.5rem)]">
+              <p className="text-sm font-semibold text-ink [overflow-wrap:anywhere]">{c.name}</p>
               <p className="text-xs text-ink-3">{c.user_id ? "Platform instructor" : "External contributor"}</p>
             </div>
             {!blocked && (
-              <div className="flex items-center gap-0.5">
+              <div className="ml-auto flex items-center gap-0.5">
                 <Button variant="ghost" size="xs" iconOnly icon={ArrowUp} aria-label={`Move ${c.name} up`} disabled={i === 0} onClick={() => move(i, -1)} />
                 <Button variant="ghost" size="xs" iconOnly icon={ArrowDown} aria-label={`Move ${c.name} down`} disabled={i === list.length - 1} onClick={() => move(i, 1)} />
                 <Button
@@ -353,7 +353,7 @@ function InstructorCredits({ blocked }: { blocked: boolean }) {
           <li key={`guest-${g.name}`} className="flex items-center gap-3 bg-slate-50/60 px-3 py-2.5 dark:bg-white/[0.02]">
             <Avatar name={g.name} src={g.profile_picture_url} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-ink-2">{g.name}</p>
+              <p className="text-sm font-semibold text-ink-2 [overflow-wrap:anywhere]">{g.name}</p>
               <p className="text-xs text-ink-3">Guest lecturer · managed on its module</p>
             </div>
             <Badge size="xs">Guest</Badge>

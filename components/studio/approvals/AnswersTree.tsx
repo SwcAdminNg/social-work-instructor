@@ -135,7 +135,7 @@ function ItemNode({ item, defaultOpen, revisionId }: { item: Item; defaultOpen: 
           <Icon className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-ink">{item.title}</p>
+          <p className="text-sm font-semibold text-ink [overflow-wrap:anywhere]">{item.title}</p>
           <p className="text-xs text-ink-3">
             {typeLabel}
             {item.estimated_minutes ? ` · ${formatMinutes(item.estimated_minutes)}` : ""}

@@ -54,7 +54,7 @@ export function PassMarkControl({
               value={value}
               disabled={disabled}
               onChange={(e) => onChange(clamp(Number(e.target.value)))}
-              className="h-9 w-20 rounded-lg border border-line bg-card pl-3 pr-7 text-sm font-semibold tabular-nums text-ink outline-none transition [appearance:textfield] focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="h-11 w-24 rounded-[14px] border border-line bg-card pl-3 pr-7 text-sm font-semibold tabular-nums text-ink outline-none transition [appearance:textfield] focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
             <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">%</span>
           </div>

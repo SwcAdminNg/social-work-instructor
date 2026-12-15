@@ -199,7 +199,7 @@ export function AssessmentSettings({ item, sectionId }: { item: Item; sectionId:
               aria-label="Pass mark slider"
               value={form.pass}
               onChange={(e) => set("pass", clampPct(Number(e.target.value)))}
-              className="h-2 flex-1 cursor-pointer accent-brand-600 dark:accent-brand-400"
+              className="h-8 min-w-0 flex-1 cursor-pointer accent-brand-600 dark:accent-brand-400"
             />
             <div className="relative w-24">
               <Input

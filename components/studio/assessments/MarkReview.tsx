@@ -75,7 +75,7 @@ export function MarkReview({ markId, initialMark }: { markId: string; initialMar
   const back = (
     <Link
       href="/dashboard/approval-centre"
-      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 no-underline hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+      className="-my-1 inline-flex min-h-9 w-fit items-center gap-1.5 text-sm font-semibold text-slate-500 no-underline hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
     >
       <ArrowLeft className="h-4 w-4" />
       Approval Centre

@@ -94,7 +94,7 @@ function EvidenceRow({ evidence: e }: { evidence: RevisionEvidence }) {
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-ink">{e.title || e.file_name || e.url}</p>
+        <p className="line-clamp-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{e.title || e.file_name || e.url}</p>
         <p className="truncate text-xs text-ink-3" title={formatDateTime(e.created_at)}>
           {[isLink ? safeHost(e.url) : e.file_name, formatBytes(e.file_size_bytes), personName(e.uploaded_by, ""), relativeTime(e.created_at)]
             .filter(Boolean)

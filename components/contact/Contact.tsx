@@ -41,8 +41,8 @@ export default function Contact({ initialTopic }: { initialTopic?: string }) {
       </PageHero>
 
       <section aria-label="Contact details and enquiry form" className="swc-section bg-swc-paper">
-        <div className="swc-wrap grid items-start gap-6 min-[1001px]:grid-cols-[5fr_8fr] min-[1001px]:gap-8">
-          <div className="grid gap-6 min-[1001px]:sticky min-[1001px]:top-28">
+        <div className="swc-wrap grid grid-cols-1 items-start gap-6 min-[1001px]:grid-cols-[5fr_8fr] min-[1001px]:gap-8">
+          <div className="grid min-w-0 grid-cols-1 gap-6 min-[1001px]:sticky min-[1001px]:top-28">
             {/* Contact details */}
             <aside aria-labelledby="details-heading" className="swc-dark rounded-lg bg-swc-deep p-7 text-white md:p-9">
               <Eyebrow>Reach us directly</Eyebrow>
@@ -57,7 +57,7 @@ export default function Contact({ initialTopic }: { initialTopic?: string }) {
                     </span>
                     <span className="min-w-0">
                       <span className="block text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white/70">Email</span>
-                      <span className="block break-words group-hover:underline">support@socialworknigeria.org</span>
+                      <span className="block [overflow-wrap:anywhere] group-hover:underline">support@socialworknigeria.org</span>
                     </span>
                   </a>
                 </li>

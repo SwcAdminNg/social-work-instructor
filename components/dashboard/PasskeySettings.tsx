@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { Cloud, KeyRound, Laptop, Pencil, Plus, Trash2 } from "lucide-react";
 import { IconSpinner } from "@/components/auth/shared/icons";
+import { Card, CardHeader } from "@/components/ui/primitives";
 import {
   addPasskey,
   forgetPasskeyAccount,
@@ -99,29 +100,38 @@ export function PasskeySettings() {
   };
 
   return (
-    <section className="lms-settings-section" aria-labelledby="passkeys-head">
-      <h2 id="passkeys-head" className="lms-settings-head">Passkeys</h2>
-      <div className="lms-group">
+    <section id="security" className="scroll-mt-24">
+      <Card>
+      <CardHeader
+        icon={KeyRound}
+        title="Sign-in and security"
+        description={
+          supported
+            ? "Use a passkey to sign in with your fingerprint, face or screen lock instead of a password and code."
+            : "This browser doesn’t support passkeys. Try the latest Chrome, Safari, Edge or Firefox."
+        }
+      />
+      <div className="overflow-hidden rounded-[16px] border border-line bg-paper/60 dark:bg-white/[0.03]">
         {isPending ? (
           <div className="flex h-16 items-center justify-center">
             <IconSpinner className="h-5 w-5 animate-spin text-accent" />
           </div>
         ) : isError ? (
-          <p className="m-0 px-4 py-3.5 text-[0.9rem] text-[#d92d20] dark:text-[#ff6961]">We could not load your passkeys. Refresh the page to try again.</p>
+          <p className="m-0 p-4 text-sm text-rose-600 dark:text-rose-300">We could not load your passkeys. Refresh the page to try again.</p>
         ) : (
           <ul className="m-0 list-none p-0" aria-label="Your passkeys">
             {passkeys.map((passkey) => {
               const editing = editingId === passkey.id;
               const confirming = confirmId === passkey.id;
               return (
-                <li key={passkey.id} className="lms-form-row !gap-3 !py-2.5">
-                  <span className="lms-sym lms-sym--gray">
+                <li key={passkey.id} className="flex min-h-[4.5rem] items-center gap-3 border-t border-line p-4 first:border-t-0">
+                  <span className="grid h-10 w-10 flex-none place-items-center rounded-[12px] bg-card text-accent shadow-[inset_0_0_0_1px_var(--sw-line)] dark:bg-white/[0.06]">
                     {passkey.synced ? <Cloud className="h-[18px] w-[18px]" aria-hidden="true" /> : <Laptop className="h-[18px] w-[18px]" aria-hidden="true" />}
                   </span>
                   <div className="min-w-0 flex-1">
                     {editing ? (
                       <form
-                        className="flex items-center gap-2"
+                        className="flex flex-wrap items-center gap-x-3 gap-y-2"
                         onSubmit={(e) => {
                           e.preventDefault();
                           if (draftName.trim()) rename.mutate({ id: passkey.id, name: draftName.trim() });
@@ -135,7 +145,7 @@ export function PasskeySettings() {
                           maxLength={100}
                           autoFocus
                           onKeyDown={(e) => e.key === "Escape" && setEditingId(null)}
-                          className="lms-field h-9 min-w-0 flex-1 !rounded-[9px] text-[0.92rem]"
+                          className="h-11 min-w-0 flex-[1_1_10rem] rounded-[14px] border border-line bg-card px-3.5 text-sm text-ink outline-none focus:border-accent focus:ring-4 focus:ring-brand-400/15 dark:bg-white/[0.04]"
                         />
                         <button type="submit" disabled={rename.isPending} className="lms-text-btn !font-semibold">
                           {rename.isPending ? <IconSpinner className="h-4 w-4 animate-spin" /> : "Done"}
@@ -146,8 +156,8 @@ export function PasskeySettings() {
                       </form>
                     ) : (
                       <>
-                        <p className="m-0 truncate text-[0.92rem] font-medium text-ink">{passkey.name}</p>
-                        <p className="m-0 truncate text-[0.78rem] text-ink-3">
+                        <p className="m-0 line-clamp-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{passkey.name}</p>
+                        <p className="m-0 mt-0.5 line-clamp-2 text-xs leading-5 text-ink-3">
                           {[
                             passkey.provider,
                             passkey.synced ? "Synced" : "This device only",
@@ -160,7 +170,7 @@ export function PasskeySettings() {
                     )}
                   </div>
                   {!editing && (
-                    <div className="flex flex-none items-center gap-3">
+                    <div className="flex flex-none items-center gap-1">
                       {confirming ? (
                         <>
                           <button type="button" onClick={() => setConfirmId(null)} className="lms-text-btn !text-ink-3">
@@ -173,7 +183,7 @@ export function PasskeySettings() {
                         </>
                       ) : (
                         <>
-                          <button type="button" onClick={() => startRename(passkey)} className="lms-gpop-x !h-8 !w-8" aria-label={`Rename ${passkey.name}`} title="Rename">
+                          <button type="button" onClick={() => startRename(passkey)} className="lms-gpop-x !h-10 !w-10" aria-label={`Rename ${passkey.name}`} title="Rename">
                             <Pencil className="h-4 w-4" />
                           </button>
                           <button
@@ -182,7 +192,7 @@ export function PasskeySettings() {
                               setConfirmId(passkey.id);
                               setEditingId(null);
                             }}
-                            className="lms-gpop-x !h-8 !w-8 hover:!text-[#d92d20]"
+                            className="lms-gpop-x !h-10 !w-10 hover:!text-[#d92d20]"
                             aria-label={`Remove ${passkey.name}`}
                             title="Remove"
                           >
@@ -196,20 +206,25 @@ export function PasskeySettings() {
               );
             })}
             {supported && (
-              <li>
-                <button type="button" onClick={() => add.mutate()} disabled={add.isPending} className="lms-form-row lms-form-action">
-                  <span className="lms-sym lms-sym--green">
+              <li className="border-t border-line first:border-t-0">
+                <button
+                  type="button"
+                  onClick={() => add.mutate()}
+                  disabled={add.isPending}
+                  className="flex min-h-14 w-full cursor-pointer items-center gap-3 px-4 py-3 text-sm font-semibold text-accent transition-colors hover:bg-[color-mix(in_srgb,var(--sw-green)_8%,transparent)] disabled:cursor-progress disabled:opacity-70"
+                >
+                  <span className="grid h-10 w-10 flex-none place-items-center rounded-[12px] bg-mint text-accent dark:bg-white/[0.06]">
                     {add.isPending ? <IconSpinner className="h-4 w-4 animate-spin" /> : <Plus className="h-[18px] w-[18px]" strokeWidth={2.4} aria-hidden="true" />}
                   </span>
                   <span className="flex-1 text-left">
-                    {add.isPending ? "Follow your device’s prompt…" : passkeys.length ? "Add Another Passkey" : "Add a Passkey"}
+                    {add.isPending ? "Follow your device’s prompt…" : passkeys.length ? "Add another passkey" : "Add a passkey"}
                   </span>
                 </button>
               </li>
             )}
             {!supported && passkeys.length === 0 && (
-              <li className="lms-form-row !gap-3">
-                <span className="lms-sym lms-sym--gray">
+              <li className="flex items-center gap-3 p-4">
+                <span className="grid h-10 w-10 flex-none place-items-center rounded-[12px] bg-card text-accent shadow-[inset_0_0_0_1px_var(--sw-line)] dark:bg-white/[0.06]">
                   <KeyRound className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
                 <span className="text-[0.9rem] text-ink-3">No passkeys on this account.</span>
@@ -218,13 +233,12 @@ export function PasskeySettings() {
           </ul>
         )}
       </div>
-      <div className="lms-settings-foot">
-        <p className="m-0">
-          {supported
-            ? "Sign in with your fingerprint, face or screen lock instead of a password and code. Your fingerprint never leaves your device, and passkeys saved to iCloud Keychain or Google Password Manager work on your other devices too."
-            : "This browser doesn’t support passkeys. Try the latest Chrome, Safari, Edge or Firefox."}
+      {supported && (
+        <p className="m-0 mt-3 text-xs leading-5 text-ink-3">
+          Your fingerprint never leaves your device. Passkeys saved to iCloud Keychain or Google Password Manager work on your other devices too.
         </p>
-      </div>
+      )}
+      </Card>
     </section>
   );
 }

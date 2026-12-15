@@ -177,7 +177,7 @@ export function RevisionReview({
           )}
         </div>
 
-        <div className="grid gap-6 border-t border-line px-5 py-5 sm:px-6 lg:grid-cols-[1.5fr_1fr]">
+        <div className="grid gap-6 border-t border-line px-5 py-5 sm:px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <div className="min-w-0">
             <p className="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-ink-3">What the author says</p>
             {rev.change_summary ? (
@@ -206,8 +206,8 @@ export function RevisionReview({
           </div>
           <div className="grid grid-cols-2 gap-4 self-start">
             <Meta label="Submitted by">
-              <span className="flex items-center gap-2">
-                <Avatar name={personName(rev.author)} size="xs" /> {personName(rev.author, "—")}
+              <span className="flex min-w-0 items-center gap-2">
+                <Avatar name={personName(rev.author)} size="xs" /> <span className="min-w-0">{personName(rev.author, "—")}</span>
               </span>
             </Meta>
             <Meta label="Submitted">
@@ -221,7 +221,7 @@ export function RevisionReview({
                       <Avatar key={c.id ?? i} name={c.name} size="xs" />
                     ))}
                   </span>
-                  <span className="truncate font-normal text-ink-2">{rev.contributors.map((c) => c.name).filter(Boolean).join(", ")}</span>
+                  <span className="min-w-0 font-normal text-ink-2">{rev.contributors.map((c) => c.name).filter(Boolean).join(", ")}</span>
                 </span>
               ) : (
                 "—"
@@ -320,7 +320,7 @@ function BackLink() {
   return (
     <Link
       href="/dashboard/approval-centre"
-      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+      className="-my-1 inline-flex min-h-9 w-fit items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
     >
       <ArrowLeft className="h-4 w-4" /> Approval Centre
     </Link>

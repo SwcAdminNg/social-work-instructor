@@ -234,7 +234,7 @@ export default function Login({ statsData }: { statsData?: any }) {
             <span className="text-[0.9rem] text-swc-ink-2">Keep me logged in</span>
           </label>
 
-          <Link href="/forgot-password" className={`text-[0.9rem] ${authLink}`}>
+          <Link href="/forgot-password" className={`inline-flex min-h-9 items-center text-[0.9rem] ${authLink}`}>
             Forgot password?
           </Link>
         </div>

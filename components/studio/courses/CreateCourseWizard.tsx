@@ -314,7 +314,7 @@ export function CreateCourseWizard() {
           <button
             type="button"
             onClick={() => router.push("/dashboard/courses")}
-            className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] normal-case tracking-normal text-ink-3 transition-colors hover:text-ink"
+            className="-my-1 inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-[13px] normal-case tracking-normal text-ink-3 transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> My courses
           </button>
@@ -343,7 +343,7 @@ export function CreateCourseWizard() {
               )}
             </div>
             <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
-              <span className="text-center text-xs text-slate-400 sm:mr-2">
+              <span className="hidden text-center text-xs text-slate-400 sm:mr-2 sm:inline">
                 Step {step + 1} of {STEPS.length}
               </span>
               {isLast ? (
@@ -372,6 +372,12 @@ export function CreateCourseWizard() {
 function Stepper({ step, reached, onSelect }: { step: number; reached: number; onSelect: (i: number) => void }) {
   return (
     <nav aria-label="Progress">
+      <p aria-hidden="true" className="mb-2 flex items-baseline justify-between gap-3 text-sm font-semibold text-ink sm:hidden">
+        {STEPS[step].label}
+        <span className="text-xs font-medium text-ink-3">
+          Step {step + 1} of {STEPS.length}
+        </span>
+      </p>
       <div className="mb-3 h-1 w-full overflow-hidden rounded-full bg-slate-200/70 sm:hidden dark:bg-white/8">
         <div
           className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-400 transition-[width] duration-300"
@@ -411,13 +417,13 @@ function Stepper({ step, reached, onSelect }: { step: number; reached: number; o
                 <span className="hidden min-w-0 sm:block">
                   <span
                     className={cn(
-                      "block truncate text-sm font-semibold",
+                      "block text-sm font-semibold leading-tight",
                       current ? "text-ink" : "text-ink-2",
                     )}
                   >
                     {s.label}
                   </span>
-                  <span className="hidden truncate text-xs text-slate-500 xl:block dark:text-slate-400">{s.description}</span>
+                  <span className="mt-0.5 hidden text-xs leading-snug text-slate-500 xl:block dark:text-slate-400">{s.description}</span>
                 </span>
                 <span className="sr-only sm:hidden">{s.label}</span>
               </button>
@@ -439,7 +445,7 @@ type StepProps = {
 
 function StepHeading({ title, description }: { title: string; description: string }) {
   return (
-    <div className="mb-6">
+    <div>
       <h2 className="font-display text-lg font-bold tracking-tight text-ink">{title}</h2>
       <p className="mt-1 text-sm leading-6 text-ink-3">{description}</p>
     </div>
@@ -505,7 +511,7 @@ function BasicsStep({ form, errors, set }: StepProps) {
             leading={<Search className="h-4 w-4" strokeWidth={2} />}
             className="sm:max-w-xs"
           />
-          <div role="radiogroup" aria-label="Category" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div role="radiogroup" aria-label="Category" className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
             {categories.map((c) => {
               const Icon = CATEGORY_ICONS[c];
               const selected = form.category === c;
@@ -517,7 +523,7 @@ function BasicsStep({ form, errors, set }: StepProps) {
                   aria-checked={selected}
                   onClick={() => set("category", c)}
                   className={cn(
-                    "flex min-w-0 cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition",
+                    "flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-xl border px-2.5 py-2.5 xl:gap-2.5 xl:px-3 text-left text-sm font-semibold transition",
                     selected
                       ? "border-brand-500 bg-brand-50/70 text-brand-800 ring-4 ring-brand-400/15 dark:border-brand-400 dark:bg-brand-400/10 dark:text-brand-200"
                       : "border-line bg-card text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:text-slate-200 dark:hover:border-white/20",
@@ -527,7 +533,7 @@ function BasicsStep({ form, errors, set }: StepProps) {
                     className={cn("h-4 w-4 flex-shrink-0", selected ? "text-brand-600 dark:text-brand-300" : "text-slate-400")}
                     strokeWidth={2}
                   />
-                  <span className="truncate">{CATEGORY_LABELS[c]}</span>
+                  <span className="min-w-0 leading-snug">{CATEGORY_LABELS[c]}</span>
                 </button>
               );
             })}
@@ -670,7 +676,7 @@ function PricingStep({ form, errors, set }: StepProps) {
       </div>
 
       <Field label="Access">
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <ChoiceCard
             icon={Clock3}
             title="Self-paced"

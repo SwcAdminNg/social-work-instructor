@@ -114,12 +114,12 @@ export function DashboardHeader({ access }: { access?: UserAccess | null }) {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <p className="m-0 min-w-0 truncate text-[1.05rem] font-semibold tracking-[-0.01em] text-ink">
+          <p className="m-0 min-w-0 truncate text-[1.05rem] max-[359px]:text-[0.88rem] font-semibold tracking-[-0.01em] text-ink">
             {getPageTitle(pathname)}
           </p>
         </div>
 
-        <div className="flex flex-none items-center justify-end gap-0.5 sm:gap-1">
+        <div className="flex flex-none items-center justify-end gap-0.5 max-[359px]:gap-0 sm:gap-1">
           <Link
             href="/dashboard/community"
             aria-label={`Community chat${counts.community ? `, ${counts.community} unread` : ""}`}
@@ -136,7 +136,7 @@ export function DashboardHeader({ access }: { access?: UserAccess | null }) {
 
           <NotificationCenter />
 
-          <div className="relative ml-1" ref={profileRef}>
+          <div className="relative ml-1 max-[359px]:ml-0" ref={profileRef}>
             <button
               ref={profileButtonRef}
               type="button"

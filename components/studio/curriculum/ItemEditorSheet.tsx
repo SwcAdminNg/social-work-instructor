@@ -127,7 +127,7 @@ function DocumentPanel({
           <FileText className="h-5 w-5" strokeWidth={1.9} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-ink">{doc.file_name || "Untitled file"}</p>
+          <p className="line-clamp-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{doc.file_name || "Untitled file"}</p>
           <p className="text-xs text-ink-3">
             {[formatBytes(doc.file_size_bytes), doc.mime_type?.split("/").pop()?.toUpperCase()].filter(Boolean).join(" · ") || "No file details yet"}
           </p>
@@ -304,7 +304,7 @@ function ItemEditorBody({
           <span className={cn("grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl ring-1 ring-inset", toneClasses(meta.tone))}>
             <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
           </span>
-          <span className="truncate">{item.title}</span>
+          <span className="line-clamp-2 min-w-0 [overflow-wrap:anywhere]">{item.title}</span>
         </span>
       }
       description={

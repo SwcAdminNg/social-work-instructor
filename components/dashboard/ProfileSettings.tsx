@@ -3,13 +3,15 @@
 import React, { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { IconSpinner } from "@/components/auth/shared/icons";
-import { Camera, CheckCircle2, XCircle } from "lucide-react";
+import { AtSign, Camera, CheckCircle2, FileCheck2, FolderOpen, KeyRound, RefreshCw, UserRound, XCircle } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import type { UserAccess } from "@/components/dashboard/instructor/types";
 import { InstructorDocumentsSettings } from "./InstructorDocumentsSettings";
-import { PopUpMenu } from "./PopUpMenu";
+import { PasskeySettings } from "./PasskeySettings";
+import { Button, Card, CardHeader, EmptyState, Field, Input, Skeleton, Textarea, cn } from "@/components/ui/primitives";
+import { Select } from "@/components/ui/select";
 
 type ProfileUser = {
   first_name?: string | null;
@@ -68,7 +70,7 @@ export function ProfileSettings() {
     return data.data;
   };
 
-  const { data: user, isPending: loading, isError } = useQuery({
+  const { data: user, isPending: loading, isError, isFetching, refetch } = useQuery({
     queryKey: ["profile"],
     queryFn: fetchProfile,
     staleTime: 5 * 60 * 1000,
@@ -329,151 +331,204 @@ export function ProfileSettings() {
         gender !== (user.gender || "")),
   );
   const usernameChanged = newUsername !== currentUsername;
-  const genderLabel = GENDERS.find((option) => option.value === gender)?.label;
+  const firstNameMissing = hasSynced && !firstName.trim();
+  const lastNameMissing = hasSynced && !lastName.trim();
 
-  if (loading) {
+  if (loading) return <SettingsSkeleton />;
+
+  if (isError && !user) {
     return (
-      <div className="flex h-[360px] items-center justify-center">
-        <IconSpinner className="h-7 w-7 animate-spin text-accent" />
-      </div>
+      <EmptyState
+        icon={UserRound}
+        title="We couldn't load your profile"
+        description="Check your connection and try again. Nothing has been changed."
+        action={
+          <Button variant="outline" icon={RefreshCw} loading={isFetching} onClick={() => refetch()}>
+            Try again
+          </Button>
+        }
+      />
     );
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      {/* Identity, after the Apple Account header */}
-      <section ref={photoSectionRef} aria-label="Profile photo" className="lms-rise flex flex-col items-center pt-2 text-center">
-        <button
-          type="button"
-          onClick={() => fileInputRef.current?.click()}
-          disabled={uploadingPicture}
-          className="group relative rounded-full"
-          aria-label={hasProfilePicture ? "Change profile photo" : "Add profile photo"}
-        >
-          <span className="lms-rainbow lms-rainbow--lg" style={{ "--ring-bg": "var(--sw-paper)" } as React.CSSProperties}>
-            <span className="grid h-24 w-24 place-items-center overflow-hidden rounded-full bg-brand text-[2.2rem] font-semibold text-white sm:h-28 sm:w-28">
-              {profilePictureImageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={profilePictureImageUrl} alt="" className="h-full w-full object-cover" onError={() => setFailedProfilePictureUrl(profilePictureImageUrl)} />
-              ) : (
-                avatarInitial
-              )}
-            </span>
-          </span>
-          <span className="absolute bottom-1 right-1 grid h-8 w-8 place-items-center rounded-full bg-card text-ink-2 shadow-[0_0_0_3px_var(--sw-paper),0_2px_6px_rgba(0,0,0,0.2)] transition-colors group-hover:text-ink">
-            {uploadingPicture ? <IconSpinner className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
-          </span>
-        </button>
-        <h1 className="m-0 mt-4 text-[1.7rem] font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">{displayName}</h1>
-        <p className="m-0 mt-0.5 text-[0.95rem] text-ink-3">{user?.email}</p>
-        <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploadingPicture} className="lms-text-btn mt-2">
-          {uploadingPicture ? "Uploading…" : hasProfilePicture ? "Change Photo" : "Add Photo"}
-        </button>
-        <input ref={fileInputRef} type="file" accept="image/*" className="sr-only" onChange={handleProfilePictureUpload} />
-        {!hasProfilePicture && (
-          <p className={`m-0 mt-3 max-w-md rounded-[14px] px-4 py-2.5 text-[0.84rem] leading-relaxed ${profilePhotoPrompt ? "bg-clay-wash text-ink" : "text-ink-3"}`}>
-            Add a clear, professional photo so learners, fellow instructors and reviewers can recognise you.
-          </p>
-        )}
-      </section>
-
-      {/* Personal information */}
-      <form onSubmit={handleUpdateProfile} className="lms-settings-section">
-        <h2 className="lms-settings-head">Personal Information</h2>
-        <div className="lms-group lms-group--menus">
-          <label className="lms-form-row">
-            <span className="lms-form-label">First name</span>
-            <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" placeholder="Required" className="lms-form-input" />
-          </label>
-          <label className="lms-form-row">
-            <span className="lms-form-label">Last name</span>
-            <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" placeholder="Required" className="lms-form-input" />
-          </label>
-          <label className="lms-form-row">
-            <span className="lms-form-label">Phone</span>
-            <input type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} autoComplete="tel" placeholder="0901 234 5678" className="lms-form-input" />
-          </label>
-          <div className="lms-form-row">
-            <span className="lms-form-label" id="gender-label">Gender</span>
-            <div className="flex flex-1 justify-end">
-              <PopUpMenu
-                kind="popup"
-                ariaLabel="Gender"
-                label={<span className={genderLabel ? "" : "text-ink-3"}>{genderLabel ?? "Not set"}</span>}
-                items={GENDERS.map((option) => ({ key: option.value, label: option.label, checked: gender === option.value, onSelect: () => setGender(option.value) }))}
-              />
+    <div className="grid items-start gap-5 xl:grid-cols-[19rem_minmax(0,1fr)] xl:gap-6">
+      {/* Identity and section links */}
+      <aside className="flex min-w-0 flex-col gap-5 xl:sticky xl:top-24">
+        <section ref={photoSectionRef} aria-label="Profile photo" className="scroll-mt-24">
+          <Card className={cn(profilePhotoPrompt && !hasProfilePicture && "!border-clay ring-4 ring-clay/15")}>
+            <div className="flex items-center gap-4 xl:flex-col xl:gap-0 xl:text-center">
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploadingPicture}
+                className="group relative flex-none cursor-pointer rounded-full disabled:cursor-progress"
+                aria-label={hasProfilePicture ? "Change profile photo" : "Add profile photo"}
+              >
+                <span className="lms-rainbow lms-rainbow--lg" style={{ "--ring-bg": "var(--sw-card)" } as React.CSSProperties}>
+                  <span className="grid h-[4.5rem] w-[4.5rem] place-items-center overflow-hidden rounded-full bg-brand text-[1.7rem] font-semibold text-white xl:h-24 xl:w-24 xl:text-[2.1rem]">
+                    {profilePictureImageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={profilePictureImageUrl} alt="" className="h-full w-full object-cover" onError={() => setFailedProfilePictureUrl(profilePictureImageUrl)} />
+                    ) : (
+                      avatarInitial
+                    )}
+                  </span>
+                </span>
+                <span className="absolute bottom-0 right-0 grid h-8 w-8 place-items-center rounded-full bg-card text-ink-2 shadow-[0_0_0_1px_var(--sw-line),0_2px_6px_rgba(0,0,0,0.18)] transition-colors group-hover:text-ink">
+                  {uploadingPicture ? <IconSpinner className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" aria-hidden="true" />}
+                </span>
+              </button>
+              <div className="min-w-0 flex-1 xl:mt-4 xl:w-full">
+                <p className="m-0 break-words text-[1.15rem] font-bold leading-snug text-ink">{displayName}</p>
+                <p className="m-0 mt-0.5 text-sm text-ink-3 [overflow-wrap:anywhere]">{user?.email}</p>
+                <Button size="sm" variant={hasProfilePicture ? "outline" : "primary"} loading={uploadingPicture} onClick={() => fileInputRef.current?.click()} className="mt-3">
+                  {uploadingPicture ? "Uploading…" : hasProfilePicture ? "Change photo" : "Add photo"}
+                </Button>
+              </div>
             </div>
-          </div>
-          <label className="lms-form-row">
-            <span className="lms-form-label">Address</span>
-            <textarea value={address} onChange={(e) => setAddress(e.target.value)} rows={1} autoComplete="street-address" placeholder="Home address" className="lms-form-input resize-none" />
-          </label>
-        </div>
-        <div className="lms-settings-foot">
-          <p className="m-0">Used for your instructor profile and to reach you about your courses.</p>
-          <button type="submit" disabled={savingProfile || !profileDirty} className="lms-btn !min-h-9 flex-none !px-4 !text-[0.85rem] disabled:opacity-45">
-            {savingProfile && <IconSpinner className="h-4 w-4 animate-spin" />}
-            Save
-          </button>
-        </div>
-      </form>
-
-      {/* Username */}
-      <section className="lms-settings-section" aria-labelledby="username-head">
-        <h2 id="username-head" className="lms-settings-head">Username</h2>
-        <div className="lms-group">
-          <label className="lms-form-row">
-            <span className="lms-form-label">@</span>
-            <input
-              type="text"
-              value={newUsername}
-              onChange={(e) => setNewUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
-              autoComplete="username"
-              spellCheck={false}
-              placeholder="username"
-              aria-invalid={usernameAvailable === false || undefined}
-              aria-describedby="username-status"
-              className="lms-form-input font-medium"
-            />
-            <span className="grid w-6 flex-none place-items-center" aria-hidden="true">
-              {checkingUsername ? (
-                <IconSpinner className="h-4 w-4 animate-spin text-ink-3" />
-              ) : usernameAvailable === true ? (
-                <CheckCircle2 className="h-5 w-5 text-[#34c759]" />
-              ) : usernameAvailable === false ? (
-                <XCircle className="h-5 w-5 text-[#ff3b30]" />
-              ) : null}
-            </span>
-          </label>
-        </div>
-        <div className="lms-settings-foot">
-          <p id="username-status" className="m-0" aria-live="polite">
-            {usernameAvailable === true ? (
-              <span className="font-medium text-[#1f8a57] dark:text-[#5fd49a]">@{newUsername} is available.</span>
-            ) : usernameAvailable === false ? (
-              <span className="font-medium text-[#d92d20] dark:text-[#ff6961]">@{newUsername} is already taken.</span>
-            ) : newUsername.length > 0 && newUsername.length < 3 ? (
-              "Use at least 3 letters, numbers or underscores."
-            ) : (
-              "Your public name in Community. Changing it changes your profile link, so old links stop working."
+            <input ref={fileInputRef} type="file" accept="image/*" aria-label="Profile photo file" tabIndex={-1} className="sr-only" onChange={handleProfilePictureUpload} />
+            {!hasProfilePicture && (
+              <p className="m-0 mt-4 border-t border-line pt-4 text-[0.82rem] leading-relaxed text-ink-3 xl:text-center">
+                A clear, professional photo helps learners, fellow instructors and reviewers recognise you.
+              </p>
             )}
-          </p>
-          <button
-            type="button"
-            onClick={handleUpdateUsername}
-            disabled={savingUsername || !usernameChanged || usernameAvailable === false || newUsername.length < 3}
-            className="lms-btn !min-h-9 flex-none !px-4 !text-[0.85rem] disabled:opacity-45"
-          >
-            {savingUsername && <IconSpinner className="h-4 w-4 animate-spin" />}
-            Update
-          </button>
-        </div>
-      </section>
+          </Card>
+        </section>
 
-      <InstructorDocumentsSettings />
+        <nav aria-label="Settings sections" className="hidden xl:block">
+          <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+            {SECTIONS.map(({ id, label, icon: Icon }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className="flex min-h-10 items-center gap-3 rounded-[12px] px-3 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-[color-mix(in_srgb,var(--sw-ink)_6%,transparent)] hover:text-ink"
+                >
+                  <Icon className="h-[18px] w-[18px] text-accent" strokeWidth={1.9} aria-hidden="true" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+
+      <div className="flex min-w-0 flex-col gap-5 xl:gap-6">
+        {/* Personal information */}
+        <section id="personal" className="scroll-mt-24">
+          <Card>
+            <form onSubmit={handleUpdateProfile}>
+              <CardHeader icon={UserRound} title="Personal information" description="Used for your instructor profile and to reach you about your courses." />
+              <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+                <Field label="First name" htmlFor="first-name" required error={firstNameMissing ? "Enter your first name." : null}>
+                  <Input id="first-name" required value={firstName} invalid={firstNameMissing} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" />
+                </Field>
+                <Field label="Last name" htmlFor="last-name" required error={lastNameMissing ? "Enter your last name." : null}>
+                  <Input id="last-name" required value={lastName} invalid={lastNameMissing} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" />
+                </Field>
+                <Field label="Phone number" htmlFor="phone">
+                  <Input id="phone" type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} autoComplete="tel" placeholder="0901 234 5678" />
+                </Field>
+                <Field label="Gender" htmlFor="gender">
+                  <Select id="gender" value={gender} onChange={setGender} options={GENDERS} placeholder="Choose one" aria-label="Gender" />
+                </Field>
+                <Field label="Address" htmlFor="address" className="sm:col-span-2">
+                  <Textarea id="address" value={address} onChange={(e) => setAddress(e.target.value)} rows={2} autoComplete="street-address" placeholder="House number, street, city and state" />
+                </Field>
+              </div>
+              <div className="mt-6 flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-end">
+                <p className="m-0 text-center text-[0.82rem] text-ink-3 sm:mr-auto sm:text-left" aria-live="polite">
+                  {profileDirty ? "You have unsaved changes." : "Everything is saved."}
+                </p>
+                <Button type="submit" loading={savingProfile} disabled={!profileDirty || firstNameMissing || lastNameMissing} className="max-sm:w-full">
+                  Save changes
+                </Button>
+              </div>
+            </form>
+          </Card>
+        </section>
+
+        {/* Username */}
+        <section id="username-section" className="scroll-mt-24">
+          <Card>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleUpdateUsername();
+              }}
+            >
+              <CardHeader icon={AtSign} title="Username" description="Your public name in Community. Changing it changes your profile link, so old links stop working." />
+              <label htmlFor="username" className="sr-only">Username</label>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <div className="relative min-w-0 flex-1">
+                  <Input
+                    id="username"
+                    leading="@"
+                    value={newUsername}
+                    onChange={(e) => setNewUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    placeholder="username"
+                    invalid={usernameAvailable === false}
+                    aria-invalid={usernameAvailable === false || undefined}
+                    aria-describedby="username-status"
+                    className="!pr-10"
+                  />
+                  <span className="pointer-events-none absolute inset-y-0 right-3 grid w-5 place-items-center" aria-hidden="true">
+                    {checkingUsername ? (
+                      <IconSpinner className="h-4 w-4 animate-spin text-ink-3" />
+                    ) : usernameAvailable === true ? (
+                      <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-300" />
+                    ) : usernameAvailable === false ? (
+                      <XCircle className="h-5 w-5 text-rose-600 dark:text-rose-300" />
+                    ) : null}
+                  </span>
+                </div>
+                <Button type="submit" loading={savingUsername} disabled={!usernameChanged || usernameAvailable === false || newUsername.length < 3} className="max-sm:w-full">
+                  Update username
+                </Button>
+              </div>
+              <p id="username-status" className="m-0 mt-2 min-h-5 text-xs leading-5 text-ink-3" aria-live="polite">
+                {usernameAvailable === true ? (
+                  <span className="font-medium text-emerald-700 [overflow-wrap:anywhere] dark:text-emerald-300">@{newUsername} is available.</span>
+                ) : usernameAvailable === false ? (
+                  <span className="font-medium text-rose-600 [overflow-wrap:anywhere] dark:text-rose-300">@{newUsername} is already taken.</span>
+                ) : (
+                  "Use at least 3 letters, numbers or underscores."
+                )}
+              </p>
+            </form>
+          </Card>
+        </section>
+
+        <InstructorDocumentsSettings />
+        <PasskeySettings />
+      </div>
     </div>
   );
 }
+
+function SettingsSkeleton() {
+  return (
+    <div className="grid items-start gap-5 xl:grid-cols-[19rem_minmax(0,1fr)] xl:gap-6" role="status" aria-label="Loading settings">
+      <Skeleton className="h-32 !rounded-[24px] xl:h-72" />
+      <div className="flex flex-col gap-5 xl:gap-6">
+        <Skeleton className="h-[26rem] !rounded-[24px]" />
+        <Skeleton className="h-52 !rounded-[24px]" />
+        <Skeleton className="h-44 !rounded-[24px]" />
+      </div>
+    </div>
+  );
+}
+
+const SECTIONS = [
+  { id: "personal", label: "Personal information", icon: UserRound },
+  { id: "username-section", label: "Username", icon: AtSign },
+  { id: "cv", label: "Curriculum vitae", icon: FileCheck2 },
+  { id: "documents", label: "Supporting documents", icon: FolderOpen },
+  { id: "security", label: "Sign-in and security", icon: KeyRound },
+];
 
 const GENDERS = [
   { value: "MALE", label: "Male" },

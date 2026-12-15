@@ -284,6 +284,7 @@ html:has(.lms-root) body {
     transition: color 0.2s;
   }
   .lms-side-head:hover { color: var(--sw-ink); }
+  @media (max-width: 1023.98px) { .lms-side-head { min-height: 2.25rem; } }
   .lms-side-chev {
     margin-left: auto;
     opacity: 0;
@@ -1925,3 +1926,8 @@ html:has(.lms-root) #main-content h1:not(.sw-display, .sw-title) {
 
 /* The unavailable title is a page h1; keep it at a headline size. */
 html:has(.lms-root) #main-content .lms-unavailable h1 { margin: 0; font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.2; }
+
+/* Phones zoom the page when a focused field has text under 16px, so fields go up to 16px on touch screens. */
+@media (pointer: coarse) and (max-width: 639.98px) {
+  html:has(.lms-root) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select) { font-size: 16px !important; }
+}

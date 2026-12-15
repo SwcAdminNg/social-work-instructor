@@ -321,7 +321,7 @@ export function NotificationInbox({
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-baseline gap-2">
-                            <span className="min-w-0 flex-1 truncate text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-ink-3">
+                            <span className="min-w-0 flex-1 text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-ink-3">
                               {notificationTypeLabel(notification.type)}
                             </span>
                             <time

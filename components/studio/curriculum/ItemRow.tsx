@@ -204,9 +204,9 @@ export function ItemRow({
           )}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="flex min-w-0 items-center gap-2">
+          <span className="flex min-w-0 items-baseline gap-2">
             <span className="text-xs font-semibold tabular-nums text-ink-3">{index + 1}.</span>
-            <span className="truncate text-sm font-semibold text-ink">{item.title}</span>
+            <span className="line-clamp-2 min-w-0 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{item.title}</span>
           </span>
           <span className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-3">
             <span className="font-medium text-ink-3">{meta.label}</span>

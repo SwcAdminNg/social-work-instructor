@@ -136,7 +136,7 @@ export function EssayMarking({
       <div>
         <Link
           href="/dashboard/assessments"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 no-underline hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+          className="-my-1 inline-flex min-h-9 w-fit items-center gap-1.5 text-sm font-semibold text-slate-500 no-underline hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
         >
           <ArrowLeft className="h-4 w-4" />
           Assessments
@@ -202,7 +202,7 @@ export function EssayMarking({
           {(subs.error as Error)?.message}
         </Callout>
       ) : subs.isPending ? (
-        <div className="grid gap-4 lg:grid-cols-[22rem_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)]">
           <Card padded={false} className="p-3">
             {Array.from({ length: 5 }, (_, i) => (
               <div key={i} className="flex items-center gap-3 p-2">
@@ -231,8 +231,8 @@ export function EssayMarking({
           }
         />
       ) : (
-        <div className="grid items-start gap-4 lg:grid-cols-[22rem_1fr]">
-          <Card padded={false} className="overflow-hidden lg:sticky lg:top-4">
+        <div className="grid items-start gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)]">
+          <Card padded={false} className="overflow-hidden lg:sticky lg:top-24">
             <div className="border-b border-line p-3">
               <Segmented<Bucket>
                 size="sm"
@@ -261,7 +261,7 @@ export function EssayMarking({
                         onClick={() => setSelectedId(s.user_id)}
                         aria-current={active}
                         className={cn(
-                          "flex w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition",
+                          "flex w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition lg:max-xl:flex-wrap lg:max-xl:gap-y-1.5",
                           active
                             ? "bg-brand-50 ring-1 ring-inset ring-brand-200 dark:bg-brand-400/10 dark:ring-brand-400/25"
                             : "hover:bg-slate-50 dark:hover:bg-white/[0.03]",
@@ -269,14 +269,14 @@ export function EssayMarking({
                       >
                         <Avatar name={s.user_full_name ?? s.user_email} size="sm" />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-ink">
+                          <span className="line-clamp-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">
                             {s.user_full_name ?? s.user_email ?? "Learner"}
                           </span>
                           <span className="block truncate text-xs text-ink-3">
                             {s.submitted_at ? `Submitted ${relativeTime(s.submitted_at)}` : s.user_email}
                           </span>
                         </span>
-                        <span className="flex flex-col items-end gap-1">
+                        <span className="flex flex-none flex-col items-end gap-1 lg:max-xl:w-full lg:max-xl:flex-row lg:max-xl:items-center lg:max-xl:gap-2 lg:max-xl:pl-11">
                           <MarkStatusBadge status={s.result_status} published={s.is_published} />
                           {score !== null && score !== undefined && (
                             <span className="text-xs font-bold text-ink-2">{score}%</span>
@@ -412,8 +412,8 @@ function MarkingPane({
       <div className="flex flex-wrap items-center gap-3">
         <Avatar name={s.user_full_name ?? s.user_email} />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-base font-bold text-ink">{s.user_full_name ?? "Learner"}</p>
-          <p className="truncate text-sm text-ink-3">
+          <p className="font-display text-base font-bold text-ink">{s.user_full_name ?? "Learner"}</p>
+          <p className="text-sm text-ink-3 [overflow-wrap:anywhere]">
             {s.user_email}
             {s.submitted_at && <> · submitted {formatDateTime(s.submitted_at)}</>}
           </p>
@@ -438,7 +438,7 @@ function MarkingPane({
             <FileText className="h-5 w-5" strokeWidth={1.9} />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-ink">{s.document_file_name ?? "Submitted document"}</p>
+            <p className="line-clamp-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{s.document_file_name ?? "Submitted document"}</p>
             <p className="text-xs text-ink-3">Download and read it, then record your mark below.</p>
           </div>
           {s.document_download_url && (
@@ -645,11 +645,11 @@ function MarkForm({
         <Textarea id="essay-feedback" rows={6} value={feedback} onChange={(e) => setFeedback(e.target.value)} />
       </Field>
 
-      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex-col-reverse lg:items-stretch xl:flex-row xl:items-center">
         {s.current_mark_id ? (
           <Link
             href={`/dashboard/approval-centre/marks/${s.current_mark_id}`}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 no-underline hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+            className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-slate-500 no-underline hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
           >
             Mark history <ExternalLink className="h-3 w-3" />
           </Link>
@@ -658,7 +658,7 @@ function MarkForm({
             {requiresModeration ? "A moderator checks the mark before learners see it." : "Learners see the result only once it's published."}
           </span>
         )}
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-col gap-2 sm:flex-none sm:flex-row sm:flex-wrap">
           {requiresModeration ? (
             <>
               <Button

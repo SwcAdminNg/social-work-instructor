@@ -207,7 +207,7 @@ export function QuestionCard({
                 title={correct ? "Correct answer" : "Mark as correct"}
                 onClick={() => toggleCorrect(o, i)}
                 className={cn(
-                  "grid h-6 w-6 flex-shrink-0 cursor-pointer place-items-center border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60",
+                  "relative grid h-6 w-6 flex-shrink-0 cursor-pointer before:absolute before:-inset-1.5 before:content-[''] place-items-center border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60",
                   multiple ? "rounded-md" : "rounded-full",
                   correct
                     ? "border-deep bg-deep text-white dark:border-brand dark:bg-brand"

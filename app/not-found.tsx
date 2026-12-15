@@ -43,7 +43,7 @@ export default function NotFound() {
             <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-3 p-0">
               {LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="sw-link text-white/80 hover:text-white">
+                  <Link href={link.href} className="sw-link min-h-9 text-white/80 hover:text-white">
                     {link.label}
                   </Link>
                 </li>

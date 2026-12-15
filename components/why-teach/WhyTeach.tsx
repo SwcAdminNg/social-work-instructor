@@ -152,7 +152,7 @@ export default function WhyTeach() {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-swc-label underline underline-offset-4"
+                        className="mt-1.5 inline-flex min-h-9 items-center gap-1.5 text-[0.82rem] font-semibold text-swc-label underline underline-offset-4"
                       >
                         Source: {item.source}
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />

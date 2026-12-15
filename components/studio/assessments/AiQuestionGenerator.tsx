@@ -556,7 +556,7 @@ function DocumentPicker({
             {error ? <AlertTriangle className="h-5 w-5" /> : <FileText className="h-5 w-5" strokeWidth={1.9} />}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-ink">{file.name}</p>
+            <p className="line-clamp-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{file.name}</p>
             <p className={cn("text-xs", error ? "text-rose-600 dark:text-rose-300" : "text-ink-3")}>
               {error ?? formatBytes(file.size)}
             </p>
