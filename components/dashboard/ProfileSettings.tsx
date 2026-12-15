@@ -30,7 +30,7 @@ export function ProfileSettings() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
-  const { update } = useSession();
+  const { data: session, update } = useSession();
   const profilePhotoPrompt = searchParams.has("profile_photo");
   const photoUploadCallbackUrl = searchParams.get("callbackUrl");
 
@@ -45,6 +45,7 @@ export function ProfileSettings() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const photoSectionRef = useRef<HTMLElement>(null);
   const hasScrolledToPhotoPrompt = useRef(false);
+  const syncedAccessFor = useRef<ProfileUser | null>(null);
 
   // Profile Form State
   const [firstName, setFirstName] = useState("");
@@ -112,15 +113,16 @@ export function ProfileSettings() {
     }
   }, [user, hasSynced]);
 
+  // Copy fresh permissions into the session, once per loaded profile and only when they differ.
+  // `update` and `session` change after every update, so without the ref this would loop.
   useEffect(() => {
-    if (!user || !("access" in user)) return;
+    if (!user || !("access" in user) || !session || syncedAccessFor.current === user) return;
+    syncedAccessFor.current = user;
 
-    const timeout = window.setTimeout(() => {
-      update({ access: user.access ?? null });
-    }, 0);
-
-    return () => window.clearTimeout(timeout);
-  }, [update, user]);
+    const access = user.access ?? null;
+    const sessionAccess = (session as { access?: UserAccess | null }).access ?? null;
+    if (JSON.stringify(access) !== JSON.stringify(sessionAccess)) void update({ access });
+  }, [session, update, user]);
 
   // Username Availability Checker (Debounced)
   useEffect(() => {
