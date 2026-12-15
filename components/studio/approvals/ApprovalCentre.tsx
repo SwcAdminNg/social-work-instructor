@@ -148,7 +148,7 @@ export function ApprovalCentre({ init }: { init: ApprovalCentreInit }) {
   const urgent = (c.overdue ?? 0) > 0 && reviewerMode;
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6">
       <PageHeader
         eyebrow="Inbox"
         title="Approval Centre"
@@ -213,7 +213,7 @@ export function ApprovalCentre({ init }: { init: ApprovalCentreInit }) {
       </div>
 
       {(isSubmitted ? submitted.isPending : list.isPending) ? (
-        <Card padded={false} className="divide-y divide-slate-100 dark:divide-ink-line">
+        <Card padded={false} className="divide-y divide-line">
           {[0, 1, 2, 3, 4].map((i) => (
             <div key={i} className="flex items-center gap-4 px-5 py-4">
               <Skeleton className="h-10 w-10 rounded-xl" />
@@ -257,13 +257,13 @@ export function ApprovalCentre({ init }: { init: ApprovalCentreInit }) {
       ) : (
         <>
           {isSubmitted && (
-            <p className="-mb-2 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="-mb-2 flex items-center gap-1.5 text-xs text-ink-3">
               <UserRoundSearch className="h-3.5 w-3.5" />
               {rows.length} of your submission{rows.length === 1 ? " is" : "s are"} with reviewers. Open one to follow its progress or withdraw it.
             </p>
           )}
           <Card padded={false} className="overflow-hidden">
-            <ul className="divide-y divide-slate-100 dark:divide-ink-line">
+            <ul className="divide-y divide-line">
               {rows.map((r) => (
                 <InboxRow key={`${r.kind}-${r.id}`} row={r} recent={recent} submitted={isSubmitted} />
               ))}
@@ -307,10 +307,10 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
             <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
           </span>
           <div className="min-w-0">
-            <p className="truncate font-semibold text-slate-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">
+            <p className="truncate font-semibold text-ink group-hover:text-brand-700 dark:group-hover:text-brand-300">
               {r.item_title || r.course_title || "Untitled"}
             </p>
-            <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 truncate text-xs text-ink-3">
               {typeLabel}
               {showCourse && <> · {r.course_title}</>}
             </p>
@@ -349,7 +349,7 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
               <span className="truncate">
                 {r.reviewer?.name ? (
                   <>
-                    With <span className="font-medium text-slate-700 dark:text-slate-200">{r.reviewer.name}</span>
+                    With <span className="font-medium text-ink-2">{r.reviewer.name}</span>
                   </>
                 ) : r.status === "READY_TO_PUBLISH" ? (
                   "Waiting for an admin to publish"
@@ -390,7 +390,7 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
             <span
               className={cn(
                 "inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium",
-                r.is_overdue ? "text-rose-600 dark:text-rose-300" : "text-slate-500 dark:text-slate-400",
+                r.is_overdue ? "text-rose-600 dark:text-rose-300" : "text-ink-3",
               )}
               title={formatDateTime(r.due_at)}
             >
@@ -398,7 +398,7 @@ function InboxRow({ row: r, recent, submitted }: { row: SubmittedRow; recent: bo
               {r.is_overdue ? `Overdue · ${relativeTime(r.due_at)}` : `Due ${relativeTime(r.due_at)}`}
             </span>
           ) : submitted && r.submitted_at ? (
-            <span className="whitespace-nowrap text-xs text-slate-500 dark:text-slate-400" title={formatDateTime(r.submitted_at)}>
+            <span className="whitespace-nowrap text-xs text-ink-3" title={formatDateTime(r.submitted_at)}>
               Submitted {relativeTime(r.submitted_at)}
             </span>
           ) : (

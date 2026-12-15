@@ -171,7 +171,7 @@ export function ItemRow({
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
         "group/item relative flex items-center gap-2 rounded-xl border border-transparent bg-white pr-2 transition-colors hover:border-slate-200 hover:bg-slate-50/80 dark:bg-transparent dark:hover:border-ink-line dark:hover:bg-white/[0.03]",
-        isDragging && "z-10 border-brand-300 bg-white shadow-[0_18px_40px_-20px_rgba(15,23,42,0.45)] dark:border-brand-400/50 dark:bg-ink-raised",
+        isDragging && "z-10 border-brand-300 bg-card shadow-[0_18px_40px_-20px_rgba(14,31,23,0.45)] dark:border-brand-400/50",
         readOnly && "pl-2",
       )}
     >
@@ -205,14 +205,14 @@ export function ItemRow({
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex min-w-0 items-center gap-2">
-            <span className="text-xs font-semibold tabular-nums text-slate-400 dark:text-slate-500">{index + 1}.</span>
-            <span className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{item.title}</span>
+            <span className="text-xs font-semibold tabular-nums text-ink-3">{index + 1}.</span>
+            <span className="truncate text-sm font-semibold text-ink">{item.title}</span>
           </span>
-          <span className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-medium text-slate-500 dark:text-slate-400">{meta.label}</span>
+          <span className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-3">
+            <span className="font-medium text-ink-3">{meta.label}</span>
             {parts.map((p, i) => (
               <span key={i} className="inline-flex min-w-0 items-center gap-2">
-                <span className="text-slate-300 dark:text-slate-600">·</span>
+                <span className="text-ink-3">·</span>
                 {p}
               </span>
             ))}

@@ -113,7 +113,7 @@ function GuestLecturers({ section, readOnly }: { section: Section; readOnly: boo
             }}
             placeholder="Full name, then Enter"
             aria-label="Guest lecturer name"
-            className="h-6 w-44 rounded-full border border-brand-300 bg-white px-2.5 text-xs outline-none ring-4 ring-brand-400/15 dark:border-brand-400/60 dark:bg-ink-page/60 dark:text-white"
+            className="h-6 w-44 rounded-full border border-brand-300 bg-card px-2.5 text-xs outline-none ring-4 ring-brand-400/15 dark:border-brand-400/60 dark:text-white"
           />
         ) : (
           <button
@@ -185,12 +185,12 @@ export function SectionCard({
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
-        "scroll-mt-24 rounded-2xl border bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-18px_rgba(16,24,40,0.18)] transition-[box-shadow,border-color] dark:bg-ink-surface dark:shadow-none",
+        "scroll-mt-24 rounded-2xl border bg-card shadow-[0_1px_2px_rgba(14,31,23,0.04),0_8px_24px_-18px_rgba(14,31,23,0.18)] transition-[box-shadow,border-color] dark:shadow-none",
         isDragging
-          ? "relative z-20 border-brand-300 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.5)] dark:border-brand-400/50"
+          ? "relative z-20 border-brand-300 shadow-[0_30px_60px_-30px_rgba(14,31,23,0.5)] dark:border-brand-400/50"
           : highlighted
             ? "border-brand-400 ring-4 ring-brand-400/15 dark:border-brand-400/70"
-            : "border-slate-200/80 dark:border-ink-line",
+            : "border-line",
       )}
     >
       {/* Header */}
@@ -223,11 +223,11 @@ export function SectionCard({
               value={section.title}
               disabled={readOnly}
               ariaLabel="Module title"
-              className="font-display text-[15px] font-bold tracking-tight text-slate-900 dark:text-white"
+              className="font-display text-[15px] font-bold tracking-tight text-ink"
               onSave={(title) => run(() => studioApi.updateSection(courseId, section.id, { title }), { success: "Module renamed" })}
             />
           </div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-ink-3">
             <span>{plural(items.length, "item")}</span>
             {minutes > 0 && <span>{formatMinutes(minutes)}</span>}
             <GuestLecturers section={section} readOnly={readOnly} />
@@ -267,9 +267,9 @@ export function SectionCard({
 
       {/* Items */}
       {!collapsed && (
-        <div className="border-t border-slate-100 px-2 pb-2 pt-1.5 sm:px-3 dark:border-ink-line">
+        <div className="border-t border-line px-2 pb-2 pt-1.5 sm:px-3">
           {items.length ? (
-            <DndContext sensors={sensors} collisionDetection={closestCenter} modifiers={[verticalOnly]} onDragEnd={onDragEnd}>
+            <DndContext id={`module-items-${section.id}`} sensors={sensors} collisionDetection={closestCenter} modifiers={[verticalOnly]} onDragEnd={onDragEnd}>
               <SortableContext items={items.map((i) => i.id)} strategy={verticalListSortingStrategy}>
                 <ul className="flex flex-col gap-0.5">
                   {items.map((item, i) => (
@@ -287,7 +287,7 @@ export function SectionCard({
               </SortableContext>
             </DndContext>
           ) : (
-            <p className="px-3 py-4 text-sm text-slate-500 dark:text-slate-400">
+            <p className="px-3 py-4 text-sm text-ink-3">
               {readOnly ? "This module has no items." : "This module is empty. Add a video, reading, live class or assessment."}
             </p>
           )}
@@ -295,7 +295,7 @@ export function SectionCard({
             <button
               type="button"
               onClick={onAddItem}
-              className="mt-1 flex w-full cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-500 transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700 dark:border-ink-line dark:text-slate-400 dark:hover:border-brand-400/40 dark:hover:bg-brand-400/5 dark:hover:text-brand-300"
+              className="mt-1 flex w-full cursor-pointer items-center gap-2 rounded-xl border border-dashed border-line px-3 py-2.5 text-sm font-semibold text-slate-500 transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700 dark:text-slate-400 dark:hover:border-brand-400/40 dark:hover:bg-brand-400/5 dark:hover:text-brand-300"
             >
               <span className="grid h-6 w-6 place-items-center rounded-lg bg-slate-100 dark:bg-white/6">
                 <Plus className="h-3.5 w-3.5" />

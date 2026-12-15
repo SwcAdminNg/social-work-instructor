@@ -36,9 +36,9 @@ export function PassMarkControl({
     <div className={cn("flex flex-col gap-4", disabled && "opacity-60")}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex items-baseline gap-1">
-          <span className="font-display text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums dark:text-white">{value}</span>
+          <span className="font-display text-4xl font-bold tracking-[-0.03em] text-ink tabular-nums">{value}</span>
           <span className="text-lg font-bold text-slate-400">%</span>
-          <span className="ml-2 text-sm text-slate-500 dark:text-slate-400">overall score</span>
+          <span className="ml-2 text-sm text-ink-3">overall score</span>
         </div>
         <div className="flex items-center gap-2">
           <label htmlFor={`${id}-n`} className="sr-only">
@@ -54,7 +54,7 @@ export function PassMarkControl({
               value={value}
               disabled={disabled}
               onChange={(e) => onChange(clamp(Number(e.target.value)))}
-              className="h-9 w-20 rounded-lg border border-slate-200 bg-white pl-3 pr-7 text-sm font-semibold tabular-nums text-slate-900 outline-none transition [appearance:textfield] focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed dark:border-ink-line dark:bg-ink-page/60 dark:text-white [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="h-9 w-20 rounded-lg border border-line bg-card pl-3 pr-7 text-sm font-semibold tabular-nums text-ink outline-none transition [appearance:textfield] focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
             <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">%</span>
           </div>
@@ -101,7 +101,7 @@ export function PassMarkControl({
               "h-8 cursor-pointer rounded-full border px-3 text-xs font-semibold tabular-nums transition disabled:cursor-not-allowed",
               p === value
                 ? "border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-400 dark:bg-brand-400/12 dark:text-brand-300"
-                : "border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-ink-line dark:text-slate-300 dark:hover:bg-white/5",
+                : "border-line text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-white/5",
             )}
           >
             {p}%{p === DEFAULT_CERTIFICATE_PASS_MARK ? " · default" : ""}
@@ -111,10 +111,10 @@ export function PassMarkControl({
 
       {!compact && (
         <div className="rounded-xl bg-slate-50 p-3.5 text-xs leading-5 text-slate-600 dark:bg-white/[0.03] dark:text-slate-300">
-          <p className="font-semibold text-slate-700 dark:text-slate-200">Example</p>
+          <p className="font-semibold text-ink-2">Example</p>
           <p className="mt-1">
             A learner whose best scores are {SAMPLE.map((s) => `${s}%`).join(", ")} averages{" "}
-            <span className="font-semibold tabular-nums text-slate-900 dark:text-white">{average}%</span>
+            <span className="font-semibold tabular-nums text-ink">{average}%</span>
             {" — "}
             <span
               className={cn(

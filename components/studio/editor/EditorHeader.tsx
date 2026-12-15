@@ -119,7 +119,7 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
             type="button"
             onClick={() => onGoToTab("pricing")}
             aria-label={course.thumbnail_url ? "Change cover image" : "Add a cover image"}
-            className="group relative hidden aspect-video w-28 flex-shrink-0 cursor-pointer overflow-hidden rounded-xl bg-gradient-to-br from-brand-500 to-brand-800 ring-1 ring-black/5 sm:block dark:ring-white/10"
+            className="group relative hidden aspect-video w-28 flex-shrink-0 cursor-pointer overflow-hidden rounded-[16px] bg-gradient-to-br from-brand-500 to-brand-800 sm:block"
           >
             {course.thumbnail_url ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -143,12 +143,12 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
                 </Badge>
               )}
             </div>
-            <h1 className="mt-1.5 flex min-w-0 font-display text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl dark:text-white">
+            <h1 className="sw-title mt-1.5 flex min-w-0 text-[1.5rem] text-ink sm:text-[1.85rem]">
               <InlineText
                 value={course.title}
                 disabled={readOnly}
                 ariaLabel="Course title"
-                className="min-w-0"
+                className="min-w-0 [&>span]:line-clamp-2 [&>span]:whitespace-normal"
                 onSave={(title) =>
                   run(() => studioApi.updateCourse(courseId, { title }), {
                     success: governanceEnabled && lifecycle === "PUBLISHED" ? "Title saved to your draft" : "Title updated",
@@ -156,13 +156,13 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
                 }
               />
             </h1>
-            <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-slate-500 dark:text-slate-400">
+            <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-ink-3">
               <span>{plural(stats.modules, "module")}</span>
-              <span className="text-slate-300 dark:text-slate-600">·</span>
+              <span className="text-ink-3">·</span>
               <span>{plural(stats.lessons + stats.assessments, "item")}</span>
               {duration && (
                 <>
-                  <span className="text-slate-300 dark:text-slate-600">·</span>
+                  <span className="text-ink-3">·</span>
                   <span className="inline-flex items-center gap-1">
                     <Clock3 className="h-3.5 w-3.5" /> {duration}
                   </span>
@@ -172,7 +172,7 @@ export function EditorHeader({ onGoToTab }: { onGoToTab: (tab: "review" | "prici
           </div>
         </div>
 
-        <div className={cn("flex flex-shrink-0 flex-wrap items-center gap-2")}>
+        <div className={cn("flex flex-shrink-0 flex-wrap items-center gap-2 max-sm:gap-1.5 max-sm:[&_button]:!px-3")}>
           <Button variant="outline" icon={MonitorPlay} onClick={() => setPreviewOpen(true)}>
             Preview as learner
           </Button>

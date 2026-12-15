@@ -132,7 +132,7 @@ export function EssayMarking({
   const title = context?.itemTitle ?? "Essay submissions";
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6">
+    <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
       <div>
         <Link
           href="/dashboard/assessments"
@@ -177,9 +177,9 @@ export function EssayMarking({
       {context?.essay?.question && (
         <Card className="bg-gradient-to-br from-white to-brand-50/40 dark:from-ink-surface dark:to-brand-400/[0.04]">
           <p className="text-[11px] font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">The question</p>
-          <p className="mt-1.5 font-display text-[15px] font-semibold leading-7 text-slate-900 dark:text-white">{context.essay.question}</p>
+          <p className="mt-1.5 font-display text-[15px] font-semibold leading-7 text-ink">{context.essay.question}</p>
           {context.essay.description && (
-            <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-500 dark:text-slate-400">{context.essay.description}</p>
+            <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-ink-3">{context.essay.description}</p>
           )}
         </Card>
       )}
@@ -233,7 +233,7 @@ export function EssayMarking({
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-[22rem_1fr]">
           <Card padded={false} className="overflow-hidden lg:sticky lg:top-4">
-            <div className="border-b border-slate-100 p-3 dark:border-ink-line">
+            <div className="border-b border-line p-3">
               <Segmented<Bucket>
                 size="sm"
                 value={bucket}
@@ -248,7 +248,7 @@ export function EssayMarking({
               />
             </div>
             {visible.length === 0 ? (
-              <p className="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400">Nothing here right now.</p>
+              <p className="px-4 py-10 text-center text-sm text-ink-3">Nothing here right now.</p>
             ) : (
               <ul className="max-h-[70vh] overflow-y-auto p-1.5" aria-label="Submissions">
                 {visible.map((s) => {
@@ -269,17 +269,17 @@ export function EssayMarking({
                       >
                         <Avatar name={s.user_full_name ?? s.user_email} size="sm" />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-slate-900 dark:text-white">
+                          <span className="block truncate text-sm font-semibold text-ink">
                             {s.user_full_name ?? s.user_email ?? "Learner"}
                           </span>
-                          <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+                          <span className="block truncate text-xs text-ink-3">
                             {s.submitted_at ? `Submitted ${relativeTime(s.submitted_at)}` : s.user_email}
                           </span>
                         </span>
                         <span className="flex flex-col items-end gap-1">
                           <MarkStatusBadge status={s.result_status} published={s.is_published} />
                           {score !== null && score !== undefined && (
-                            <span className="text-xs font-bold text-slate-700 dark:text-slate-200">{score}%</span>
+                            <span className="text-xs font-bold text-ink-2">{score}%</span>
                           )}
                         </span>
                       </button>
@@ -412,8 +412,8 @@ function MarkingPane({
       <div className="flex flex-wrap items-center gap-3">
         <Avatar name={s.user_full_name ?? s.user_email} />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-base font-bold text-slate-900 dark:text-white">{s.user_full_name ?? "Learner"}</p>
-          <p className="truncate text-sm text-slate-500 dark:text-slate-400">
+          <p className="truncate font-display text-base font-bold text-ink">{s.user_full_name ?? "Learner"}</p>
+          <p className="truncate text-sm text-ink-3">
             {s.user_email}
             {s.submitted_at && <> · submitted {formatDateTime(s.submitted_at)}</>}
           </p>
@@ -423,7 +423,7 @@ function MarkingPane({
 
       {/* The essay */}
       {s.content_text ? (
-        <div className="rounded-xl border border-slate-200/80 bg-[#fffdf8] dark:border-ink-line dark:bg-white/[0.02]">
+        <div className="rounded-xl border border-line bg-paper dark:bg-white/[0.02]">
           <div className="flex items-center justify-between border-b border-slate-200/70 px-5 py-2.5 text-xs text-slate-500 dark:border-ink-line dark:text-slate-400">
             <span className="font-semibold uppercase tracking-wider">Submission</span>
             <span>{words.toLocaleString()} words</span>
@@ -433,13 +433,13 @@ function MarkingPane({
           </article>
         </div>
       ) : s.document_download_url || s.document_file_name ? (
-        <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-ink-line dark:bg-ink-surface">
+        <div className="flex items-center gap-3 rounded-xl border border-line bg-card p-4">
           <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-500/12 dark:text-sky-300">
             <FileText className="h-5 w-5" strokeWidth={1.9} />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{s.document_file_name ?? "Submitted document"}</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Download and read it, then record your mark below.</p>
+            <p className="truncate text-sm font-semibold text-ink">{s.document_file_name ?? "Submitted document"}</p>
+            <p className="text-xs text-ink-3">Download and read it, then record your mark below.</p>
           </div>
           {s.document_download_url && (
             <a
@@ -506,21 +506,21 @@ function MarkSummary({
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl bg-slate-50 p-4 dark:bg-white/[0.03]">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Score</p>
-          <p className="mt-1 font-display text-2xl font-extrabold text-slate-900 dark:text-white">
+          <p className="text-xs font-semibold text-ink-3">Score</p>
+          <p className="mt-1 font-display text-2xl font-extrabold text-ink">
             {score !== null && score !== undefined ? `${score}%` : "—"}
           </p>
         </div>
         <div className="rounded-xl bg-slate-50 p-4 dark:bg-white/[0.03]">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Status</p>
-          <p className="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">{st.label}</p>
-          {st.description && <p className="text-xs text-slate-500 dark:text-slate-400">{st.description}</p>}
+          <p className="text-xs font-semibold text-ink-3">Status</p>
+          <p className="mt-1.5 text-sm font-semibold text-ink">{st.label}</p>
+          {st.description && <p className="text-xs text-ink-3">{st.description}</p>}
         </div>
       </div>
       {feedback && (
         <div>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Feedback</p>
-          <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-700 dark:text-slate-200">{feedback}</p>
+          <p className="text-xs font-semibold text-ink-3">Feedback</p>
+          <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-ink-2">{feedback}</p>
         </div>
       )}
       {!canMark && (
@@ -586,7 +586,7 @@ function MarkForm({
   const pending = grade.isPending ? grade.variables : null;
 
   return (
-    <div className="flex flex-col gap-4 border-t border-slate-100 pt-5 dark:border-ink-line">
+    <div className="flex flex-col gap-4 border-t border-line pt-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <Field label="Score" htmlFor="essay-score" error={score && !scoreValid ? "Enter a score from 0 to 100." : undefined} className="sm:w-40">
           <div className="relative">
@@ -605,7 +605,7 @@ function MarkForm({
           </div>
         </Field>
         <div className="flex-1">
-          <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">Against the pass mark</p>
+          <p className="text-[13px] font-semibold text-ink-2">Against the pass mark</p>
           <div className="relative mt-3 h-2.5 rounded-full bg-slate-100 dark:bg-white/8">
             <div
               className={cn(
@@ -622,7 +622,7 @@ function MarkForm({
               />
             )}
           </div>
-          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-2 text-xs text-ink-3">
             {passMark !== null ? `Pass mark is ${passMark}%.` : "Pass mark not available."}{" "}
             {suggested && <span className="font-semibold">{suggested === "PASS" ? "This would be a pass." : "This would not pass."}</span>}
           </p>

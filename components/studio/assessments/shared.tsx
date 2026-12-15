@@ -104,7 +104,7 @@ export function SaveIndicator({ className }: { className?: string }) {
   const { pending, lastSavedAt, failed } = useSaveTracker();
   if (pending > 0) {
     return (
-      <span className={cn("inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400", className)} aria-live="polite">
+      <span className={cn("inline-flex items-center gap-1.5 text-xs font-medium text-ink-3", className)} aria-live="polite">
         <Spinner className="h-3.5 w-3.5" />
         Saving…
       </span>
@@ -120,7 +120,7 @@ export function SaveIndicator({ className }: { className?: string }) {
     );
   }
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400", className)} aria-live="polite">
+    <span className={cn("inline-flex items-center gap-1.5 text-xs font-medium text-ink-3", className)} aria-live="polite">
       <CloudCheck className="h-3.5 w-3.5 text-brand-600 dark:text-brand-300" strokeWidth={2} />
       Saved
     </span>
@@ -273,7 +273,7 @@ export function CorrectMark({ correct, multiple }: { correct?: boolean; multiple
         "grid h-5 w-5 flex-shrink-0 place-items-center border",
         multiple ? "rounded-md" : "rounded-full",
         correct
-          ? "border-brand-600 bg-brand-600 text-white dark:border-brand-400 dark:bg-brand-400 dark:text-[#06130d]"
+          ? "border-deep bg-deep text-white dark:border-brand dark:bg-brand"
           : "border-slate-300 bg-white dark:border-white/20 dark:bg-transparent",
       )}
     >

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChevronRight, CircleCheckBig, type LucideIcon } from "lucide-react";
-import { Card, CardHeader, cn, toneClasses } from "@/components/ui/primitives";
+import { ChevronRight, CircleCheckBig, type LucideIcon } from "lucide-react";
+import { cn, toneClasses } from "@/components/ui/primitives";
 import type { Tone } from "@/lib/studio/labels";
+import { SectionHead } from "./SectionHead";
 
 export type AttentionItem = {
   key: string;
@@ -30,83 +31,63 @@ export function AttentionList({
   emptyHint?: string;
 }) {
   return (
-    <Card padded={false} className="overflow-hidden">
-      <div className="px-5 pt-5 sm:px-6 sm:pt-6">
-        <CardHeader
-          title="Needs your attention"
-          description={items.length ? "The most useful things to do next, most urgent first." : undefined}
-          className="mb-4"
-          actions={
-            inboxHref && total > items.length ? (
-              <Link
-                href={inboxHref}
-                className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 no-underline hover:underline dark:text-brand-300"
-              >
-                View all {total} <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            ) : undefined
-          }
-        />
-      </div>
+    <section aria-labelledby="home-attention" className="flex flex-col gap-3">
+      <SectionHead
+        id="home-attention"
+        title="Needs your attention"
+        href={inboxHref && total > items.length ? inboxHref : undefined}
+        linkLabel={`View all ${total}`}
+      />
       {items.length === 0 ? (
-        <div className="mx-5 mb-5 flex items-center gap-4 rounded-xl border border-dashed border-slate-200 px-5 py-6 sm:mx-6 sm:mb-6 dark:border-ink-line">
-          <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/12 dark:text-emerald-300">
-            <CircleCheckBig className="h-5 w-5" strokeWidth={2} />
+        <div className="lms-milk flex items-center gap-4 px-5 py-6 sm:px-6">
+          <span className="grid h-11 w-11 flex-none place-items-center rounded-[14px] bg-card text-accent shadow-[inset_0_0_0_1px_var(--sw-line)] dark:bg-white/[0.06]">
+            <CircleCheckBig className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
           </span>
           <div>
-            <p className="font-display text-[15px] font-bold text-slate-900 dark:text-white">You&apos;re all caught up</p>
-            <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-              {emptyHint ?? "Nothing is waiting on you right now."}
-            </p>
+            <p className="m-0 text-[1rem] font-semibold text-ink">You&apos;re all caught up</p>
+            <p className="m-0 mt-0.5 text-sm text-ink-2">{emptyHint ?? "Nothing is waiting on you right now."}</p>
           </div>
         </div>
       ) : (
-        <ul className="m-0 list-none divide-y divide-slate-100 border-t border-slate-100 p-0 dark:divide-ink-line dark:border-ink-line">
+        <ul className="lms-group m-0 list-none p-0">
           {items.map((item) => {
             const Icon = item.icon;
             return (
-              <li key={item.key}>
+              <li key={item.key} className="border-t border-line first:border-t-0">
                 <Link
                   href={item.href}
-                  className="group flex items-center gap-4 px-5 py-4 no-underline transition hover:bg-slate-50/80 focus-visible:bg-slate-50 focus-visible:outline-none sm:px-6 dark:hover:bg-white/[0.03] dark:focus-visible:bg-white/[0.03]"
+                  className="group flex items-center gap-4 px-4 py-4 text-inherit no-underline transition-colors hover:bg-[color-mix(in_srgb,var(--sw-ink)_3.5%,transparent)] sm:px-5"
                 >
-                  <span className={cn("grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl ring-1 ring-inset", toneClasses(item.tone))}>
-                    <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
+                  <span className={cn("grid h-10 w-10 flex-none place-items-center rounded-[11px] ring-1 ring-inset", toneClasses(item.tone))}>
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span
-                        className={cn(
-                          "text-[11px] font-bold uppercase tracking-wider",
-                          item.tone === "warning"
-                            ? "text-amber-700 dark:text-amber-300"
-                            : item.tone === "danger"
-                              ? "text-rose-600 dark:text-rose-300"
-                              : "text-slate-400 dark:text-slate-500",
-                        )}
-                      >
-                        {item.eyebrow}
-                      </span>
-                      {item.meta && <span className="text-xs text-slate-400 dark:text-slate-500">· {item.meta}</span>}
+                    <span
+                      className={cn(
+                        "flex flex-wrap items-center gap-x-1.5 text-[0.78rem] font-medium",
+                        item.tone === "warning"
+                          ? "text-amber-700 dark:text-amber-300"
+                          : item.tone === "danger"
+                            ? "text-rose-600 dark:text-rose-300"
+                            : "text-ink-3",
+                      )}
+                    >
+                      {item.eyebrow}
+                      {item.meta && <span className="text-ink-3">· {item.meta}</span>}
                     </span>
-                    <span className="mt-0.5 block truncate text-sm font-bold text-slate-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">
-                      {item.title}
-                    </span>
-                    {item.description && (
-                      <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-400">{item.description}</span>
-                    )}
+                    <span className="mt-0.5 block truncate text-[0.95rem] font-semibold text-ink">{item.title}</span>
+                    {item.description && <span className="mt-0.5 block truncate text-[0.84rem] text-ink-2">{item.description}</span>}
                   </span>
-                  <span className="hidden flex-shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-600 ring-1 ring-inset ring-slate-200 transition group-hover:bg-brand-600 group-hover:text-white group-hover:ring-brand-600 sm:inline-flex dark:text-slate-300 dark:ring-ink-line dark:group-hover:bg-brand-400 dark:group-hover:text-[#06130d] dark:group-hover:ring-brand-400">
-                    {item.cta}
-                    <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.4} />
+                  <span className="flex flex-none items-center gap-0.5 text-[0.88rem] font-semibold text-accent">
+                    <span className="hidden sm:inline">{item.cta}</span>
+                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
-                  <ChevronRight className="h-4 w-4 flex-shrink-0 text-slate-300 sm:hidden" />
                 </Link>
               </li>
             );
           })}
         </ul>
       )}
-    </Card>
+    </section>
   );
 }

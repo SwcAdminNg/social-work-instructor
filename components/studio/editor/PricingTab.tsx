@@ -256,7 +256,7 @@ function CoverImage({ blocked }: { blocked: boolean }) {
           )}
         </div>
         {blocked ? (
-          <p className="text-sm text-slate-500 dark:text-slate-400">The cover image can&apos;t be changed right now.</p>
+          <p className="text-sm text-ink-3">The cover image can&apos;t be changed right now.</p>
         ) : (
           <FileDrop
             accept="image/*"
@@ -324,13 +324,13 @@ function InstructorCredits({ blocked }: { blocked: boolean }) {
   return (
     <Card>
       <CardHeader icon={Users} title="Instructor credits" description="Who's named as teaching this course, in this order." actions={<LiveHint />} />
-      <ul className="flex flex-col divide-y divide-slate-100 rounded-xl border border-slate-200 dark:divide-ink-line dark:border-ink-line">
+      <ul className="flex flex-col divide-y divide-slate-100 rounded-xl border border-line dark:divide-ink-line">
         {list.map((c, i) => (
           <li key={`${c.user_id ?? "ext"}-${c.name}`} className="flex items-center gap-3 px-3 py-2.5">
             <Avatar name={c.name} src={c.profile_picture_url} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{c.name}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{c.user_id ? "Platform instructor" : "External contributor"}</p>
+              <p className="truncate text-sm font-semibold text-ink">{c.name}</p>
+              <p className="text-xs text-ink-3">{c.user_id ? "Platform instructor" : "External contributor"}</p>
             </div>
             {!blocked && (
               <div className="flex items-center gap-0.5">
@@ -353,8 +353,8 @@ function InstructorCredits({ blocked }: { blocked: boolean }) {
           <li key={`guest-${g.name}`} className="flex items-center gap-3 bg-slate-50/60 px-3 py-2.5 dark:bg-white/[0.02]">
             <Avatar name={g.name} src={g.profile_picture_url} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{g.name}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Guest lecturer · managed on its module</p>
+              <p className="truncate text-sm font-semibold text-ink-2">{g.name}</p>
+              <p className="text-xs text-ink-3">Guest lecturer · managed on its module</p>
             </div>
             <Badge size="xs">Guest</Badge>
           </li>
@@ -380,7 +380,7 @@ function InstructorCredits({ blocked }: { blocked: boolean }) {
         </div>
       )}
       {draft.dirty && !blocked && (
-        <div className="mt-4 flex items-center justify-end gap-2 border-t border-slate-100 pt-4 dark:border-ink-line">
+        <div className="mt-4 flex items-center justify-end gap-2 border-t border-line pt-4">
           <span className="mr-auto text-xs font-semibold text-amber-600 dark:text-amber-300">Unsaved changes</span>
           <Button variant="outline" size="sm" onClick={draft.reset} disabled={saving}>
             Discard

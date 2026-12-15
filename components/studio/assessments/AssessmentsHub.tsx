@@ -166,7 +166,7 @@ export function AssessmentsHub({
   }
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6">
+    <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
       <PageHeader
         eyebrow="Assessments"
         title="Every quiz, essay and exam in one place"
@@ -232,7 +232,7 @@ export function AssessmentsHub({
               />
             ) : (
               <Card padded={false} className="overflow-hidden">
-                <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center dark:border-ink-line">
+                <div className="flex flex-col gap-3 border-b border-line p-4 lg:flex-row lg:items-center">
                   <div className="-mx-1 overflow-x-auto px-1">
                     <Segmented<TypeFilter>
                       value={type}
@@ -254,7 +254,7 @@ export function AssessmentsHub({
                         "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition",
                         finalOnly
                           ? "border-violet-300 bg-violet-50 text-violet-700 dark:border-violet-400/40 dark:bg-violet-500/12 dark:text-violet-300"
-                          : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-ink-line dark:bg-ink-surface dark:text-slate-300",
+                          : "border-line bg-card text-slate-600 hover:bg-slate-50 dark:text-slate-300",
                       )}
                     >
                       <Flag className="h-3.5 w-3.5" />
@@ -301,7 +301,7 @@ export function AssessmentsHub({
                     className="m-4"
                   />
                 ) : (
-                  <ul className="divide-y divide-slate-100 dark:divide-ink-line">
+                  <ul className="divide-y divide-line">
                     {filtered.map((r) => (
                       <AssessmentRow key={r.key} row={r} canMark={!!capabilities.can_mark_essays} />
                     ))}
@@ -311,7 +311,7 @@ export function AssessmentsHub({
             )}
 
             {!!skipped && skipped > 0 && (
-              <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-center text-xs text-ink-3">
                 Showing assessments from your first {courses.length} courses. Open a course directly to see the rest.
               </p>
             )}
@@ -335,7 +335,7 @@ function AssessmentRow({ row: r, canMark }: { row: Row; canMark: boolean }) {
         </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
-            <p className="truncate font-semibold text-slate-900 dark:text-white">{r.item.title}</p>
+            <p className="truncate font-semibold text-ink">{r.item.title}</p>
             <Badge size="xs" tone={r.type === "QUIZ" ? "info" : r.type === "ESSAY" ? "warning" : "violet"}>
               {ASSESSMENT_TYPE_LABELS[r.type]}
             </Badge>
@@ -355,7 +355,7 @@ function AssessmentRow({ row: r, canMark }: { row: Row; canMark: boolean }) {
               </Badge>
             )}
           </div>
-          <p className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs text-ink-3">
             <span className="truncate">{r.courseTitle}</span>
             <span aria-hidden>›</span>
             <span className="truncate">
@@ -369,11 +369,11 @@ function AssessmentRow({ row: r, canMark }: { row: Row; canMark: boolean }) {
       <dl className="grid grid-cols-3 gap-4 pl-[52px] text-xs lg:w-[22rem] lg:flex-shrink-0 lg:pl-0">
         <div>
           <dt className="text-slate-400">Pass mark</dt>
-          <dd className="mt-0.5 font-semibold text-slate-800 dark:text-slate-100">{r.passMark !== null ? `${r.passMark}%` : "—"}</dd>
+          <dd className="mt-0.5 font-semibold text-ink">{r.passMark !== null ? `${r.passMark}%` : "—"}</dd>
         </div>
         <div>
           <dt className="text-slate-400">{r.type === "ESSAY" ? "Format" : "Questions"}</dt>
-          <dd className="mt-0.5 font-semibold text-slate-800 dark:text-slate-100">
+          <dd className="mt-0.5 font-semibold text-ink">
             {r.type === "ESSAY"
               ? r.item.assessment?.essay?.submission_mode === "DOCUMENT"
                 ? "Upload"
@@ -385,7 +385,7 @@ function AssessmentRow({ row: r, canMark }: { row: Row; canMark: boolean }) {
         </div>
         <div>
           <dt className="text-slate-400">Due</dt>
-          <dd className="mt-0.5 font-semibold text-slate-800 dark:text-slate-100" title={r.due ? relativeTime(r.due) : undefined}>
+          <dd className="mt-0.5 font-semibold text-ink" title={r.due ? relativeTime(r.due) : undefined}>
             {r.due ? (
               <span className="inline-flex items-center gap-1">
                 <CalendarClock className="h-3 w-3 text-slate-400" />

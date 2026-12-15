@@ -209,7 +209,7 @@ export function DiffSummary({ diff, className }: { diff: RevisionDiff; className
               Touches assessments
             </Badge>
           )}
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-ink-3">
             {diff.is_live_computation ? "Live comparison — updates as you edit" : "Recorded when it was submitted"}
           </span>
         </div>
@@ -224,8 +224,8 @@ export function DiffSummary({ diff, className }: { diff: RevisionDiff; className
         </div>
       </div>
       {diff.computed_risk && (
-        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-          <span className="font-semibold text-slate-900 dark:text-white">Review route:</span> {RISK[diff.computed_risk].description}
+        <p className="mt-3 text-sm text-ink-2">
+          <span className="font-semibold text-ink">Review route:</span> {RISK[diff.computed_risk].description}
         </p>
       )}
       {reasons.length > 0 && (
@@ -257,7 +257,7 @@ export function ReasonLine({ reason }: { reason: string }) {
   const text = m?.[2] ?? reason;
   const dot = level === "HIGH" ? "bg-rose-500" : level === "MEDIUM" ? "bg-amber-500" : level === "LOW" ? "bg-emerald-500" : "bg-slate-400";
   return (
-    <li className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+    <li className="flex items-start gap-2 text-sm text-ink-2">
       <span className={cn("mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full", dot)} title={level ? RISK[level].label : undefined} />
       <span className="min-w-0 break-words">{text}</span>
     </li>
@@ -277,8 +277,8 @@ function ChangeGroup({ label, changes }: { label: string; changes: DiffChange[] 
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
         </span>
         <div className="min-w-0 flex-1">
-          {parts.length > 0 && <p className="truncate text-xs text-slate-500 dark:text-slate-400">{parts.join(" › ")}</p>}
-          <p className="break-words font-semibold text-slate-900 dark:text-white">{leaf}</p>
+          {parts.length > 0 && <p className="truncate text-xs text-ink-3">{parts.join(" › ")}</p>}
+          <p className="break-words font-semibold text-ink">{leaf}</p>
           <div className="mt-2 flex flex-col gap-2.5">
             {sorted.map((c, i) => (
               <ChangeRow key={`${c.entity}-${c.key ?? i}-${i}`} change={c} />
@@ -298,18 +298,18 @@ function ChangeRow({ change: c }: { change: DiffChange }) {
     <div>
       <div className="flex flex-wrap items-center gap-1.5">
         <DiffOpBadge op={c.op} />
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{entityLabel(c.entity)}</span>
+        <span className="text-xs font-medium text-ink-3">{entityLabel(c.entity)}</span>
         {c.risk && <RiskChip risk={c.risk} />}
       </div>
       {visible.length > 0 && c.op !== "MOVED" && (
-        <dl className="mt-2 divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-100 dark:divide-ink-line dark:border-ink-line">
+        <dl className="mt-2 divide-y divide-slate-100 overflow-hidden rounded-xl border border-line dark:divide-ink-line">
           {visible.map((f) => (
             <FieldChange key={f} field={f} op={c.op} before={c.before?.[f]} after={c.after?.[f]} />
           ))}
         </dl>
       )}
       {c.op === "MOVED" && (c.before || c.after) && (
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-2">
           {visible.map((f) => (
             <span key={f} className="inline-flex items-center gap-1.5">
               {fieldLabel(f)}: <span className="line-through opacity-70">{formatValue(c.before?.[f], f)}</span>
@@ -335,7 +335,7 @@ function RiskChip({ risk }: { risk: Risk }) {
 function FieldChange({ field, op, before, after }: { field: string; op: DiffOp; before: unknown; after: unknown }) {
   return (
     <div className="grid gap-1 bg-white px-3 py-2 sm:grid-cols-[150px_1fr] sm:gap-3 dark:bg-transparent">
-      <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">{fieldLabel(field)}</dt>
+      <dt className="text-xs font-semibold text-ink-3">{fieldLabel(field)}</dt>
       <dd className="min-w-0 text-sm">
         {op === "MODIFIED" ? (
           <div className="flex flex-col gap-1.5 md:flex-row md:items-start md:gap-2">
@@ -362,7 +362,7 @@ export function ValueView({ value, field, tone = "plain" }: { value: unknown; fi
         "min-w-0 flex-1 rounded-md px-2 py-1 text-[13px] leading-5",
         tone === "before" && "bg-rose-50 text-rose-900 dark:bg-rose-500/10 dark:text-rose-200",
         tone === "after" && "bg-emerald-50 text-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-200",
-        tone === "plain" && "px-0 text-slate-700 dark:text-slate-200",
+        tone === "plain" && "px-0 text-ink-2",
       )}
     >
       <p

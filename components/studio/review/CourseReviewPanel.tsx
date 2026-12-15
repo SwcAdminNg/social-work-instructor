@@ -141,8 +141,8 @@ function ActiveRevision({ rev, onSubmit, onPreview }: { rev: Revision; onSubmit:
               <RiskBadge risk={rev.effective_risk ?? rev.computed_risk} />
               <VersionBadge label={rev.proposed_version_label} />
             </div>
-            <h2 className="mt-3 font-display text-xl font-extrabold tracking-tight text-slate-950 dark:text-white">{headline(rev)}</h2>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">{subline(rev, isNew)}</p>
+            <h2 className="mt-3 font-display text-xl font-bold tracking-[-0.03em] text-ink">{headline(rev)}</h2>
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-ink-3">{subline(rev, isNew)}</p>
             {rev.change_summary && (
               <p className="mt-3 max-w-2xl whitespace-pre-wrap border-l-2 border-brand-300 pl-3 text-sm leading-6 text-slate-700 dark:border-brand-500/50 dark:text-slate-200">
                 {rev.change_summary}
@@ -177,7 +177,7 @@ function ActiveRevision({ rev, onSubmit, onPreview }: { rev: Revision; onSubmit:
         </div>
 
         {(rev.submitted_at || rev.author || !!rev.risk_reasons?.length) && (
-          <div className="grid gap-4 border-t border-slate-100 bg-slate-50/50 px-5 py-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 dark:border-ink-line dark:bg-white/[0.015]">
+          <div className="grid gap-4 border-t border-line bg-slate-50/50 px-5 py-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 dark:bg-white/[0.015]">
             <Meta label="Author">{personName(rev.author, "—")}</Meta>
             <Meta label="Submitted">{rev.submitted_at ? <span title={formatDateTime(rev.submitted_at)}>{relativeTime(rev.submitted_at)}</span> : "Not yet"}</Meta>
             <Meta label="Waiting on">{rev.current_stage && !neverSubmitted ? stageLabel(rev.current_stage) : "—"}</Meta>
@@ -186,12 +186,12 @@ function ActiveRevision({ rev, onSubmit, onPreview }: { rev: Revision; onSubmit:
         )}
 
         {stages.length > 0 && (
-          <div className="border-t border-slate-100 px-5 py-5 sm:px-6 dark:border-ink-line">
+          <div className="border-t border-line px-5 py-5 sm:px-6">
             <StageStepper stages={rev.stages} round={rev.round} currentStage={rev.current_stage} />
           </div>
         )}
         {!!rev.risk_reasons?.length && !neverSubmitted && (
-          <details className="group border-t border-slate-100 px-5 py-3 sm:px-6 dark:border-ink-line">
+          <details className="group border-t border-line px-5 py-3 sm:px-6">
             <summary className="cursor-pointer list-none text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
               Why this review route? <span className="text-slate-400 group-open:hidden">({rev.risk_reasons.length} reasons)</span>
             </summary>
@@ -381,11 +381,11 @@ function NoRevision({
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand-100/60 blur-3xl dark:bg-brand-400/10" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-300">How review works</p>
-            <h2 className="mt-1.5 font-display text-xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-clay-ink">How review works</p>
+            <h2 className="mt-1.5 font-display text-xl font-bold tracking-[-0.03em] text-ink">
               {archived ? "This course is archived" : isLive ? "Everything is live" : "Ready when you are"}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-sm leading-6 text-ink-3">
               {archived
                 ? "Learners can't see it. A platform admin can reinstate it, which goes through a quick approval."
                 : isLive
@@ -405,17 +405,17 @@ function NoRevision({
           </div>
           <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[460px]">
             {PIPELINE.map((p, i) => (
-              <li key={p.label} className="relative flex flex-col items-center rounded-xl border border-slate-200 bg-white/80 px-2 py-3 text-center dark:border-ink-line dark:bg-white/[0.03]">
+              <li key={p.label} className="relative flex flex-col items-center rounded-xl border border-line bg-white/80 px-2 py-3 text-center dark:bg-white/[0.03]">
                 <span
                   className={cn(
                     "grid h-9 w-9 place-items-center rounded-full",
-                    i === 0 ? "bg-brand-600 text-white dark:bg-brand-400 dark:text-[#06130d]" : "bg-brand-50 text-brand-600 dark:bg-brand-400/12 dark:text-brand-300",
+                    i === 0 ? "bg-deep text-white dark:bg-brand" : "bg-brand-50 text-brand-600 dark:bg-brand-400/12 dark:text-brand-300",
                   )}
                 >
                   <p.icon className="h-4 w-4" />
                 </span>
-                <span className="mt-2 text-sm font-bold text-slate-900 dark:text-white">{p.label}</span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">{p.hint}</span>
+                <span className="mt-2 text-sm font-bold text-ink">{p.label}</span>
+                <span className="text-[11px] text-ink-3">{p.hint}</span>
               </li>
             ))}
           </ol>
@@ -476,13 +476,13 @@ function VersionHistory({ courseId, perms, lifecycle }: { courseId: string; perm
               key={v.id}
               className={cn(
                 "rounded-xl border p-4",
-                v.is_current ? "border-brand-200 bg-brand-50/40 dark:border-brand-500/30 dark:bg-brand-400/[0.05]" : "border-slate-200 dark:border-ink-line",
+                v.is_current ? "border-brand-200 bg-brand-50/40 dark:border-brand-500/30 dark:bg-brand-400/[0.05]" : "border-line",
               )}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-lg font-extrabold text-slate-900 dark:text-white">v{v.label}</span>
+                    <span className="font-display text-lg font-extrabold text-ink">v{v.label}</span>
                     {v.is_current && (
                       <Badge tone="success" dot pulse size="xs">
                         Live now
@@ -490,7 +490,7 @@ function VersionHistory({ courseId, perms, lifecycle }: { courseId: string; perm
                     )}
                     <RiskBadge risk={v.risk_level} size="xs" />
                   </div>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-ink-3">
                     {v.published_at ? `Published ${formatDate(v.published_at)}` : "Not published"}
                     {v.published_by?.name && ` by ${v.published_by.name}`}
                   </p>
@@ -501,8 +501,8 @@ function VersionHistory({ courseId, perms, lifecycle }: { courseId: string; perm
                   </Button>
                 )}
               </div>
-              {v.reason && <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-200">{v.reason}</p>}
-              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+              {v.reason && <p className="mt-2 text-sm leading-6 text-ink-2">{v.reason}</p>}
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-3">
                 {v.author?.name && (
                   <span className="inline-flex items-center gap-1.5">
                     <Avatar name={v.author.name} size="xs" /> Written by {v.author.name}
@@ -558,7 +558,7 @@ function RevisionHistory({ courseId }: { courseId: string }) {
           {errorMessage(query.error)}
         </Callout>
       ) : list.length === 0 ? (
-        <p className="text-sm text-slate-500 dark:text-slate-400">No revisions yet. One opens with your first edit.</p>
+        <p className="text-sm text-ink-3">No revisions yet. One opens with your first edit.</p>
       ) : (
         <ul className="-mx-2 flex flex-col">
           {list.map((r: OpenRevisionSummary & { proposed_version_label?: string }) => (
@@ -569,10 +569,10 @@ function RevisionHistory({ courseId }: { courseId: string }) {
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white">{REVISION_KIND_LABELS[r.kind] ?? r.kind}</span>
+                    <span className="text-sm font-semibold text-ink">{REVISION_KIND_LABELS[r.kind] ?? r.kind}</span>
                     <RevisionStatusBadge status={r.status} size="xs" />
                   </div>
-                  <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 truncate text-xs text-ink-3">
                     {[personName(r.author, ""), r.round ? `Round ${r.round}` : null, formatDate(r.created_at)].filter(Boolean).join(" · ")}
                   </p>
                 </div>
@@ -595,14 +595,14 @@ function LifecycleCard({ courseId, lifecycle }: { courseId: string; lifecycle: s
       <CardHeader icon={Archive} title="Lifecycle" description="Platform admin controls." />
       {lifecycle === "PUBLISHED" ? (
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-slate-600 dark:text-slate-300">Archiving hides the course from learners and withdraws any open revision. History is kept.</p>
+          <p className="text-sm text-ink-2">Archiving hides the course from learners and withdraws any open revision. History is kept.</p>
           <Button variant="soft-danger" icon={Archive} className="self-start" onClick={() => setConfirm("archive")}>
             Archive course
           </Button>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-slate-600 dark:text-slate-300">Reinstating opens a low-risk revision: one quick approval, then publish.</p>
+          <p className="text-sm text-ink-2">Reinstating opens a low-risk revision: one quick approval, then publish.</p>
           <Button variant="secondary" icon={ArchiveRestore} className="self-start" onClick={() => setConfirm("reinstate")}>
             Reinstate course
           </Button>

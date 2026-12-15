@@ -308,13 +308,13 @@ export function CreateCourseWizard() {
   const isLast = step === STEPS.length - 1;
 
   return (
-    <div ref={topRef} className="mx-auto flex w-full max-w-7xl scroll-mt-24 flex-col gap-6">
+    <div ref={topRef} className="mx-auto flex w-full max-w-[1200px] scroll-mt-24 flex-col gap-6">
       <PageHeader
         eyebrow={
           <button
             type="button"
             onClick={() => router.push("/dashboard/courses")}
-            className="inline-flex cursor-pointer items-center gap-1 hover:underline"
+            className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] normal-case tracking-normal text-ink-3 transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> My courses
           </button>
@@ -334,7 +334,7 @@ export function CreateCourseWizard() {
             {step === 3 && <ReviewStep form={form} governanceEnabled={governanceEnabled} onEdit={goTo} />}
           </div>
 
-          <div className="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-ink-line">
+          <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               {step > 0 && (
                 <Button variant="ghost" icon={ArrowLeft} onClick={() => goTo(step - 1)} disabled={submitting}>
@@ -392,7 +392,7 @@ function Stepper({ step, reached, onSelect }: { step: number; reached: number; o
                 className={cn(
                   "group flex w-full cursor-pointer flex-col items-center gap-2 rounded-xl border p-2 text-center transition sm:flex-row sm:p-3 sm:text-left",
                   current
-                    ? "border-brand-300 bg-white shadow-[0_12px_30px_-22px_rgba(45,106,79,0.8)] dark:border-brand-500/50 dark:bg-ink-surface"
+                    ? "border-brand-300 bg-card shadow-[0_12px_30px_-22px_rgba(45,106,79,0.8)] dark:border-brand-500/50"
                     : "border-transparent hover:border-slate-200 hover:bg-white/70 dark:hover:border-ink-line dark:hover:bg-white/[0.03]",
                 )}
               >
@@ -400,7 +400,7 @@ function Stepper({ step, reached, onSelect }: { step: number; reached: number; o
                   className={cn(
                     "grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl text-sm font-bold transition",
                     current
-                      ? "bg-brand-600 text-white dark:bg-brand-400 dark:text-[#06130d]"
+                      ? "bg-deep text-white dark:bg-brand"
                       : complete
                         ? "bg-brand-50 text-brand-700 ring-1 ring-brand-200 dark:bg-brand-400/12 dark:text-brand-300 dark:ring-brand-400/25"
                         : "bg-slate-100 text-slate-400 dark:bg-white/5 dark:text-slate-500",
@@ -412,7 +412,7 @@ function Stepper({ step, reached, onSelect }: { step: number; reached: number; o
                   <span
                     className={cn(
                       "block truncate text-sm font-semibold",
-                      current ? "text-slate-900 dark:text-white" : "text-slate-600 dark:text-slate-300",
+                      current ? "text-ink" : "text-ink-2",
                     )}
                   >
                     {s.label}
@@ -440,8 +440,8 @@ type StepProps = {
 function StepHeading({ title, description }: { title: string; description: string }) {
   return (
     <div className="mb-6">
-      <h2 className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">{title}</h2>
-      <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{description}</p>
+      <h2 className="font-display text-lg font-bold tracking-tight text-ink">{title}</h2>
+      <p className="mt-1 text-sm leading-6 text-ink-3">{description}</p>
     </div>
   );
 }
@@ -520,7 +520,7 @@ function BasicsStep({ form, errors, set }: StepProps) {
                     "flex min-w-0 cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition",
                     selected
                       ? "border-brand-500 bg-brand-50/70 text-brand-800 ring-4 ring-brand-400/15 dark:border-brand-400 dark:bg-brand-400/10 dark:text-brand-200"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-ink-line dark:bg-ink-surface dark:text-slate-200 dark:hover:border-white/20",
+                      : "border-line bg-card text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:text-slate-200 dark:hover:border-white/20",
                   )}
                 >
                   <Icon
@@ -532,7 +532,7 @@ function BasicsStep({ form, errors, set }: StepProps) {
               );
             })}
             {categories.length === 0 && (
-              <p className="col-span-full py-3 text-sm text-slate-500 dark:text-slate-400">No category matches “{catQuery}”.</p>
+              <p className="col-span-full py-3 text-sm text-ink-3">No category matches “{catQuery}”.</p>
             )}
           </div>
         </div>
@@ -656,7 +656,7 @@ function PricingStep({ form, errors, set }: StepProps) {
         </Field>
       )}
 
-      <div className="rounded-xl border border-slate-200 p-4 dark:border-ink-line">
+      <div className="rounded-xl border border-line p-4">
         <Switch
           checked={form.is_exclusive}
           onChange={(v) => set("is_exclusive", v)}
@@ -713,7 +713,7 @@ function PricingStep({ form, errors, set }: StepProps) {
         </Field>
       )}
 
-      <div className="rounded-xl border border-slate-200 p-4 dark:border-ink-line">
+      <div className="rounded-xl border border-line p-4">
         <Switch
           checked={form.certificate_enabled}
           onChange={(v) => set("certificate_enabled", v)}
@@ -725,9 +725,9 @@ function PricingStep({ form, errors, set }: StepProps) {
           description="Learners earn a certificate when they finish every lesson and reach the pass mark. You can change this later in the editor."
         />
         {form.certificate_enabled && (
-          <div className="mt-4 animate-fade-in border-t border-slate-100 pt-4 dark:border-ink-line">
-            <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">Pass mark</p>
-            <p className="mb-3 mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
+          <div className="mt-4 animate-fade-in border-t border-line pt-4">
+            <p className="text-[13px] font-semibold text-ink-2">Pass mark</p>
+            <p className="mb-3 mt-0.5 text-xs leading-5 text-ink-3">
               The overall score needed — the average of each learner&apos;s best score on every assessment.
             </p>
             <PassMarkControl
@@ -792,7 +792,7 @@ function ReviewStep({
           ? "Your course stays private while you build it. When it's ready, submit it for review — once every reviewer has approved it, it's published as version 1.0."
           : "Your course stays private while you build it. Publish it from the editor when it's ready for learners."}
       </Callout>
-      <div className="flex items-start gap-2.5 text-sm text-slate-500 dark:text-slate-400">
+      <div className="flex items-start gap-2.5 text-sm text-ink-3">
         <ImagePlus className="mt-0.5 h-4 w-4 flex-shrink-0 text-slate-400" strokeWidth={2} />
         <p className="m-0">You can add a cover image next, in the course editor.</p>
       </div>
@@ -802,14 +802,14 @@ function ReviewStep({
 
 function SummarySection({ title, onEdit, children }: { title: string; onEdit: () => void; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-slate-200 dark:border-ink-line">
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5 dark:border-ink-line">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white">{title}</h3>
+    <section className="rounded-xl border border-line">
+      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+        <h3 className="text-sm font-bold text-ink">{title}</h3>
         <Button variant="ghost" size="xs" icon={PencilLine} onClick={onEdit}>
           Edit
         </Button>
       </div>
-      <dl className="m-0 divide-y divide-slate-100 dark:divide-ink-line">{children}</dl>
+      <dl className="m-0 divide-y divide-line">{children}</dl>
     </section>
   );
 }
@@ -817,8 +817,8 @@ function SummarySection({ title, onEdit, children }: { title: string; onEdit: ()
 function SummaryRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-3 px-4 py-2.5 text-sm sm:grid-cols-[140px_minmax(0,1fr)]">
-      <dt className="text-slate-500 dark:text-slate-400">{label}</dt>
-      <dd className="m-0 min-w-0 break-words font-semibold text-slate-800 dark:text-slate-100">{children}</dd>
+      <dt className="text-ink-3">{label}</dt>
+      <dd className="m-0 min-w-0 break-words font-semibold text-ink">{children}</dd>
     </div>
   );
 }
@@ -833,7 +833,7 @@ function LivePreview({ form }: { form: FormState }) {
       <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
         <Eye className="h-3.5 w-3.5" /> Live preview
       </p>
-      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_24px_60px_-36px_rgba(15,23,42,0.45)] dark:border-ink-line dark:bg-ink-surface">
+      <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_24px_60px_-36px_rgba(14,31,23,0.45)]">
         <CourseCover
           title={form.title || "New course"}
           seed={form.title || "new-course"}
@@ -846,11 +846,11 @@ function LivePreview({ form }: { form: FormState }) {
         </CourseCover>
         <div className="flex flex-col gap-3 p-4">
           <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{meta || "Category · Level"}</p>
+            <p className="text-xs font-medium text-ink-3">{meta || "Category · Level"}</p>
             <h3
               className={cn(
                 "mt-1 line-clamp-2 font-display text-base font-bold leading-snug",
-                form.title.trim() ? "text-slate-900 dark:text-white" : "text-slate-300 dark:text-slate-600",
+                form.title.trim() ? "text-ink" : "text-slate-300 dark:text-slate-600",
               )}
             >
               {form.title.trim() || "Your course title"}
@@ -858,7 +858,7 @@ function LivePreview({ form }: { form: FormState }) {
             <p
               className={cn(
                 "mt-1.5 line-clamp-3 text-sm leading-6",
-                form.description.trim() ? "text-slate-600 dark:text-slate-300" : "text-slate-300 dark:text-slate-600",
+                form.description.trim() ? "text-ink-2" : "text-slate-300 dark:text-slate-600",
               )}
             >
               {form.description.trim() || "A short description of what learners will get from this course."}
@@ -885,7 +885,7 @@ function LivePreview({ form }: { form: FormState }) {
           {outcomes.length > 0 && (
             <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
               {outcomes.slice(0, 3).map((o, i) => (
-                <li key={i} className="flex items-start gap-2 text-[13px] leading-5 text-slate-600 dark:text-slate-300">
+                <li key={i} className="flex items-start gap-2 text-[13px] leading-5 text-ink-2">
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-brand-500" strokeWidth={2.2} />
                   <span className="line-clamp-2">{o}</span>
                 </li>
@@ -895,15 +895,15 @@ function LivePreview({ form }: { form: FormState }) {
               )}
             </ul>
           )}
-          <div className="flex items-center justify-between border-t border-slate-100 pt-3 dark:border-ink-line">
-            <span className={cn("font-display text-lg font-extrabold", form.is_free ? "text-brand-700 dark:text-brand-300" : "text-slate-900 dark:text-white")}>
+          <div className="flex items-center justify-between border-t border-line pt-3">
+            <span className={cn("font-display text-lg font-extrabold", form.is_free ? "text-brand-700 dark:text-brand-300" : "text-ink")}>
               {form.is_free ? "Free" : form.price ? formatMoney(Number(form.price)) : "₦ —"}
             </span>
             <span className="text-xs text-slate-400">0 lessons yet</span>
           </div>
         </div>
       </div>
-      <p className="flex items-start gap-2 px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+      <p className="flex items-start gap-2 px-1 text-xs leading-5 text-ink-3">
         <Info className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
         This is roughly how your course card will look in the catalogue.
       </p>

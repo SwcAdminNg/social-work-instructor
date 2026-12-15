@@ -4,20 +4,21 @@ import { GraduationCap, LifeBuoy, UsersRound, Wallet, type LucideIcon } from "lu
 import type { AdminOverview } from "@/components/dashboard/instructor/types";
 import { Card } from "@/components/ui/primitives";
 import { formatMoney } from "@/lib/studio/labels";
+import { SectionHead } from "./SectionHead";
 
 const fmt = (n?: number) => new Intl.NumberFormat("en-NG").format(Number(n ?? 0));
 
 function Metric({ icon: Icon, label, value, hint }: { icon: LucideIcon; label: string; value: string; hint?: string }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-500 dark:bg-white/5 dark:text-slate-400">
+      <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-[11px] bg-mint text-accent shadow-[inset_0_0_0_1px_var(--sw-line)] dark:bg-white/[0.06]">
         <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
       </span>
       <div className="min-w-0">
-        <p className="truncate text-xs text-slate-500 dark:text-slate-400">{label}</p>
-        <p className="truncate font-display text-base font-extrabold text-slate-900 dark:text-white">
+        <p className="truncate text-xs text-ink-3">{label}</p>
+        <p className="truncate font-display text-[1.15rem] font-bold tracking-[-0.02em] text-ink">
           {value}
-          {hint && <span className="ml-1.5 text-xs font-medium text-slate-400">{hint}</span>}
+          {hint && <span className="ml-1.5 font-sans text-xs font-medium tracking-normal text-ink-3">{hint}</span>}
         </p>
       </div>
     </div>
@@ -28,7 +29,7 @@ function Metric({ icon: Icon, label, value, hint }: { icon: LucideIcon; label: s
 export function AdminOverviewStrip({ overview }: { overview: AdminOverview }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Platform snapshot</h2>
+      <SectionHead title="Platform snapshot" />
       <Card className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <Metric
           icon={UsersRound}

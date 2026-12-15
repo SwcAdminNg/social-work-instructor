@@ -28,8 +28,8 @@ function CertificatePreview({ title, enabled, passMark }: { title: string; enabl
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border bg-gradient-to-br from-white via-brand-50/40 to-white p-6 shadow-[0_24px_60px_-36px_rgba(15,23,42,0.45)] transition-all sm:p-8 dark:from-ink-raised dark:via-brand-400/[0.06] dark:to-ink-raised",
-        enabled ? "border-brand-200 dark:border-brand-400/30" : "border-slate-200 opacity-60 grayscale dark:border-ink-line",
+        "relative overflow-hidden rounded-2xl border bg-gradient-to-br from-white via-brand-50/40 to-white p-6 shadow-[0_24px_60px_-36px_rgba(14,31,23,0.45)] transition-all sm:p-8 dark:from-ink-raised dark:via-brand-400/[0.06] dark:to-ink-raised",
+        enabled ? "border-brand-200 dark:border-brand-400/30" : "border-line opacity-60 grayscale",
       )}
       aria-hidden
     >
@@ -39,16 +39,16 @@ function CertificatePreview({ title, enabled, passMark }: { title: string; enabl
           <Award className="h-6 w-6" strokeWidth={1.8} />
         </span>
         <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.28em] text-brand-700 dark:text-brand-300">Certificate of completion</p>
-        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">This certifies that</p>
-        <p className="mt-1 font-display text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Learner&apos;s name</p>
-        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">has successfully completed</p>
-        <p className="mt-1 max-w-sm font-display text-sm font-bold text-slate-800 dark:text-slate-100">{title || "Your course"}</p>
+        <p className="mt-3 text-xs text-ink-3">This certifies that</p>
+        <p className="mt-1 font-display text-xl font-bold tracking-[-0.03em] text-ink">Learner&apos;s name</p>
+        <p className="mt-2 text-xs text-ink-3">has successfully completed</p>
+        <p className="mt-1 max-w-sm font-display text-sm font-bold text-ink">{title || "Your course"}</p>
         <div className="mt-6 flex w-full max-w-xs items-end justify-between gap-6 text-[10px] text-slate-400">
           <span className="flex-1 border-t border-slate-300 pt-1.5 dark:border-ink-line">Date</span>
           <span className="flex-1 border-t border-slate-300 pt-1.5 dark:border-ink-line">Verification ID</span>
         </div>
       </div>
-      <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-brand-700 ring-1 ring-brand-200 dark:bg-ink-surface/90 dark:text-brand-300 dark:ring-brand-400/30">
+      <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-card/90 px-2.5 py-1 text-[10px] font-bold text-brand-700 ring-1 ring-brand-200 dark:text-brand-300 dark:ring-brand-400/30">
         <Target className="h-3 w-3" /> {passMark}%+ overall
       </span>
     </div>
@@ -71,8 +71,8 @@ function Requirement({ icon: Icon, title, children, tone = "neutral" }: { icon: 
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</p>
-        <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{children}</p>
+        <p className="text-sm font-semibold text-ink">{title}</p>
+        <p className="text-xs leading-5 text-ink-3">{children}</p>
       </div>
     </li>
   );
@@ -153,7 +153,7 @@ export function CertificateTab() {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">Certificate of completion</h2>
+                <h2 className="font-display text-base font-bold tracking-tight text-ink">Certificate of completion</h2>
                 {enabled ? (
                   <Badge tone="success" size="xs" dot>
                     On
@@ -162,12 +162,12 @@ export function CertificateTab() {
                   <Badge size="xs">Off</Badge>
                 )}
               </div>
-              <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-sm leading-6 text-ink-3">
                 Reward learners who finish the course and reach the pass mark with a certificate they can download and share.
               </p>
             </div>
           </div>
-          <div className="mt-5 rounded-xl border border-slate-200 p-4 dark:border-ink-line">
+          <div className="mt-5 rounded-xl border border-line p-4">
             <Switch
               checked={enabled}
               disabled={readOnly || busy}
@@ -181,7 +181,7 @@ export function CertificateTab() {
             />
           </div>
           {readOnly ? (
-            <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-4 flex items-center gap-1.5 text-xs text-ink-3">
               <Lock className="h-3.5 w-3.5" /> Certificate settings are view-only right now.
             </p>
           ) : governedLive ? (
@@ -200,7 +200,7 @@ export function CertificateTab() {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">Certificate pass mark</h2>
+                <h2 className="font-display text-base font-bold tracking-tight text-ink">Certificate pass mark</h2>
                 {serverMark === DEFAULT_CERTIFICATE_PASS_MARK ? (
                   <Badge size="xs">Default</Badge>
                 ) : (
@@ -214,8 +214,8 @@ export function CertificateTab() {
                   </Badge>
                 )}
               </div>
-              <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                The overall score a learner needs: the average of their <strong className="font-semibold text-slate-700 dark:text-slate-200">best score</strong> on
+              <p className="mt-1 text-sm leading-6 text-ink-3">
+                The overall score a learner needs: the average of their <strong className="font-semibold text-ink-2">best score</strong> on
                 every assessment in the course.
               </p>
             </div>
@@ -230,7 +230,7 @@ export function CertificateTab() {
                 essay to make the pass mark count.
               </Callout>
             ) : (
-              <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="flex items-center gap-1.5 text-xs text-ink-3">
                 <ListChecks className="h-3.5 w-3.5" />
                 Averaged across {assessmentCount} assessment{assessmentCount === 1 ? "" : "s"} in this course.
               </p>
@@ -246,14 +246,14 @@ export function CertificateTab() {
               </Callout>
             )}
             {!enabled && (
-              <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="flex items-center gap-1.5 text-xs text-ink-3">
                 <Info className="h-3.5 w-3.5" /> Certificates are off — the pass mark applies once you turn them on.
               </p>
             )}
           </div>
 
           {markDirty && !readOnly && (
-            <div className="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-4 dark:border-ink-line">
+            <div className="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
               <Button variant="ghost" size="sm" icon={RotateCcw} disabled={savingMark} onClick={() => setMarkDraft(null)}>
                 Reset to {serverMark}%
               </Button>
@@ -294,7 +294,7 @@ export function CertificateTab() {
               </Requirement>
             )}
           </ul>
-          <p className="mt-5 flex items-start gap-1.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
+          <p className="mt-5 flex items-start gap-1.5 text-xs leading-5 text-ink-3">
             <Info className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
             Changing these rules never takes away certificates learners have already earned.
           </p>

@@ -242,7 +242,7 @@ export function AssessmentSettings({ item, sectionId }: { item: Item; sectionId:
                   onChange={(e) => set("attempts", Math.max(0, Math.floor(Number(e.target.value))))}
                   className="w-20 text-center font-semibold"
                 />
-                <span className="text-sm text-slate-500 dark:text-slate-400">attempt{form.attempts === 1 ? "" : "s"}</span>
+                <span className="text-sm text-ink-3">attempt{form.attempts === 1 ? "" : "s"}</span>
               </div>
             )}
           </div>
@@ -275,7 +275,7 @@ export function AssessmentSettings({ item, sectionId }: { item: Item; sectionId:
                     onChange={(e) => set("minutes", Math.max(0, Number(e.target.value)))}
                     className="w-24 text-center font-semibold"
                   />
-                  <span className="text-sm text-slate-500 dark:text-slate-400">minutes</span>
+                  <span className="text-sm text-ink-3">minutes</span>
                 </div>
               )}
             </div>
@@ -328,7 +328,7 @@ export function AssessmentSettings({ item, sectionId }: { item: Item; sectionId:
             "rounded-xl border p-4 transition-colors",
             form.final
               ? "border-violet-200 bg-violet-50/60 dark:border-violet-500/25 dark:bg-violet-500/[0.06]"
-              : "border-slate-200 bg-slate-50/60 dark:border-ink-line dark:bg-white/[0.02]",
+              : "border-line bg-slate-50/60 dark:bg-white/[0.02]",
           )}
         >
           <Switch
@@ -357,8 +357,8 @@ export function AssessmentSettings({ item, sectionId }: { item: Item; sectionId:
       </div>
 
       {dirty && (
-        <div className="sticky bottom-0 -mx-5 -mb-5 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-b-2xl border-t border-slate-200 bg-white/95 px-5 py-3 backdrop-blur sm:-mx-6 sm:-mb-6 sm:px-6 dark:border-ink-line dark:bg-ink-surface/95">
-          <span className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <div className="sticky bottom-0 -mx-5 -mb-5 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-b-2xl border-t border-line bg-white/95 px-5 py-3 backdrop-blur sm:-mx-6 sm:-mb-6 sm:px-6 dark:bg-ink-surface/95">
+          <span className="inline-flex items-center gap-2 text-sm font-medium text-ink-2">
             <span className="h-2 w-2 rounded-full bg-amber-500" />
             Unsaved changes
           </span>
@@ -384,12 +384,12 @@ function SettingsReadView({ item, form }: { item: Item; form: Form }) {
       {type === "ESSAY" && (
         <div className="mb-5 flex flex-col gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Question</p>
-            <p className="mt-1 whitespace-pre-wrap text-sm font-semibold leading-6 text-slate-900 dark:text-white">{form.question || "—"}</p>
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-ink-3">Question</p>
+            <p className="mt-1 whitespace-pre-wrap text-sm font-semibold leading-6 text-ink">{form.question || "—"}</p>
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Instructions</p>
-            <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-600 dark:text-slate-300">{form.description || "—"}</p>
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-ink-3">Instructions</p>
+            <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-ink-2">{form.description || "—"}</p>
           </div>
         </div>
       )}

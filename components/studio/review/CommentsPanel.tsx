@@ -171,13 +171,13 @@ function ThreadView({
       className={cn(
         "rounded-xl border p-3.5 transition-colors sm:p-4",
         isResolved
-          ? "border-slate-100 bg-slate-50/60 opacity-80 dark:border-ink-line dark:bg-white/[0.02]"
-          : "border-slate-200 bg-white dark:border-ink-line dark:bg-ink-raised/40",
+          ? "border-line bg-slate-50/60 opacity-80 dark:bg-white/[0.02]"
+          : "border-line bg-card",
       )}
     >
       <CommentBody comment={thread.root} anchors={anchors} />
       {thread.replies.length > 0 && (
-        <div className="mt-3 flex flex-col gap-3 border-l-2 border-slate-100 pl-4 dark:border-ink-line">
+        <div className="mt-3 flex flex-col gap-3 border-l-2 border-line pl-4">
           {thread.replies.map((r) => (
             <CommentBody key={r.id} comment={r} anchors={anchors} reply />
           ))}
@@ -217,7 +217,7 @@ function CommentBody({ comment, anchors, reply }: { comment: RevisionComment; an
       )}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="text-sm font-semibold text-slate-900 dark:text-white">{personName(comment.author)}</span>
+          <span className="text-sm font-semibold text-ink">{personName(comment.author)}</span>
           <span className="text-xs text-slate-400" title={formatDateTime(comment.created_at)}>
             {relativeTime(comment.created_at)}
           </span>
@@ -233,7 +233,7 @@ function CommentBody({ comment, anchors, reply }: { comment: RevisionComment; an
             <span className="truncate">{anchor}</span>
           </span>
         )}
-        <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700 dark:text-slate-200">{comment.body}</p>
+        <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-ink-2">{comment.body}</p>
       </div>
     </div>
   );
@@ -286,7 +286,7 @@ function Composer({
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-3 focus-within:border-brand-300 dark:border-ink-line dark:bg-white/[0.02]">
+    <div className="rounded-xl border border-line bg-slate-50/50 p-3 focus-within:border-brand-300 dark:bg-white/[0.02]">
       <Textarea
         aria-label={parentId ? "Write a reply" : "Write a comment"}
         rows={parentId ? 2 : 3}

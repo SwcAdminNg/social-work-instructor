@@ -50,13 +50,13 @@ function SelectedFile({ file, onClear }: { file: File; onClear: () => void }) {
   const isVideo = file.type.startsWith("video/");
   const Icon = isVideo ? Film : /\.zip$/i.test(file.name) ? Boxes : FileText;
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-ink-line dark:bg-ink-raised">
+    <div className="flex items-center gap-3 rounded-xl border border-line bg-card p-3">
       <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-400/12 dark:text-brand-300">
         <Icon className="h-5 w-5" strokeWidth={1.9} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{file.name}</p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">{formatBytes(file.size)} · uploads in the background after you add it</p>
+        <p className="truncate text-sm font-semibold text-ink">{file.name}</p>
+        <p className="text-xs text-ink-3">{formatBytes(file.size)} · uploads in the background after you add it</p>
       </div>
       <Button variant="ghost" size="sm" iconOnly icon={X} aria-label="Remove file" onClick={onClear} />
     </div>
@@ -307,11 +307,11 @@ export function AddItemDialog({
       description={
         meta ? (
           <>
-            In <span className="font-semibold text-slate-700 dark:text-slate-200">{section.title}</span>
+            In <span className="font-semibold text-ink-2">{section.title}</span>
           </>
         ) : (
           <>
-            What would you like to add to <span className="font-semibold text-slate-700 dark:text-slate-200">{section.title}</span>?
+            What would you like to add to <span className="font-semibold text-ink-2">{section.title}</span>?
           </>
         )
       }
@@ -445,7 +445,7 @@ export function AddItemDialog({
                   <Input id={fid("gtitle")} value={guestTitle} onChange={(e) => setGuestTitle(e.target.value)} placeholder="Child psychologist" />
                 </Field>
               </div>
-              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+              <p className="text-xs leading-5 text-ink-3">
                 We create the video room for you.{" "}
                 {lifecycle === "PUBLISHED"
                   ? "Enrolled learners are invited once this update is approved and published."
@@ -476,8 +476,8 @@ export function AddItemDialog({
           )}
 
           {isAssessment && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-ink-line dark:bg-white/[0.02]">
-              <p className="mb-3 text-[13px] font-semibold text-slate-700 dark:text-slate-200">Marking</p>
+            <div className="rounded-xl border border-line bg-slate-50/60 p-4 dark:bg-white/[0.02]">
+              <p className="mb-3 text-[13px] font-semibold text-ink-2">Marking</p>
               <div className={cn("grid gap-4", kind === "QUIZ_GROUP" ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
                 <Field label="Pass mark" htmlFor={fid("pm")} error={errors.passMark}>
                   <Input id={fid("pm")} type="number" min={0} max={100} value={passMark} invalid={!!errors.passMark} onChange={(e) => setPassMark(e.target.value)} leading="%" />
@@ -513,7 +513,7 @@ export function AddItemDialog({
             <div
               className={cn(
                 "rounded-xl border p-4",
-                isFinal ? "border-violet-200 bg-violet-50/60 dark:border-violet-500/30 dark:bg-violet-500/[0.07]" : "border-slate-200 dark:border-ink-line",
+                isFinal ? "border-violet-200 bg-violet-50/60 dark:border-violet-500/30 dark:bg-violet-500/[0.07]" : "border-line",
               )}
             >
               <Switch
@@ -572,7 +572,7 @@ export function AddItemDialog({
           </Field>
 
           {kind === "VIDEO" && !file && (
-            <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="flex items-center gap-1.5 text-xs text-ink-3">
               <RefreshCw className="h-3.5 w-3.5" /> No file chosen — the lesson will wait for a video.
             </p>
           )}

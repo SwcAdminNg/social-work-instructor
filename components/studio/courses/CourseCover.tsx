@@ -95,7 +95,7 @@ export function CourseCover({
           {text && (
             <span
               className={cn(
-                "absolute font-display font-extrabold tracking-tight text-white/90",
+                "absolute font-display font-bold tracking-[-0.03em] text-white/90",
                 size === "sm" ? "inset-0 grid place-items-center text-base" : size === "lg" ? "bottom-5 left-5 text-5xl" : "bottom-3 left-4 text-3xl",
               )}
             >

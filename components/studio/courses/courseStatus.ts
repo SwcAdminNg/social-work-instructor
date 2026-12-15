@@ -43,16 +43,16 @@ export function revisionPill(status: string | undefined | null, lifecycle: Lifec
   return null;
 }
 
-/** Deterministic gradient for courses without a cover image. */
+/** Deterministic gradient for courses without a cover image, in the brand's forest, clay and gold. */
 const GRADIENTS = [
-  ["#2d6a4f", "#52b788"],
-  ["#1d4ed8", "#38bdf8"],
-  ["#7c3aed", "#c084fc"],
-  ["#b45309", "#fbbf24"],
-  ["#be123c", "#fb7185"],
-  ["#0f766e", "#2dd4bf"],
-  ["#4338ca", "#818cf8"],
-  ["#15803d", "#a3e635"],
+  ["#14402f", "#2d6a4f"],
+  ["#2d6a4f", "#52a37c"],
+  ["#8a4a2c", "#c97b52"],
+  ["#7a5a14", "#c39a35"],
+  ["#1f4a52", "#4a8791"],
+  ["#5b4a3a", "#9a8265"],
+  ["#37553a", "#7f9c62"],
+  ["#6b3a3a", "#b0736a"],
 ];
 
 export function coverGradient(seed: string) {

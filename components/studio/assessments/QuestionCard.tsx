@@ -15,13 +15,13 @@ export function QuestionReadCard({ question, index }: { question: QuizQuestion; 
   const options = byOrder(question.options);
   const multiple = !!question.allow_multiple_answers;
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-ink-line dark:bg-ink-surface">
+    <div className="rounded-xl border border-line bg-card p-4">
       <div className="flex items-start gap-3">
         <QuestionNumber n={index + 1} />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold leading-6 text-slate-900 dark:text-white">{question.text}</p>
+          <p className="text-sm font-semibold leading-6 text-ink">{question.text}</p>
           {multiple && (
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-ink-3">
               Multiple answers · {question.multi_answer_mode === "AND" ? "all correct answers required" : "partial credit"}
             </p>
           )}
@@ -33,7 +33,7 @@ export function QuestionReadCard({ question, index }: { question: QuizQuestion; 
                   "flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-sm",
                   o.is_correct
                     ? "bg-brand-50/70 font-medium text-brand-800 dark:bg-brand-400/10 dark:text-brand-200"
-                    : "text-slate-600 dark:text-slate-300",
+                    : "text-ink-2",
                 )}
               >
                 <CorrectMark correct={o.is_correct} multiple={multiple} />
@@ -141,10 +141,10 @@ export function QuestionCard({
   return (
     <div
       className={cn(
-        "group rounded-xl border bg-white p-4 transition-colors dark:bg-ink-surface",
+        "group rounded-xl border bg-card p-4 transition-colors",
         issues.length
           ? "border-amber-200 dark:border-amber-500/25"
-          : "border-slate-200/80 hover:border-slate-300 dark:border-ink-line dark:hover:border-white/15",
+          : "border-line hover:border-slate-300 dark:hover:border-white/15",
       )}
     >
       <div className="flex items-start gap-3">
@@ -210,7 +210,7 @@ export function QuestionCard({
                   "grid h-6 w-6 flex-shrink-0 cursor-pointer place-items-center border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60",
                   multiple ? "rounded-md" : "rounded-full",
                   correct
-                    ? "border-brand-600 bg-brand-600 text-white dark:border-brand-400 dark:bg-brand-400 dark:text-[#06130d]"
+                    ? "border-deep bg-deep text-white dark:border-brand dark:bg-brand"
                     : "border-slate-300 bg-white text-transparent hover:border-brand-400 hover:text-brand-300 dark:border-white/20 dark:bg-transparent",
                 )}
               >

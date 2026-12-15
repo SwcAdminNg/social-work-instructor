@@ -199,7 +199,7 @@ export function DashboardHome({ data }: { data: HomeData }) {
       href: "/dashboard/approval-centre?view=ready_to_publish",
     });
   }
-  const statCols = { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-2 xl:grid-cols-4" }[
+  const statCols = { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "md:grid-cols-4" }[
     Math.min(stats.length, 4) as 1 | 2 | 3 | 4
   ];
 
@@ -216,7 +216,7 @@ export function DashboardHome({ data }: { data: HomeData }) {
     .map(({ c }) => c);
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 pb-4">
       <HomeHero
         firstName={data.firstName}
         summary={summary}
@@ -225,7 +225,7 @@ export function DashboardHome({ data }: { data: HomeData }) {
         inboxCount={data.returned.length + (reviewer ? awaitingTotal : 0)}
       />
 
-      {stats.length > 0 && <div className={`grid gap-4 ${statCols}`}>{stats.map((s) => <StatCard key={s.label} {...s} />)}</div>}
+      {stats.length > 0 && <div className={`grid grid-cols-2 gap-3 lg:gap-4 ${statCols}`}>{stats.map((s) => <StatCard key={s.label} {...s} />)}</div>}
 
       {firstRun && <FirstRun governanceEnabled={governanceEnabled} canCreate={!!caps.can_create_courses} />}
 

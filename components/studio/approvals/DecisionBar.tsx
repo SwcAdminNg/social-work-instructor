@@ -102,16 +102,16 @@ export function DecisionBar({ revision, perform }: { revision: Revision; perform
   return (
     <>
       <div className="sticky bottom-3 z-30 mt-2">
-        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/90 p-3 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.35)] backdrop-blur-md sm:p-4 lg:flex-row lg:items-center lg:justify-between dark:border-ink-line dark:bg-ink-surface/90">
+        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card/90 p-3 shadow-[0_20px_50px_-20px_rgba(14,31,23,0.35)] backdrop-blur-md sm:p-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-400/12 dark:text-brand-300">
+            <span className="hidden h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-brand-50 sm:grid text-brand-600 dark:bg-brand-400/12 dark:text-brand-300">
               <Gavel className="h-5 w-5" strokeWidth={1.9} />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-bold text-slate-900 dark:text-white">
+              <p className="text-sm font-bold text-ink">
                 {has("PUBLISH") ? "Ready to publish" : stage ? `Your decision · ${STAGE[stage]?.label ?? stageLabel(stage)}` : "Your actions"}
               </p>
-              <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+              <p className="truncate text-xs text-ink-3">
                 {has("PUBLISH")
                   ? `Goes live as version ${revision.proposed_version_label ?? "—"}`
                   : currentRow?.assigned_reviewer?.name
@@ -122,7 +122,7 @@ export function DecisionBar({ revision, perform }: { revision: Revision; perform
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+          <div className="flex flex-wrap items-center gap-2 max-sm:gap-1.5 max-sm:[&_button]:!px-3 lg:justify-end">
             {has("WITHDRAW") && (
               <Button variant="outline" icon={Undo2} onClick={() => setDialog("WITHDRAW")}>
                 Withdraw
@@ -319,7 +319,7 @@ function ActionDialog({
         {needsConfirm && (
           <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 dark:border-amber-500/25 dark:bg-amber-500/[0.06]">
             <p className="text-sm font-semibold text-amber-900 dark:text-amber-200">Minor changes from an earlier stage</p>
-            <ul className="mt-1.5 space-y-1 text-sm text-slate-700 dark:text-slate-300">
+            <ul className="mt-1.5 space-y-1 text-sm text-ink-2">
               {openConditions.map((c, i) => (
                 <li key={i} className="flex gap-2">
                   <ListChecks className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-600" />
@@ -370,18 +370,18 @@ function ActionDialog({
           <>
             {hasPrevious && (
               <fieldset className="flex flex-col gap-2">
-                <legend className="mb-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Send it back to</legend>
+                <legend className="mb-1 text-sm font-semibold text-ink-2">Send it back to</legend>
                 {(
                   [
                     ["PREVIOUS_REVIEWER", `${stageLabel(revision.previous_stage as string)}${revision.previous_reviewer?.name ? ` · ${revision.previous_reviewer.name}` : ""}`, "They see it in their Awaiting me and can approve it again or return it on."],
                     ["AUTHOR", "The author", "Ends this review round; the author edits and resubmits."],
                   ] as const
                 ).map(([value, label, hint]) => (
-                  <label key={value} className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 p-3 text-sm dark:border-ink-line">
+                  <label key={value} className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-line p-3 text-sm">
                     <input type="radio" name="return-to" checked={returnTo === value} onChange={() => setReturnTo(value)} className="mt-1" />
                     <span>
-                      <span className="block font-semibold text-slate-800 dark:text-slate-100">{label}</span>
-                      <span className="block text-xs text-slate-500 dark:text-slate-400">{hint}</span>
+                      <span className="block font-semibold text-ink">{label}</span>
+                      <span className="block text-xs text-ink-3">{hint}</span>
                     </span>
                   </label>
                 ))}
@@ -417,7 +417,7 @@ function ActionDialog({
                       onChange={(v) => setFlags((cur) => (v ? [...cur, f] : cur.filter((x) => x !== f)))}
                       label={RISK_FLAGS[f].label}
                       description={RISK_FLAGS[f].description}
-                      className="rounded-lg border border-slate-200 p-2.5 dark:border-ink-line"
+                      className="rounded-lg border border-line p-2.5"
                     />
                   ))}
               </div>
@@ -453,7 +453,7 @@ function ActionDialog({
 
         {action === "OVERRIDE_RISK" && (
           <>
-            <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+            <div className="flex items-center gap-2 text-sm text-ink-2">
               Currently <RiskBadge risk={effective} size="xs" />
             </div>
             <Field label="New level" required hint={flagged ? "This revision is flagged, so it must stay high risk." : "Stages no longer needed are skipped; new ones are added."}>

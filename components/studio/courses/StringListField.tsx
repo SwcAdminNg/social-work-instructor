@@ -109,7 +109,7 @@ export function StringListField({
                   remove(i);
                 }
               }}
-              className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 dark:border-ink-line dark:bg-ink-page/60 dark:text-white dark:placeholder:text-slate-500"
+              className="h-10 min-w-0 flex-1 rounded-lg border border-line bg-card px-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 dark:placeholder:text-slate-500"
             />
             <div className="flex flex-shrink-0 items-center opacity-100 transition sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
               <Button

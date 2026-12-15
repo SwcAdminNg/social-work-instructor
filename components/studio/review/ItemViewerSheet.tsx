@@ -72,7 +72,7 @@ function DocumentViewer({ revisionId, item }: { revisionId: string; item: Viewer
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="min-w-0 truncate text-sm text-slate-600 dark:text-slate-300">
+        <p className="min-w-0 truncate text-sm text-ink-2">
           <FileText className="mr-1.5 inline h-4 w-4 align-text-bottom text-slate-400" />
           {name}
           {file_size_bytes ? ` · ${formatBytes(file_size_bytes)}` : ""}
@@ -93,14 +93,14 @@ function DocumentViewer({ revisionId, item }: { revisionId: string; item: Viewer
 
       {isImage ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={name} className="max-h-[75vh] w-full rounded-xl border border-slate-200 object-contain dark:border-ink-line" />
+        <img src={src} alt={name} className="max-h-[75vh] w-full rounded-xl border border-line object-contain" />
       ) : isPdf ? (
-        <iframe title={name || "Document"} src={src} className="h-[75vh] w-full rounded-xl border border-slate-200 bg-white dark:border-ink-line" />
+        <iframe title={name || "Document"} src={src} className="h-[75vh] w-full rounded-xl border border-line bg-white" />
       ) : isOffice ? (
         <iframe
           title={name || "Document"}
           src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(download_url)}`}
-          className="h-[75vh] w-full rounded-xl border border-slate-200 bg-white dark:border-ink-line"
+          className="h-[75vh] w-full rounded-xl border border-line bg-white"
         />
       ) : (
         <Callout tone="info" title="No inline preview for this file type">
@@ -130,7 +130,7 @@ function ScormViewer({ revisionId, item }: { revisionId: string; item: ViewerIte
   if (launch.isError) return <Callout tone="danger">Couldn&apos;t open the package preview.</Callout>;
   return (
     <div className="flex flex-col gap-3">
-      <p className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p className="flex items-center gap-2 text-xs text-ink-3">
         <Boxes className="h-3.5 w-3.5" />
         {item.scorm?.scorm_version ? `SCORM ${item.scorm.scorm_version}` : "Web package"} · browse mode, nothing is saved
       </p>
@@ -168,7 +168,7 @@ function Body({ revisionId, item, extra }: { revisionId: string; item: ViewerIte
     case "LINKS":
       return item.link?.url ? (
         <div className="flex flex-col gap-3">
-          {item.link.description && <p className="whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">{item.link.description}</p>}
+          {item.link.description && <p className="whitespace-pre-wrap text-sm text-ink-2">{item.link.description}</p>}
           <a href={item.link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 break-all text-sm font-medium text-brand-700 hover:underline dark:text-brand-300">
             <ExternalLink className="h-4 w-4 flex-shrink-0" />
             {item.link.url}
@@ -183,16 +183,16 @@ function Body({ revisionId, item, extra }: { revisionId: string; item: ViewerIte
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">Starts</dt>
-            <dd className="font-medium text-slate-800 dark:text-slate-100">{formatDateTime(s?.scheduled_start_at) || "-"}</dd>
+            <dd className="font-medium text-ink">{formatDateTime(s?.scheduled_start_at) || "-"}</dd>
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">Duration</dt>
-            <dd className="font-medium text-slate-800 dark:text-slate-100">{formatMinutes(s?.duration_minutes) || "-"}</dd>
+            <dd className="font-medium text-ink">{formatMinutes(s?.duration_minutes) || "-"}</dd>
           </div>
           {s?.guest_name && (
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">Guest</dt>
-              <dd className="font-medium text-slate-800 dark:text-slate-100">
+              <dd className="font-medium text-ink">
                 {s.guest_name}
                 {s.guest_title ? `, ${s.guest_title}` : ""}
               </dd>

@@ -70,7 +70,7 @@ export function QuestionBuilder({
         {questions.length ? (
           questions.map((q, i) => <QuestionReadCard key={i} question={q} index={i} />)
         ) : (
-          <p className="rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-500 dark:border-ink-line dark:text-slate-400">
+          <p className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
             No questions yet.
           </p>
         )}
@@ -170,7 +170,7 @@ function BuilderHeader({
     <div className="flex flex-wrap items-end justify-between gap-2">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-display text-[15px] font-bold text-slate-900 dark:text-white">{title}</h3>
+          <h3 className="font-display text-[15px] font-bold text-ink">{title}</h3>
           <Badge size="xs" tone="neutral">
             {count}
           </Badge>
@@ -186,7 +186,7 @@ function BuilderHeader({
             )
           )}
         </div>
-        {description && <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{description}</p>}
+        {description && <p className="mt-0.5 text-xs leading-5 text-ink-3">{description}</p>}
       </div>
       {actions}
     </div>
@@ -265,7 +265,7 @@ function QuestionComposer({
   }
 
   return (
-    <div className="animate-pop-in rounded-xl border border-brand-200 bg-white p-4 ring-4 ring-brand-400/10 dark:border-brand-500/30 dark:bg-ink-surface">
+    <div className="animate-pop-in rounded-xl border border-brand-200 bg-card p-4 ring-4 ring-brand-400/10 dark:border-brand-500/30">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">New question {number}</p>
         <Button variant="ghost" size="xs" iconOnly icon={X} aria-label="Cancel new question" onClick={onCancel} />
@@ -304,7 +304,7 @@ function QuestionComposer({
         )}
       </div>
 
-      <p className="mt-4 text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+      <p className="mt-4 text-[13px] font-semibold text-ink-2">
         Options <span className="font-normal text-slate-400">· tick the correct {multiple ? "answers" : "answer"}</span>
       </p>
       <ul className="mt-2 flex flex-col gap-1.5">
@@ -320,7 +320,7 @@ function QuestionComposer({
                 "grid h-6 w-6 flex-shrink-0 cursor-pointer place-items-center border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60",
                 multiple ? "rounded-md" : "rounded-full",
                 o.correct
-                  ? "border-brand-600 bg-brand-600 text-white dark:border-brand-400 dark:bg-brand-400 dark:text-[#06130d]"
+                  ? "border-deep bg-deep text-white dark:border-brand dark:bg-brand"
                   : "border-slate-300 bg-white text-transparent hover:border-brand-400 hover:text-brand-300 dark:border-white/20 dark:bg-transparent",
               )}
             >
@@ -366,8 +366,8 @@ function QuestionComposer({
         </Button>
       )}
 
-      <div className="mt-4 flex flex-col-reverse gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between dark:border-ink-line">
-        <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div className="mt-4 flex flex-col-reverse gap-3 border-t border-line pt-3 sm:flex-row sm:items-center sm:justify-between">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-ink-3">
           <input
             type="checkbox"
             checked={keepOpen}

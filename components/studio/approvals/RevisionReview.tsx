@@ -132,7 +132,7 @@ export function RevisionReview({
   const stages = currentRoundStages(rev.stages, rev.round);
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6">
       <div className="flex items-center justify-between gap-3">
         <BackLink />
         <Button size="sm" variant="ghost" icon={RefreshCw} onClick={() => query.refetch()} loading={query.isFetching}>
@@ -144,11 +144,11 @@ export function RevisionReview({
       <Card className="overflow-hidden !p-0">
         <div className="flex flex-col gap-4 p-5 sm:p-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-300">
+            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-clay-ink">
               {REVISION_KIND_LABELS[rev.kind as RevisionKind] ?? "Revision"}
               {rev.round ? ` · Round ${rev.round}` : ""}
             </p>
-            <h1 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-[1.75rem] dark:text-white">
+            <h1 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-[1.75rem]">
               {rev.course_title || "Untitled course"}
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -177,18 +177,18 @@ export function RevisionReview({
           )}
         </div>
 
-        <div className="grid gap-6 border-t border-slate-100 px-5 py-5 sm:px-6 lg:grid-cols-[1.5fr_1fr] dark:border-ink-line">
+        <div className="grid gap-6 border-t border-line px-5 py-5 sm:px-6 lg:grid-cols-[1.5fr_1fr]">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">What the author says</p>
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-ink-3">What the author says</p>
             {rev.change_summary ? (
-              <p className="mt-1.5 whitespace-pre-wrap text-sm leading-6 text-slate-800 dark:text-slate-100">{rev.change_summary}</p>
+              <p className="mt-1.5 whitespace-pre-wrap text-sm leading-6 text-ink">{rev.change_summary}</p>
             ) : (
               <p className="mt-1.5 text-sm italic text-slate-400">Not submitted yet.</p>
             )}
             {rev.reason && (
               <>
-                <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Why</p>
-                <p className="mt-1.5 whitespace-pre-wrap text-sm leading-6 text-slate-700 dark:text-slate-200">{rev.reason}</p>
+                <p className="mt-4 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-ink-3">Why</p>
+                <p className="mt-1.5 whitespace-pre-wrap text-sm leading-6 text-ink-2">{rev.reason}</p>
               </>
             )}
             {!!rev.risk_reasons?.length && (
@@ -221,7 +221,7 @@ export function RevisionReview({
                       <Avatar key={c.id ?? i} name={c.name} size="xs" />
                     ))}
                   </span>
-                  <span className="truncate font-normal text-slate-600 dark:text-slate-300">{rev.contributors.map((c) => c.name).filter(Boolean).join(", ")}</span>
+                  <span className="truncate font-normal text-ink-2">{rev.contributors.map((c) => c.name).filter(Boolean).join(", ")}</span>
                 </span>
               ) : (
                 "—"
@@ -231,11 +231,11 @@ export function RevisionReview({
         </div>
 
         {stages.length > 0 ? (
-          <div className="border-t border-slate-100 bg-slate-50/40 px-5 py-5 sm:px-6 dark:border-ink-line dark:bg-white/[0.015]">
+          <div className="border-t border-line bg-slate-50/40 px-5 py-5 sm:px-6 dark:bg-white/[0.015]">
             <StageStepper stages={rev.stages} round={rev.round} currentStage={rev.current_stage} />
           </div>
         ) : rev.required_stages?.length ? (
-          <div className="border-t border-slate-100 bg-slate-50/40 px-5 py-5 sm:px-6 dark:border-ink-line dark:bg-white/[0.015]">
+          <div className="border-t border-line bg-slate-50/40 px-5 py-5 sm:px-6 dark:bg-white/[0.015]">
             <StageStepper planned={rev.required_stages} />
           </div>
         ) : null}
@@ -329,7 +329,7 @@ function BackLink() {
 
 function ReviewSkeleton() {
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6">
       <Skeleton className="h-5 w-40" />
       <Skeleton className="h-72 w-full rounded-2xl" />
       <Skeleton className="h-10 w-96" />

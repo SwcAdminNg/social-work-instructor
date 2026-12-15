@@ -44,7 +44,7 @@ function PreviewDialog({ itemId, title, onClose }: { itemId: string; title: stri
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()} size="xl" icon={Play} title="Preview as a learner" description={title}>
       <div className="flex flex-col gap-3">
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-ink-3">
           Runs in browse mode — nothing you do here is saved or counted as progress.
         </p>
         <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200 dark:bg-black dark:ring-ink-line">
@@ -106,13 +106,13 @@ export function ScormPanel({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 dark:border-ink-line dark:bg-white/[0.02]">
-        <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-white text-teal-600 shadow-sm ring-1 ring-slate-200 dark:bg-ink-raised dark:text-teal-300 dark:ring-ink-line">
+      <div className="flex items-center gap-3 rounded-xl border border-line bg-slate-50/60 p-3.5 dark:bg-white/[0.02]">
+        <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-card text-teal-600 shadow-sm ring-1 ring-slate-200 dark:text-teal-300 dark:ring-ink-line">
           <Boxes className="h-5 w-5" strokeWidth={1.9} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{pkg.manifest_title || pkg.file_name || "Untitled package"}</p>
-          <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+          <p className="truncate text-sm font-semibold text-ink">{pkg.manifest_title || pkg.file_name || "Untitled package"}</p>
+          <p className="truncate text-xs text-ink-3">
             {[pkg.file_name, details].filter(Boolean).join(" · ") || "No package details yet"}
           </p>
         </div>
@@ -140,7 +140,7 @@ export function ScormPanel({
           <Button size="sm" variant="secondary" icon={Play} onClick={() => setPreviewing(true)}>
             Preview as a learner
           </Button>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-ink-3">
             Opens <code className="rounded bg-slate-100 px-1 py-0.5 text-[11px] dark:bg-white/10">{pkg.launch_path}</code> inside the lesson page.
           </span>
         </div>

@@ -1,20 +1,24 @@
 import type { LucideIcon } from "lucide-react";
-import type { AccessCapabilities } from "@/components/dashboard/instructor/types";
+import type { AccessCapabilities, UserAccess } from "@/components/dashboard/instructor/types";
 import {
+  Bell,
   BookOpenCheck,
   ClipboardCheck,
   FileCheck2,
+  Globe,
   LayoutDashboard,
   Settings,
   UsersRound,
 } from "lucide-react";
+import type { BadgeCounts } from "./BadgeCounts";
 
 export type NavItem = {
   label: string;
   href: string;
   icon: LucideIcon;
-  disabled?: boolean;
   requiredCapability?: keyof AccessCapabilities;
+  /** Which live count, if any, sits beside the label. */
+  badge?: keyof BadgeCounts;
 };
 
 export type NavGroup = {
@@ -24,13 +28,16 @@ export type NavGroup = {
 
 export const dashboardNavGroups: NavGroup[] = [
   {
-    items: [{ label: "Dashboard", href: "/dashboard", icon: LayoutDashboard }],
+    items: [
+      { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+      { label: "Notifications", href: "/dashboard/notifications", icon: Bell },
+    ],
   },
   {
     label: "Workspace",
     items: [
       {
-        label: "My courses",
+        label: "My Courses",
         href: "/dashboard/courses",
         icon: BookOpenCheck,
         requiredCapability: "can_edit_content",
@@ -51,6 +58,7 @@ export const dashboardNavGroups: NavGroup[] = [
         label: "Community",
         href: "/dashboard/community",
         icon: UsersRound,
+        badge: "community",
       },
     ],
   },
@@ -58,10 +66,11 @@ export const dashboardNavGroups: NavGroup[] = [
     label: "Account",
     items: [
       {
-        label: "Profile Settings",
+        label: "Settings",
         href: "/dashboard/settings",
         icon: Settings,
       },
+      { label: "Back to Website", href: "/", icon: Globe },
     ],
   },
 ];
@@ -69,6 +78,26 @@ export const dashboardNavGroups: NavGroup[] = [
 export const dashboardNavItems = dashboardNavGroups.flatMap(
   (group) => group.items,
 );
+
+/** The destinations kept one tap away on small screens; "More" opens the rest. */
+export const dashboardTabs: NavItem[] = [
+  { label: "Home", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Courses", href: "/dashboard/courses", icon: BookOpenCheck, requiredCapability: "can_edit_content" },
+  { label: "Marking", href: "/dashboard/assessments", icon: ClipboardCheck, requiredCapability: "can_mark_essays" },
+  { label: "Approvals", href: "/dashboard/approval-centre", icon: FileCheck2, requiredCapability: "can_access_approval_centre" },
+];
+
+/** Hides entries the signed-in user has no capability for. Unknown access shows everything. */
+export function canShowNavItem(item: NavItem, access?: UserAccess | null) {
+  const capabilities = access?.capabilities;
+  if (!item.requiredCapability || !capabilities) return true;
+  return Boolean(capabilities[item.requiredCapability]);
+}
+
+export function isNavItemActive(pathname: string, href: string) {
+  if (href === "/dashboard" || href === "/") return pathname === href;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 /** Titles for nested routes that aren't nav entries (most specific first). */
 const NESTED_TITLES: [RegExp, string][] = [

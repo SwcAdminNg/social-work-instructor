@@ -37,14 +37,14 @@ function stepState(status: StageStatus, isCurrent: boolean): StepState {
 }
 
 const NODE: Record<StepState, { icon: LucideIcon | null; className: string }> = {
-  done: { icon: Check, className: "bg-brand-600 text-white ring-brand-600/15 dark:bg-brand-400 dark:text-[#06130d] dark:ring-brand-400/20" },
+  done: { icon: Check, className: "bg-deep text-white ring-brand-600/15 dark:bg-brand dark:ring-brand-400/20" },
   active: {
     icon: Clock3,
-    className: "bg-white text-sky-600 ring-sky-400/30 border-2 border-sky-500 dark:bg-ink-surface dark:text-sky-300 dark:border-sky-400",
+    className: "bg-card text-sky-600 ring-sky-400/30 border-2 border-sky-500 dark:text-sky-300 dark:border-sky-400",
   },
   waiting: {
     icon: null,
-    className: "bg-white text-slate-400 ring-transparent border-2 border-slate-200 dark:bg-ink-surface dark:border-white/15",
+    className: "bg-card text-slate-400 ring-transparent border-2 border-slate-200 dark:border-white/15",
   },
   returned: { icon: CornerUpLeft, className: "bg-amber-500 text-white ring-amber-400/20" },
   rejected: { icon: X, className: "bg-rose-600 text-white ring-rose-500/20" },
@@ -115,12 +115,12 @@ export function StageStepper({ stages, round, currentStage, planned, compact, cl
               <p
                 className={cn(
                   "font-display text-sm font-bold leading-5",
-                  state === "waiting" || state === "skipped" ? "text-slate-500 dark:text-slate-400" : "text-slate-900 dark:text-white",
+                  state === "waiting" || state === "skipped" ? "text-ink-3" : "text-ink",
                 )}
               >
                 {meta?.label ?? stageLabel(s.stage)}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{meta?.role}</p>
+              <p className="text-xs text-ink-3">{meta?.role}</p>
 
               {!compact && (
                 <div className="mt-2 flex flex-col items-start gap-1.5">
@@ -130,7 +130,7 @@ export function StageStepper({ stages, round, currentStage, planned, compact, cl
                     </Badge>
                   )}
                   {person?.name ? (
-                    <p className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300" title={decided && s.decided_at ? formatDateTime(s.decided_at) : undefined}>
+                    <p className="flex items-center gap-1.5 text-xs text-ink-2" title={decided && s.decided_at ? formatDateTime(s.decided_at) : undefined}>
                       {decided ? <CheckCheck className="h-3.5 w-3.5 text-brand-600 dark:text-brand-300" /> : <UserRound className="h-3.5 w-3.5 text-slate-400" />}
                       <span className="truncate">
                         {personName(person)}
@@ -144,7 +144,7 @@ export function StageStepper({ stages, round, currentStage, planned, compact, cl
                     <p
                       className={cn(
                         "flex items-center gap-1.5 text-xs font-medium",
-                        s.is_overdue ? "text-rose-600 dark:text-rose-300" : "text-slate-500 dark:text-slate-400",
+                        s.is_overdue ? "text-rose-600 dark:text-rose-300" : "text-ink-3",
                       )}
                       title={formatDateTime(s.due_at)}
                     >

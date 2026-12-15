@@ -89,13 +89,13 @@ function EvidenceRow({ evidence: e }: { evidence: RevisionEvidence }) {
   const Icon = isLink ? Link2 : FileText;
   const incomplete = !isLink && e.is_uploaded === false;
   return (
-    <li className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-3 py-2.5 dark:border-ink-line dark:bg-ink-raised/40">
+    <li className="flex items-center gap-3 rounded-xl border border-line bg-card px-3 py-2.5">
       <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-300">
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{e.title || e.file_name || e.url}</p>
-        <p className="truncate text-xs text-slate-500 dark:text-slate-400" title={formatDateTime(e.created_at)}>
+        <p className="truncate text-sm font-semibold text-ink">{e.title || e.file_name || e.url}</p>
+        <p className="truncate text-xs text-ink-3" title={formatDateTime(e.created_at)}>
           {[isLink ? safeHost(e.url) : e.file_name, formatBytes(e.file_size_bytes), personName(e.uploaded_by, ""), relativeTime(e.created_at)]
             .filter(Boolean)
             .join(" · ")}
@@ -172,7 +172,7 @@ function AddEvidence({ revisionId, onDone }: { revisionId: string; onDone: () =>
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-ink-line dark:bg-white/[0.02]">
+    <div className="rounded-xl border border-line bg-slate-50/60 p-4 dark:bg-white/[0.02]">
       <div className="mb-3 flex items-center justify-between gap-2">
         <Segmented
           size="sm"
@@ -199,11 +199,11 @@ function AddEvidence({ revisionId, onDone }: { revisionId: string; onDone: () =>
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-white px-3 py-3 text-left text-sm hover:border-brand-400 dark:border-ink-line dark:bg-ink-page/40"
+              className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-card px-3 py-3 text-left text-sm hover:border-brand-400 dark:border-ink-line"
             >
               <Upload className="h-4 w-4 text-slate-400" />
               {file ? (
-                <span className="min-w-0 truncate font-medium text-slate-800 dark:text-slate-100">
+                <span className="min-w-0 truncate font-medium text-ink">
                   {file.name} <span className="text-slate-400">· {formatBytes(file.size)}</span>
                 </span>
               ) : (

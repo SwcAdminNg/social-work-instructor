@@ -60,16 +60,16 @@ export function QuizGroupBuilder({
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Sections & question pools</h3>
+            <h3 className="font-display text-[15px] font-bold text-ink">Sections & question pools</h3>
             <Badge size="xs">{sections.length}</Badge>
           </div>
-          <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs leading-5 text-ink-3">
             Each attempt draws questions from every section. Learners only see how many — never the pool.
           </p>
         </div>
         {sections.length > 0 && (
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span className="font-semibold text-slate-800 dark:text-slate-100">{perAttempt}</span> per attempt · {pool} in pools
+          <p className="text-xs font-medium text-ink-3">
+            <span className="font-semibold text-ink">{perAttempt}</span> per attempt · {pool} in pools
           </p>
         )}
       </div>
@@ -167,8 +167,8 @@ function GroupSectionCard({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/50 dark:border-ink-line dark:bg-white/[0.015]">
-      <div className="flex items-start gap-2 border-b border-slate-200/80 bg-white px-3 py-3 dark:border-ink-line dark:bg-ink-surface">
+    <div className="overflow-hidden rounded-2xl border border-line bg-slate-50/50 dark:bg-white/[0.015]">
+      <div className="flex items-start gap-2 border-b border-line bg-card px-3 py-3">
         <button
           type="button"
           onClick={onToggle}
@@ -179,9 +179,9 @@ function GroupSectionCard({
           <ChevronDown className={cn("h-4 w-4 transition-transform", collapsed && "-rotate-90")} />
         </button>
         <div className="min-w-0 flex-1">
-          <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Section {index + 1}</p>
+          <p className="px-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-ink-3">Section {index + 1}</p>
           {readOnly ? (
-            <p className="px-2 font-display text-[15px] font-bold text-slate-900 dark:text-white">{section.title}</p>
+            <p className="px-2 font-display text-[15px] font-bold text-ink">{section.title}</p>
           ) : (
             <InlineInput
               aria-label={`Section ${index + 1} title`}
@@ -208,7 +208,7 @@ function GroupSectionCard({
                   ]}
                 />
                 {draw !== null && (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-ink-3">
                     Ask
                     <Input
                       aria-label="Questions to ask"

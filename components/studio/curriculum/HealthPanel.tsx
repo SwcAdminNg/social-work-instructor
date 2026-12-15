@@ -43,7 +43,7 @@ export function HealthPanel({
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       <Card padded={false} className="overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3.5 dark:border-ink-line">
+        <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
           <span
             className={cn(
               "grid h-9 w-9 place-items-center rounded-xl",
@@ -57,8 +57,8 @@ export function HealthPanel({
             {issues.length === 0 ? <CheckCircle2 className="h-5 w-5" /> : <AlertTriangle className="h-5 w-5" />}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-display text-sm font-bold text-slate-900 dark:text-white">Course health</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="font-display text-sm font-bold text-ink">Course health</p>
+            <p className="text-xs text-ink-3">
               {issues.length === 0
                 ? "Ready for reviewers"
                 : `${errors ? `${errors} to fix` : ""}${errors && issues.length - errors ? " · " : ""}${issues.length - errors ? `${issues.length - errors} to check` : ""}`}
@@ -66,7 +66,7 @@ export function HealthPanel({
           </div>
         </div>
         {issues.length === 0 ? (
-          <p className="px-4 py-4 text-sm leading-6 text-slate-500 dark:text-slate-400">
+          <p className="px-4 py-4 text-sm leading-6 text-ink-3">
             Nothing a reviewer would bounce — uploads are complete and every quiz has its answers.
           </p>
         ) : (
@@ -110,10 +110,10 @@ export function HealthPanel({
             { label: "Free previews", value: stats.previews, icon: Eye },
           ].map((s) => (
             <div key={s.label} className="rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-white/[0.03]">
-              <dt className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-3">
                 <s.icon className="h-3.5 w-3.5" /> {s.label}
               </dt>
-              <dd className="mt-1 font-display text-lg font-extrabold tabular-nums text-slate-900 dark:text-white">{s.value}</dd>
+              <dd className="mt-1 font-display text-lg font-extrabold tabular-nums text-ink">{s.value}</dd>
             </div>
           ))}
           <div className="col-span-2 flex items-center justify-between rounded-xl bg-brand-50/70 px-3 py-2.5 dark:bg-brand-400/[0.08]">

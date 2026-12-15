@@ -20,7 +20,7 @@ const TAB_KEYS: EditorTab[] = ["curriculum", "details", "pricing", "certificate"
 
 function EditorSkeleton() {
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6" aria-busy aria-label="Loading course">
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6" aria-busy aria-label="Loading course">
       <Skeleton className="h-4 w-24" />
       <div className="flex items-center gap-4">
         <Skeleton className="hidden aspect-video w-28 rounded-xl sm:block" />
@@ -105,7 +105,7 @@ export function CourseEditor() {
 
   return (
     <UploadsProvider>
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 pb-10">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 pb-10">
         <EditorHeader onGoToTab={setTab} />
         <StateBanners onGoToReview={() => setTab("review")} />
         <Tabs tabs={tabs} value={tab} onChange={setTab} />

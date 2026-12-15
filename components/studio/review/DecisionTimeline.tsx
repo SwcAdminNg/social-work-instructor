@@ -82,10 +82,10 @@ export function DecisionTimeline({
                 <Icon className="h-4 w-4" />
               </span>
               <div className="min-w-0 pt-1.5">
-                <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                <p className="text-sm font-semibold text-ink">
                   {e.kind === "published" ? `Published${e.label ? ` as version ${e.label}` : ""}` : "Submitted for review"}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400" title={formatDateTime(e.at)}>
+                <p className="text-xs text-ink-3" title={formatDateTime(e.at)}>
                   {relativeTime(e.at)} · {formatDateTime(e.at)}
                 </p>
               </div>
@@ -101,14 +101,14 @@ export function DecisionTimeline({
             <span className={cn("relative z-[1] grid h-9 w-9 flex-shrink-0 place-items-center rounded-full ring-4 ring-white dark:ring-ink-surface", DOT[meta.tone])}>
               <Icon className="h-4 w-4" />
             </span>
-            <div className="min-w-0 flex-1 rounded-xl border border-slate-100 bg-white p-3.5 dark:border-ink-line dark:bg-ink-raised/40">
+            <div className="min-w-0 flex-1 rounded-xl border border-line bg-card p-3.5">
               <div className="flex flex-wrap items-center gap-2">
                 <Avatar name={personName(d.actor)} size="xs" />
-                <span className="text-sm font-semibold text-slate-900 dark:text-white">{personName(d.actor)}</span>
+                <span className="text-sm font-semibold text-ink">{personName(d.actor)}</span>
                 <Badge size="xs" tone={meta.tone}>
                   {meta.label}
                 </Badge>
-                {d.stage && <span className="text-xs text-slate-500 dark:text-slate-400">{stageLabel(d.stage)}</span>}
+                {d.stage && <span className="text-xs text-ink-3">{stageLabel(d.stage)}</span>}
                 {d.round ? <span className="text-xs text-slate-400">· Round {d.round}</span> : null}
               </div>
               {d.comment && (
@@ -126,7 +126,7 @@ export function DecisionTimeline({
                   ))}
                 </ul>
               )}
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-3">
                 <span title={formatDateTime(d.created_at)}>{relativeTime(d.created_at)}</span>
                 {d.to_status && <span>→ {revisionStatus(d.to_status).label}</span>}
                 {d.version_label && <VersionBadge label={d.version_label} size="xs" />}

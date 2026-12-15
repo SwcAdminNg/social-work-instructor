@@ -2,245 +2,425 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { usePathname } from "next/navigation";
-import { ExternalLink, Globe, Moon, Sun } from "lucide-react";
-import { useTheme } from "@/components/generic/ThemeProvider";
+import { useSession } from "next-auth/react";
+import {
+  ArrowUpRight,
+  ChevronRight,
+  ChevronsUpDown,
+  PanelLeftClose,
+  PanelLeftOpen,
+  UserRound,
+  X,
+} from "lucide-react";
 import type { UserAccess } from "@/components/dashboard/instructor/types";
-import { dashboardNavGroups, type NavItem } from "./nav-items";
+import { canShowNavItem, dashboardNavGroups, isNavItemActive, type NavItem } from "./nav-items";
 import { useSidebar } from "./SidebarContext";
-import { IconChevronsLeft, IconClose } from "./icons";
-import { LogoutButton } from "./LogoutButton";
+import { badgeLabel, useBadgeCounts } from "./BadgeCounts";
+import { LogoutDialog } from "./LogoutButton";
+import { IconLogout } from "./icons";
 
-function isActive(pathname: string, href: string) {
-  if (href === "/dashboard") return pathname === "/dashboard";
-  return pathname === href || pathname.startsWith(`${href}/`);
+const FOLDED_KEY = "swcl:side-folded";
+
+const foldListeners = new Set<() => void>();
+const subscribeFolded = (callback: () => void) => {
+  foldListeners.add(callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    foldListeners.delete(callback);
+    window.removeEventListener("storage", callback);
+  };
+};
+const readFoldedRaw = () => {
+  try {
+    return window.localStorage.getItem(FOLDED_KEY) ?? "[]";
+  } catch {
+    return "[]";
+  }
+};
+let memoryFolded = "[]";
+function parseFolded(raw: string): string[] {
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((v) => typeof v === "string") : [];
+  } catch {
+    return [];
+  }
 }
-
-function canShowNavItem(item: NavItem, access?: UserAccess | null) {
-  const capabilities = access?.capabilities;
-
-  if (!item.requiredCapability) return true;
-  if (!capabilities) return true;
-
-  return Boolean(capabilities[item.requiredCapability]);
+function writeFolded(next: string[]) {
+  memoryFolded = JSON.stringify(next);
+  try {
+    window.localStorage.setItem(FOLDED_KEY, memoryFolded);
+  } catch {
+    /* storage blocked: folding still works for this visit */
+  }
+  foldListeners.forEach((listener) => listener());
 }
 
 export function Sidebar({ access }: { access?: UserAccess | null }) {
   const pathname = usePathname();
-  const { mobileOpen, setMobileOpen, collapsed, toggleCollapsed } =
-    useSidebar();
-  const compact = collapsed ? "lg:hidden" : "";
+  const { data: session } = useSession();
+  const { mobileOpen, setMobileOpen, collapsed, toggleCollapsed } = useSidebar();
+  const counts = useBadgeCounts();
+  const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
+  // Section headers fold their links away, as in a macOS sidebar. Remembered per browser.
+  const foldedRaw = useSyncExternalStore(
+    subscribeFolded,
+    () => {
+      const raw = readFoldedRaw();
+      return raw === "[]" ? memoryFolded : raw;
+    },
+    () => "[]",
+  );
+  const folded = parseFolded(foldedRaw);
+  // Labels are hidden on the narrow desktop rail, never in the mobile drawer.
+  const label = collapsed ? "lg:hidden" : "";
 
-  function NavLink({ item }: { item: NavItem }) {
-    const Icon = item.icon;
-    const active = !item.disabled && isActive(pathname, item.href);
-    const commonClass = `group relative flex h-9 w-full items-center gap-3 rounded-md px-3 text-sm font-medium no-underline transition-all duration-150 ${
-      active
-        ? "bg-[#2D6A4F] text-white shadow-[0_10px_24px_-16px_rgba(45,106,79,0.85)] dark:bg-[#52b788] dark:text-[#06130d]"
-        : item.disabled
-          ? "text-slate-400 dark:text-slate-600 cursor-not-allowed"
-          : "text-slate-700 hover:bg-[#eef8f2] hover:text-[#2D6A4F] dark:text-slate-300 dark:hover:bg-[#52b788]/12 dark:hover:text-[#b7e4c7]"
-    } ${collapsed ? "lg:justify-center lg:px-0" : ""}`;
+  const displayName =
+    session?.user?.name || session?.user?.email?.split("@")[0] || "Instructor";
+  const email = session?.user?.email || "Instructor account";
+  const avatarUrl =
+    session?.user?.image && session.user.image !== failedAvatar
+      ? session.user.image
+      : null;
 
-    const content = (
-      <>
-        <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center">
-          <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
-        </span>
-        <span className={`min-w-0 truncate ${compact}`}>{item.label}</span>
-        {item.href.startsWith("/") &&
-          !item.href.startsWith("/dashboard") &&
-          !item.disabled && (
-            <ExternalLink
-              className={`ml-auto h-3.5 w-3.5 opacity-45 ${compact}`}
-              aria-hidden="true"
-            />
-          )}
-      </>
+  const toggleGroup = (name: string) => {
+    writeFolded(
+      folded.includes(name) ? folded.filter((n) => n !== name) : [...folded, name],
     );
+  };
 
-    if (item.disabled) {
-      return (
-        <button
-          type="button"
-          disabled
-          title={collapsed ? `${item.label} (coming soon)` : undefined}
-          className={commonClass}
-          aria-label={`${item.label} coming soon`}
-        >
-          {content}
-        </button>
-      );
-    }
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [logoutOpen, setLogoutOpen] = useState(false);
+  const accountRef = useRef<HTMLDivElement>(null);
+  const accountButtonRef = useRef<HTMLButtonElement>(null);
 
-    return (
-      <Link
-        href={item.href}
-        title={collapsed ? item.label : undefined}
-        className={commonClass}
-      >
-        {content}
-      </Link>
+  // The account menu closes on any press outside it, on Escape and on navigation;
+  // opening it moves focus to its first item.
+  useEffect(() => {
+    if (!accountOpen) return;
+    const frame = requestAnimationFrame(() =>
+      accountRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus(),
     );
+    const onPress = (event: PointerEvent) => {
+      if (!accountRef.current?.contains(event.target as Node)) setAccountOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        setAccountOpen(false);
+        accountButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPress, true);
+    document.addEventListener("keydown", onKey, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointerdown", onPress, true);
+      document.removeEventListener("keydown", onKey, true);
+    };
+  }, [accountOpen]);
+
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    if (accountOpen) setAccountOpen(false);
   }
+
+  // Arrow keys move between the menu's items.
+  const onMenuKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Home" && event.key !== "End") return;
+    event.preventDefault();
+    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+    const index = items.indexOf(document.activeElement as HTMLElement);
+    const next =
+      event.key === "Home" ? 0
+      : event.key === "End" ? items.length - 1
+      : event.key === "ArrowDown" ? (index + 1) % items.length
+      : (index - 1 + items.length) % items.length;
+    items[next]?.focus();
+  };
+
+  // The drawer closes on Escape and holds the page still while it is open.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [mobileOpen, setMobileOpen]);
 
   return (
     <>
-      {/* Mobile overlay */}
       <div
         onClick={() => setMobileOpen(false)}
         aria-hidden="true"
-        className={`fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
-          mobileOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+        className={`fixed inset-0 z-40 bg-night/40 backdrop-blur-[2px] transition-opacity duration-500 lg:hidden ${
+          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[#e5e3ee] bg-white shadow-[16px_0_40px_-38px_rgba(18,24,40,0.45)] transition-all duration-300 ease-in-out dark:border-[#262a3d] dark:bg-[#111525] dark:shadow-none
-          ${collapsed ? "lg:w-[78px]" : "lg:w-[252px]"}
-          w-[252px]
-          ${mobileOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}
+        id="dashboard-rail"
+        aria-label="Dashboard"
+        data-collapsed={collapsed || undefined}
+        className={`lms-side fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col transition-[width,translate,visibility] duration-500 ease-sw motion-reduce:transition-none ${
+          collapsed ? "lg:w-[var(--lms-rail-min)]" : "lg:w-[var(--lms-rail)]"
+        } ${mobileOpen ? "translate-x-0" : "-translate-x-[110%] max-lg:invisible"} lg:translate-x-0`}
       >
-        {/* Brand */}
-        <div className="flex h-24 flex-shrink-0 items-center justify-between gap-2 px-4">
+        {/* Brand and sidebar toggle */}
+        <div
+          className={`flex h-[var(--lms-top)] flex-none items-center justify-between gap-2 pl-4 pr-2.5 ${
+            collapsed ? "lg:justify-center lg:px-0" : ""
+          }`}
+        >
           <Link
             href="/dashboard"
-            className={`flex min-w-0 items-center overflow-hidden no-underline ${collapsed ? "lg:hidden" : ""}`}
-            aria-label="Social Work Nigeria dashboard home"
+            aria-label="Social Work Consultancy, dashboard home"
+            className={`flex min-w-0 items-center no-underline ${collapsed ? "lg:hidden" : ""}`}
           >
-            <div
-              className={`relative h-24 overflow-hidden transition-all duration-300 ${
-                collapsed ? "lg:w-[50px]" : "w-[220px]"
-              }`}
-            >
-              <Image
-                src="/images/logo/swc-dark-logo.png"
-                alt="SWC Logo"
-                width={220}
-                height={96}
-                priority
-                className={`h-24 w-[220px] max-w-none object-contain object-left scale-125 origin-left ${
-                  collapsed
-                    ? "lg:w-[220px] scale-100 lg:scale-125 origin-center lg:origin-left"
-                    : ""
-                }`}
-              />
-            </div>
+            <Image
+              src="/images/logo/swc-logo-on-light.webp"
+              alt=""
+              width={480}
+              height={133}
+              sizes="140px"
+              priority
+              className="h-auto w-[132px] dark:hidden"
+            />
+            <Image
+              src="/images/logo/swc-logo-on-dark.webp"
+              alt=""
+              width={480}
+              height={133}
+              sizes="140px"
+              priority
+              className="hidden h-auto w-[132px] dark:block"
+            />
           </Link>
 
           <button
+            type="button"
             onClick={toggleCollapsed}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className={`hidden h-8 w-8 flex-shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white lg:flex ${collapsed ? "lg:hidden" : ""}`}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!collapsed}
+            aria-controls="dashboard-rail"
+            className="lms-side-btn hidden lg:grid"
           >
-            <IconChevronsLeft />
+            {collapsed ? (
+              <PanelLeftOpen className="h-[18px] w-[18px]" strokeWidth={1.8} />
+            ) : (
+              <PanelLeftClose className="h-[18px] w-[18px]" strokeWidth={1.8} />
+            )}
           </button>
-
-          {/* Mobile close */}
           <button
+            type="button"
             onClick={() => setMobileOpen(false)}
-            aria-label="Close sidebar"
-            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
+            aria-label="Close menu"
+            className="lms-side-btn lg:hidden"
           >
-            <IconClose />
+            <X className="h-5 w-5" strokeWidth={1.8} />
           </button>
         </div>
 
-        {/* Nav items */}
-        <nav className="swcl-sidebar-scroll flex-1 overflow-y-auto px-3 pb-4">
-          <div className="flex flex-col gap-4">
-            {dashboardNavGroups.map((group, index) => (
-              <section key={group.label ?? `primary-${index}`}>
-                {group.label && (
-                  <p
-                    className={`mb-2 px-2 text-[0.68rem] font-semibold uppercase tracking-[0.05em] text-slate-500 dark:text-slate-500 ${compact}`}
-                  >
-                    {group.label}
-                  </p>
+        {/* Navigation */}
+        <nav
+          aria-label="Dashboard sections"
+          className="lms-scroll min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-1"
+        >
+          {dashboardNavGroups.map((group, index) => {
+            const name = group.label;
+            const allowed = group.items.filter((item) => canShowNavItem(item, access));
+            if (!allowed.length) return null;
+            const isFolded = Boolean(name && folded.includes(name) && !collapsed);
+            const listId = `side-group-${index}`;
+            // A folded section still shows the page you are on.
+            const items = isFolded
+              ? allowed.filter((item) => isNavItemActive(pathname, item.href))
+              : allowed;
+
+            return (
+              <section key={name ?? `primary-${index}`} className={index ? "mt-4" : ""}>
+                {name && (
+                  <>
+                    <h2 className={`m-0 ${label}`}>
+                      <button
+                        type="button"
+                        onClick={() => toggleGroup(name)}
+                        aria-expanded={!isFolded}
+                        aria-controls={listId}
+                        className="lms-side-head"
+                      >
+                        {name}
+                        <ChevronRight
+                          aria-hidden="true"
+                          className="lms-side-chev h-3.5 w-3.5"
+                          strokeWidth={2.2}
+                        />
+                      </button>
+                    </h2>
+                    {collapsed && (
+                      <span
+                        aria-hidden="true"
+                        className="mx-auto mb-2 hidden h-px w-6 bg-line lg:block"
+                      />
+                    )}
+                  </>
                 )}
-                <ul className="m-0 flex list-none flex-col gap-1 p-0">
-                  {group.items
-                    .filter((item) => canShowNavItem(item, access))
-                    .map((item) => (
-                      <li key={item.href}>
-                        <NavLink item={item} />
-                      </li>
-                    ))}
+                <ul id={listId} className="m-0 flex list-none flex-col gap-px p-0">
+                  {items.map((item) => (
+                    <li key={item.href}>
+                      <SideLink
+                        item={item}
+                        active={isNavItemActive(pathname, item.href)}
+                        collapsed={collapsed}
+                        count={item.badge ? counts[item.badge] : 0}
+                      />
+                    </li>
+                  ))}
                 </ul>
               </section>
-            ))}
-          </div>
+            );
+          })}
         </nav>
 
-        {/* Collapse toggle (desktop only) */}
-        <button
-          onClick={toggleCollapsed}
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className={`mx-3 mb-2 hidden h-9 items-center justify-center gap-2 rounded-md px-3 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white lg:flex ${collapsed ? "" : "lg:hidden"}`}
-        >
-          <span
-            className={`flex-shrink-0 transition-transform duration-300 ${collapsed ? "rotate-180" : ""}`}
-          >
-            <IconChevronsLeft />
-          </span>
-          <span className={collapsed ? "hidden" : ""}>Collapse</span>
-        </button>
+        {/* Account: the profile row opens a small menu above it */}
+        <div ref={accountRef} className="relative flex-none px-3 pb-3 pt-1">
+          {accountOpen && (
+            <div
+              id="side-account-menu"
+              role="menu"
+              aria-label="Account"
+              onKeyDown={onMenuKey}
+              className={`lms-menu ${collapsed ? "lg:!bottom-3 lg:!left-[calc(100%+8px)] lg:!right-auto lg:!w-56" : ""}`}
+            >
+              <div className="px-2.5 pb-1.5 pt-1">
+                <p className="m-0 truncate text-[0.8rem] font-semibold text-ink">{displayName}</p>
+                <p className="m-0 truncate text-[0.72rem] text-ink-3">{email}</p>
+              </div>
+              <div role="separator" className="lms-menu-sep" />
+              <Link
+                href="/dashboard/settings"
+                role="menuitem"
+                onClick={() => setAccountOpen(false)}
+                className="lms-menu-item"
+              >
+                <UserRound className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                View profile
+              </Link>
+              <div role="separator" className="lms-menu-sep" />
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setAccountOpen(false);
+                  setLogoutOpen(true);
+                }}
+                className="lms-menu-item lms-menu-item--destructive"
+              >
+                <IconLogout size={16} />
+                Log out
+              </button>
+            </div>
+          )}
 
-        {/* Back to Website & Logout */}
-        <div className="flex-shrink-0 space-y-1 border-t border-[#eceaf4] px-3 pb-4 pt-3 dark:border-[#262a3d]">
-          <Link
-            href="/"
-            title={collapsed ? "Back to Website" : undefined}
-            className={`group relative flex h-9 items-center gap-3 rounded-md px-3 text-sm font-medium text-slate-700 no-underline transition-colors duration-150 hover:bg-[#eef8f2] hover:text-[#2D6A4F] dark:text-slate-300 dark:hover:bg-[#52b788]/12 dark:hover:text-[#b7e4c7] ${collapsed ? "lg:justify-center lg:px-0" : ""}`}
+          <button
+            ref={accountButtonRef}
+            type="button"
+            onClick={() => setAccountOpen((value) => !value)}
+            aria-haspopup="menu"
+            aria-expanded={accountOpen}
+            aria-controls="side-account-menu"
+            title={collapsed ? displayName : undefined}
+            className={`lms-side-account ${collapsed ? "lg:mx-auto lg:w-auto lg:justify-center lg:p-1" : ""}`}
           >
-            <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center">
-              <Globe className="w-[18px] h-[18px]" />
+            <span className="lms-rainbow">
+              <span className="grid h-8 w-8 flex-none place-items-center overflow-hidden rounded-full bg-brand text-[0.8rem] font-semibold text-white">
+                {avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={avatarUrl}
+                    alt=""
+                    className="h-full w-full object-cover"
+                    onError={() => setFailedAvatar(avatarUrl)}
+                  />
+                ) : (
+                  displayName.trim().charAt(0).toUpperCase() || "I"
+                )}
+              </span>
             </span>
-            <span className={`whitespace-nowrap ${compact}`}>
-              Back to Website
+            <span className={`min-w-0 flex-1 text-left leading-tight ${label}`}>
+              <span className="block truncate text-[0.86rem] font-semibold text-ink">{displayName}</span>
+              <span className="mt-0.5 block truncate text-[0.74rem] text-ink-3">{email}</span>
             </span>
-          </Link>
-          <LogoutButton isSidebar collapsed={collapsed} />
-          <SidebarThemeToggle collapsed={collapsed} />
+            <ChevronsUpDown aria-hidden="true" className={`h-4 w-4 flex-none text-ink-3 ${label}`} />
+          </button>
         </div>
       </aside>
+      <LogoutDialog
+        open={logoutOpen}
+        onClose={() => {
+          setLogoutOpen(false);
+          // The menu item that opened it is gone; return focus to the profile row.
+          requestAnimationFrame(() => accountButtonRef.current?.focus());
+        }}
+      />
     </>
   );
 }
 
-function SidebarThemeToggle({ collapsed }: { collapsed: boolean }) {
-  const { theme, toggle } = useTheme();
-  const isDark = theme === "dark";
-  const compact = collapsed ? "lg:hidden" : "";
+function SideLink({
+  item,
+  active,
+  collapsed,
+  count,
+}: {
+  item: NavItem;
+  active: boolean;
+  collapsed: boolean;
+  count: number;
+}) {
+  const Icon = item.icon;
+  const leavesDashboard = !item.href.startsWith("/dashboard");
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={collapsed ? (isDark ? "Light mode" : "Dark mode") : undefined}
-      className={`mt-3 flex h-10 w-full items-center gap-3 rounded-md border border-[#dceee4] bg-white px-3 text-sm font-semibold text-slate-800 shadow-sm transition-colors hover:border-[#b7e4c7] hover:bg-[#f7fcf9] dark:border-[#27433a] dark:bg-[#13231d] dark:text-slate-100 dark:hover:border-[#40916c] dark:hover:bg-[#183026] ${collapsed ? "lg:justify-center lg:px-0" : ""}`}
+    <Link
+      href={item.href}
+      title={collapsed ? item.label : undefined}
+      aria-current={active ? "page" : undefined}
+      className={`lms-side-link ${collapsed ? "lg:mx-auto lg:w-11 lg:justify-center lg:px-0" : ""}`}
     >
-      <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center text-[#2D6A4F] dark:text-[#52b788]">
-        {isDark ? (
-          <Sun className="h-[18px] w-[18px]" strokeWidth={1.9} />
-        ) : (
-          <Moon className="h-[18px] w-[18px]" strokeWidth={1.9} />
-        )}
+      <span className="lms-side-icon">
+        <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
       </span>
-      <span className={`min-w-0 flex-1 text-left ${compact}`}>Dark mode</span>
-      <span
-        className={`flex h-5 w-9 flex-shrink-0 items-center rounded-full p-0.5 transition-colors ${compact} ${
-          isDark
-            ? "justify-start bg-[#52b788]"
-            : "justify-end bg-slate-200 dark:bg-slate-700"
-        }`}
-        aria-hidden="true"
-      >
-        <span className="h-4 w-4 rounded-full bg-white shadow-sm transition-all" />
+      <span className={`min-w-0 flex-1 truncate ${collapsed ? "lg:hidden" : ""}`}>
+        {item.label}
       </span>
-    </button>
+      {count > 0 && (
+        <span
+          className={`lms-side-count ${
+            collapsed ? "lg:absolute lg:-right-0.5 lg:-top-0.5 lg:ml-0" : ""
+          }`}
+        >
+          <span className="sr-only">, </span>
+          {badgeLabel(count)}
+          <span className="sr-only"> new</span>
+        </span>
+      )}
+      {leavesDashboard && (
+        <ArrowUpRight
+          aria-hidden="true"
+          className={`h-3.5 w-3.5 flex-none opacity-45 ${collapsed ? "lg:hidden" : ""}`}
+        />
+      )}
+    </Link>
   );
 }

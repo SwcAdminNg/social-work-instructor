@@ -53,11 +53,11 @@ function AssessmentEditorInner({ item, sectionId }: { item: Item; sectionId: str
   return (
     <div className="flex flex-col gap-5">
       {/* Summary strip */}
-      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 dark:border-ink-line dark:bg-ink-surface">
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-card px-3.5 py-2.5">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-400/12 dark:text-brand-300">
           <Icon className="h-4 w-4" strokeWidth={2} />
         </span>
-        <span className="text-sm font-semibold text-slate-900 dark:text-white">{ASSESSMENT_TYPE_LABELS[type] ?? "Assessment"}</span>
+        <span className="text-sm font-semibold text-ink">{ASSESSMENT_TYPE_LABELS[type] ?? "Assessment"}</span>
         {type === "QUIZ" && (
           <Badge size="xs">
             {quizQuestions.length} question{quizQuestions.length === 1 ? "" : "s"}

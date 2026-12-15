@@ -338,7 +338,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       onKeyDown={onTriggerKeyDown}
       {...aria}
       className={cn(
-        "group flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white pl-3 text-left text-slate-900 shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition hover:border-slate-300 focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 aria-expanded:border-brand-400 aria-expanded:ring-4 aria-expanded:ring-brand-400/15 dark:border-ink-line dark:bg-ink-page/60 dark:text-white dark:hover:border-white/20 dark:disabled:bg-white/[0.03]",
+        "group flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-line bg-card pl-3 text-left text-ink outline-none transition hover:border-slate-300 focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 aria-expanded:border-brand-400 aria-expanded:ring-4 aria-expanded:ring-brand-400/15 dark:hover:border-white/20 dark:disabled:bg-white/[0.03]",
         size === "sm" ? "h-9 text-[13px]" : "h-10 text-sm",
         canClear ? "pr-14" : "pr-9",
         invalid && "border-rose-400",
@@ -361,7 +361,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   );
 
   const searchBox = showSearch && (
-    <div className="flex-shrink-0 border-b border-slate-100 p-2 dark:border-ink-line">
+    <div className="flex-shrink-0 border-b border-line p-2">
       <div className="relative">
         <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <input
@@ -373,7 +373,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           aria-controls={listId}
           aria-activedescendant={activeId}
           aria-autocomplete="list"
-          className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/60 pl-8 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-400/15 dark:border-ink-line dark:bg-white/[0.03] dark:text-white dark:focus:bg-ink-page/60"
+          className="h-9 w-full rounded-lg border border-line bg-slate-50/60 pl-8 pr-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-400/15 dark:bg-white/[0.03] dark:focus:bg-ink-page/60"
         />
       </div>
     </div>
@@ -391,7 +391,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5 outline-none"
     >
       {items.length === 0 ? (
-        <p className="px-3 py-6 text-center text-sm text-slate-500 dark:text-slate-400">{emptyText}</p>
+        <p className="px-3 py-6 text-center text-sm text-ink-3">{emptyText}</p>
       ) : (
         items.map((row, i) =>
           row.kind === "group" ? (
@@ -428,7 +428,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           <RadixDialog.Root open={open} onOpenChange={setOpen}>
             {open && (
               <RadixDialog.Portal>
-                <RadixDialog.Overlay className="fixed inset-0 z-[90] animate-fade-in bg-slate-950/50 backdrop-blur-[2px]" />
+                <RadixDialog.Overlay className="fixed inset-0 z-[90] animate-fade-in bg-[rgba(10,18,14,0.42)] backdrop-blur-[3px]" />
                 <RadixDialog.Content
                   aria-describedby={undefined}
                   onOpenAutoFocus={(e) => {
@@ -437,13 +437,13 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
                   }}
                   onEscapeKeyDown={() => (returnFocus.current = true)}
                   onCloseAutoFocus={onCloseAutoFocus}
-                  className="fixed inset-x-0 bottom-0 z-[91] flex max-h-[min(85dvh,calc(100dvh-max(0.75rem,env(safe-area-inset-top))))] w-full animate-sheet-up flex-col overflow-hidden rounded-t-3xl border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-24px_60px_-30px_rgba(15,23,42,0.45)] outline-none dark:border-ink-line dark:bg-ink-surface"
+                  className="fixed inset-x-0 bottom-0 z-[91] flex max-h-[min(85dvh,calc(100dvh-max(0.75rem,env(safe-area-inset-top))))] w-full animate-sheet-up flex-col overflow-hidden rounded-t-3xl border-t border-line bg-card pb-[env(safe-area-inset-bottom)] shadow-[0_-24px_60px_-30px_rgba(14,31,23,0.45)] outline-none"
                 >
                   <div aria-hidden="true" className="flex justify-center pt-2.5">
                     <span className="h-1.5 w-10 rounded-full bg-slate-200 dark:bg-white/15" />
                   </div>
                   <div className="flex flex-shrink-0 items-center gap-3 px-4 pb-2 pt-2">
-                    <RadixDialog.Title className="min-w-0 flex-1 truncate font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">
+                    <RadixDialog.Title className="min-w-0 flex-1 truncate font-display text-base font-bold tracking-tight text-ink">
                       {title ?? aria["aria-label"] ?? placeholder}
                     </RadixDialog.Title>
                     <RadixDialog.Close
@@ -484,7 +484,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
                   if (triggerRef.current?.contains(e.target as Node)) e.preventDefault();
                 }}
                 className={cn(
-                  "z-[90] flex max-h-[min(22rem,var(--radix-popover-content-available-height))] max-w-[min(28rem,var(--radix-popover-content-available-width))] animate-pop-in flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_18px_48px_-16px_rgba(15,23,42,0.35)] outline-none dark:border-ink-line dark:bg-ink-raised",
+                  "z-[90] flex max-h-[min(22rem,var(--radix-popover-content-available-height))] max-w-[min(28rem,var(--radix-popover-content-available-width))] animate-pop-in flex-col overflow-hidden rounded-xl border border-line bg-card shadow-[0_18px_48px_-16px_rgba(14,31,23,0.35)] outline-none",
                   menuWidth === "trigger" ? "w-[var(--radix-popover-trigger-width)] min-w-48" : "min-w-[max(12rem,var(--radix-popover-trigger-width))]",
                 )}
               >
@@ -558,8 +558,8 @@ function OptionRow({
         option.disabled
           ? "cursor-not-allowed opacity-40"
           : active
-            ? "bg-slate-100 text-slate-900 dark:bg-white/8 dark:text-white"
-            : "text-slate-700 dark:text-slate-200",
+            ? "bg-slate-100 text-ink dark:bg-white/8"
+            : "text-ink-2",
       )}
     >
       {option.tone ? (
@@ -579,7 +579,7 @@ function OptionRow({
       <span className="min-w-0 flex-1">
         <span className={cn("block truncate", selected && "font-semibold text-brand-700 dark:text-brand-300")}>{option.label}</span>
         {option.description && (
-          <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-400">{option.description}</span>
+          <span className="mt-0.5 block truncate text-xs text-ink-3">{option.description}</span>
         )}
       </span>
       {selected && <Check className="h-4 w-4 flex-shrink-0 text-brand-600 dark:text-brand-300" strokeWidth={2.4} />}

@@ -142,9 +142,9 @@ function MarkDetail({ mark }: { mark: Mark }) {
           <div className="flex min-w-0 items-start gap-4">
             <Avatar name={studentName} size="lg" />
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-300">Essay mark</p>
-              <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white">{studentName}</h1>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-clay-ink">Essay mark</p>
+              <h1 className="mt-1 font-display text-2xl font-bold tracking-[-0.03em] text-ink">{studentName}</h1>
+              <p className="mt-1 text-sm text-ink-3">
                 {mark.item_title ?? "Essay"}
                 {mark.course_title && <> · {mark.course_title}</>}
               </p>
@@ -187,7 +187,7 @@ function MarkDetail({ mark }: { mark: Mark }) {
           </Callout>
         )}
         {actions.size === 0 && (
-          <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-5 text-sm text-ink-3">
             {mark.blocked_reason || `${st.description} There's nothing for you to do at this stage.`}
           </p>
         )}
@@ -243,11 +243,11 @@ function Timeline({ status }: { status: string }) {
                 className={cn(
                   "grid h-8 w-8 flex-shrink-0 place-items-center rounded-full text-xs font-bold ring-4",
                   done
-                    ? "bg-brand-600 text-white ring-brand-100 dark:bg-brand-400 dark:text-[#06130d] dark:ring-brand-400/15"
+                    ? "bg-deep text-white ring-brand-100 dark:bg-brand dark:ring-brand-400/15"
                     : isCurrent
                       ? problem
                         ? "bg-amber-500 text-white ring-amber-100 dark:ring-amber-500/20"
-                        : "bg-white text-brand-700 ring-brand-200 dark:bg-ink-surface dark:text-brand-300 dark:ring-brand-400/30"
+                        : "bg-card text-brand-700 ring-brand-200 dark:text-brand-300 dark:ring-brand-400/30"
                       : "bg-slate-100 text-slate-400 ring-transparent dark:bg-white/8",
                 )}
                 aria-current={isCurrent ? "step" : undefined}
@@ -264,7 +264,7 @@ function Timeline({ status }: { status: string }) {
             <span
               className={cn(
                 "text-sm font-semibold sm:text-xs",
-                isCurrent ? "text-slate-900 dark:text-white" : done ? "text-slate-600 dark:text-slate-300" : "text-slate-400",
+                isCurrent ? "text-ink" : done ? "text-ink-2" : "text-slate-400",
               )}
             >
               {isCurrent && problem ? markStatus(status).label : step.label}
@@ -309,12 +309,12 @@ function ScoreCard({
           </Badge>
         )}
       </div>
-      <p className="mt-1 truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{person ?? (has ? "—" : "Not yet")}</p>
-      <p className={cn("mt-3 font-display text-3xl font-extrabold tracking-tight", has ? "text-slate-950 dark:text-white" : "text-slate-300 dark:text-slate-600")}>
+      <p className="mt-1 truncate text-sm font-semibold text-ink-2">{person ?? (has ? "—" : "Not yet")}</p>
+      <p className={cn("mt-3 font-display text-3xl font-bold tracking-[-0.03em]", has ? "text-ink" : "text-slate-300 dark:text-slate-600")}>
         {has ? `${score}%` : "—"}
       </p>
       {feedback ? (
-        <p className="mt-3 line-clamp-[8] whitespace-pre-wrap text-sm leading-6 text-slate-600 dark:text-slate-300">{feedback}</p>
+        <p className="mt-3 line-clamp-[8] whitespace-pre-wrap text-sm leading-6 text-ink-2">{feedback}</p>
       ) : (
         <p className="mt-3 text-sm text-slate-400">No feedback recorded.</p>
       )}
@@ -345,9 +345,9 @@ function HistoryCard({ history }: { history?: Record<string, unknown>[] }) {
     <Card>
       <CardHeader icon={History} title="History" description="Every change to this mark, oldest first." />
       {entries.length === 0 ? (
-        <p className="text-sm text-slate-500 dark:text-slate-400">No history recorded yet.</p>
+        <p className="text-sm text-ink-3">No history recorded yet.</p>
       ) : (
-        <ol className="relative flex flex-col gap-5 border-l border-slate-200 pl-5 dark:border-ink-line">
+        <ol className="relative flex flex-col gap-5 border-l border-line pl-5">
           {entries.map((e, i) => {
             const action = pick(e, "action", "event", "type", "transition");
             const to = pick(e, "to_status", "status", "new_status");
@@ -362,9 +362,9 @@ function HistoryCard({ history }: { history?: Record<string, unknown>[] }) {
               <li key={i} className="relative">
                 <span className="absolute -left-[25px] top-1 h-2.5 w-2.5 rounded-full bg-brand-500 ring-4 ring-white dark:ring-ink-surface" />
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{title}</p>
+                  <p className="text-sm font-semibold text-ink">{title}</p>
                   {from && to ? (
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                    <span className="text-xs text-ink-3">
                       {markStatus(String(from)).label} → {markStatus(String(to)).label}
                     </span>
                   ) : (
@@ -376,7 +376,7 @@ function HistoryCard({ history }: { history?: Record<string, unknown>[] }) {
                     </Badge>
                   )}
                 </div>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs text-ink-3">
                   {[actor, at ? formatDateTime(String(at)) : null].filter(Boolean).join(" · ")}
                 </p>
                 {(note || feedback) && (
@@ -560,7 +560,7 @@ function ModerateDialog({ mark, onClose, act }: { mark: Mark; onClose: () => voi
             { key: "RETURN", label: "Return" },
           ]}
         />
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-ink-3">
           {choice === "APPROVE"
             ? "You agree with the marker's score and feedback. It moves on for approval."
             : choice === "AMEND"

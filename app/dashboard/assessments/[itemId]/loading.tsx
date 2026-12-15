@@ -2,7 +2,7 @@ import { Card, Skeleton } from "@/components/ui/primitives";
 
 export default function Loading() {
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6" aria-busy="true" aria-label="Loading submissions">
+    <div className="mx-auto flex max-w-[1200px] flex-col gap-6" aria-busy="true" aria-label="Loading submissions">
       <div className="flex flex-col gap-2">
         <Skeleton className="h-4 w-28" />
         <Skeleton className="mt-2 h-3 w-24" />

@@ -139,7 +139,7 @@ export function Calendar({
           <button
             type="button"
             onClick={() => setPanel(panel === "months" ? "years" : "days")}
-            className="h-9 cursor-pointer rounded-lg px-3 font-display text-[15px] font-bold text-slate-900 transition hover:bg-slate-100 dark:text-white dark:hover:bg-white/8"
+            className="h-9 cursor-pointer rounded-lg px-3 font-display text-[15px] font-bold text-ink transition hover:bg-slate-100 dark:hover:bg-white/8"
           >
             {headerLabel}
           </button>
@@ -213,7 +213,7 @@ export function Calendar({
                   setPanel("months");
                 }}
                 aria-label={`${monthName(month.getMonth())} ${month.getFullYear()}, choose month and year`}
-                className="h-9 min-w-0 cursor-pointer truncate rounded-lg px-2.5 font-display text-[15px] font-bold text-slate-900 transition hover:bg-slate-100 dark:text-white dark:hover:bg-white/8"
+                className="h-9 min-w-0 cursor-pointer truncate rounded-lg px-2.5 font-display text-[15px] font-bold text-ink transition hover:bg-slate-100 dark:hover:bg-white/8"
               >
                 {monthName(month.getMonth())} {month.getFullYear()}
               </button>
@@ -288,7 +288,7 @@ export function Calendar({
                           className={cn(
                             "relative grid aspect-square h-full max-h-full cursor-pointer place-items-center rounded-full text-[13px] tabular-nums transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-1 focus-visible:ring-offset-white dark:focus-visible:ring-offset-ink-surface",
                             isSel
-                              ? "bg-brand-600 font-bold text-white shadow-[0_6px_14px_-8px_rgba(45,106,79,0.9)] dark:bg-brand-400 dark:text-[#06130d]"
+                              ? "bg-deep font-bold text-white dark:bg-brand"
                               : isPreviewEnd
                                 ? "border-2 border-dashed border-brand-400 font-semibold text-brand-700 dark:text-brand-300"
                                 : inBand
@@ -355,7 +355,7 @@ function PanelCell({
       className={cn(
         "h-[clamp(2.25rem,7dvh,3rem)] cursor-pointer rounded-xl text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60 disabled:cursor-not-allowed disabled:opacity-35",
         active
-          ? "bg-brand-600 text-white dark:bg-brand-400 dark:text-[#06130d]"
+          ? "bg-deep text-white dark:bg-brand"
           : current
             ? "bg-brand-50 text-brand-700 hover:bg-brand-100 dark:bg-brand-400/12 dark:text-brand-300"
             : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/8",

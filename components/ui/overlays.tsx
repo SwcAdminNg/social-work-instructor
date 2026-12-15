@@ -23,7 +23,7 @@ type DialogProps = {
 };
 
 const ICON_TONE = {
-  brand: "bg-brand-50 text-brand-600 dark:bg-brand-400/12 dark:text-brand-300",
+  brand: "bg-mint text-accent shadow-[inset_0_0_0_1px_var(--sw-line)] dark:bg-white/[0.06]",
   danger: "bg-rose-50 text-rose-600 dark:bg-rose-500/12 dark:text-rose-300",
   warning: "bg-amber-50 text-amber-600 dark:bg-amber-500/12 dark:text-amber-300",
   violet: "bg-violet-50 text-violet-600 dark:bg-violet-500/12 dark:text-violet-300",
@@ -45,27 +45,27 @@ export function Dialog({
   return (
     <RadixDialog.Root open={open} onOpenChange={(v) => (dismissible || v ? onOpenChange(v) : undefined)}>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-[60] animate-fade-in bg-slate-950/50 backdrop-blur-[2px]" />
+        <RadixDialog.Overlay className="fixed inset-0 z-[60] animate-fade-in bg-[rgba(10,18,14,0.42)] backdrop-blur-[3px]" />
         <RadixDialog.Content
           onInteractOutside={(e) => !dismissible && e.preventDefault()}
           className={cn(
-            "fixed left-1/2 top-1/2 z-[61] flex max-h-[min(90vh,52rem)] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_32px_80px_-24px_rgba(15,23,42,0.45)] outline-none dark:border-ink-line dark:bg-ink-surface",
+            "fixed left-1/2 top-1/2 z-[61] flex max-h-[min(90vh,52rem)] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[28px] bg-card shadow-[0_0_0_1px_var(--sw-line),0_30px_80px_-20px_rgba(0,0,0,0.45)] outline-none",
             width,
           )}
         >
           <div className="animate-pop-in flex min-h-0 flex-1 flex-col">
-            <div className="flex items-start gap-4 border-b border-slate-100 px-6 pb-4 pt-5 dark:border-ink-line">
+            <div className="flex items-start gap-4 px-6 pb-3 pt-6">
               {Icon && (
-                <span className={cn("grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl", ICON_TONE[iconTone])}>
+                <span className={cn("grid h-10 w-10 flex-shrink-0 place-items-center rounded-[12px]", ICON_TONE[iconTone])}>
                   <Icon className="h-5 w-5" strokeWidth={2} />
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <RadixDialog.Title className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                <RadixDialog.Title className="font-display text-[1.25rem] font-bold leading-tight tracking-[-0.02em] text-ink">
                   {title}
                 </RadixDialog.Title>
                 {description ? (
-                  <RadixDialog.Description className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                  <RadixDialog.Description className="mt-1 text-sm leading-6 text-ink-2">
                     {description}
                   </RadixDialog.Description>
                 ) : (
@@ -76,9 +76,9 @@ export function Dialog({
                 <Button variant="ghost" size="sm" iconOnly icon={X} aria-label="Close" className="-mr-2 -mt-1" />
               </RadixDialog.Close>
             </div>
-            {children && <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>}
+            {children && <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-5 pt-3">{children}</div>}
             {footer && (
-              <div className="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50/60 px-6 py-4 sm:flex-row sm:items-center sm:justify-end dark:border-ink-line dark:bg-white/[0.02]">
+              <div className="flex flex-col-reverse gap-2 border-t border-line px-6 py-4 sm:flex-row sm:items-center sm:justify-end">
                 {footer}
               </div>
             )}
@@ -113,20 +113,20 @@ export function Sheet({
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-[60] animate-fade-in bg-slate-950/40 backdrop-blur-[2px]" />
+        <RadixDialog.Overlay className="fixed inset-0 z-[60] animate-fade-in bg-[rgba(10,18,14,0.42)] backdrop-blur-[3px]" />
         <RadixDialog.Content
           className={cn(
-            "fixed inset-y-0 right-0 z-[61] flex w-full animate-slide-in-right flex-col border-l border-slate-200 bg-[#fbfbfd] shadow-[-24px_0_60px_-30px_rgba(15,23,42,0.4)] outline-none dark:border-ink-line dark:bg-ink-page",
+            "fixed inset-y-0 right-0 z-[61] flex w-full animate-slide-in-right flex-col bg-paper shadow-[-24px_0_60px_-30px_rgba(0,0,0,0.45)] outline-none sm:rounded-l-[28px] sm:overflow-hidden",
             width,
           )}
         >
-          <div className="flex items-start gap-3 border-b border-slate-200 bg-white px-5 py-4 sm:px-6 dark:border-ink-line dark:bg-ink-surface">
+          <div className="flex items-start gap-3 border-b border-line px-5 py-4 sm:px-6">
             <div className="min-w-0 flex-1">
-              <RadixDialog.Title className="truncate font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+              <RadixDialog.Title className="truncate font-display text-[1.25rem] font-bold leading-tight tracking-[-0.02em] text-ink">
                 {title}
               </RadixDialog.Title>
               {description ? (
-                <RadixDialog.Description className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{description}</RadixDialog.Description>
+                <RadixDialog.Description className="mt-0.5 text-sm text-ink-2">{description}</RadixDialog.Description>
               ) : (
                 <RadixDialog.Description className="sr-only">{typeof title === "string" ? title : "Panel"}</RadixDialog.Description>
               )}
@@ -138,7 +138,7 @@ export function Sheet({
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
           {footer && (
-            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-white px-5 py-3.5 sm:px-6 dark:border-ink-line dark:bg-ink-surface">
+            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-card px-5 py-3.5 sm:px-6">
               {footer}
             </div>
           )}
@@ -243,26 +243,26 @@ export function Menu({ trigger, items, align = "end" }: { trigger: React.ReactNo
         <RadixMenu.Content
           align={align}
           sideOffset={6}
-          className="z-[70] min-w-48 animate-pop-in rounded-xl border border-slate-200 bg-white p-1.5 shadow-[0_18px_48px_-16px_rgba(15,23,42,0.35)] dark:border-ink-line dark:bg-ink-raised"
+          className="z-[70] min-w-48 animate-pop-in rounded-[14px] bg-card p-[5px] shadow-[0_0_0_1px_color-mix(in_srgb,var(--sw-ink)_12%,transparent),0_18px_40px_-12px_rgba(0,0,0,0.3)] dark:bg-ink-raised"
         >
           {items.map((item, i) =>
             item === "separator" ? (
-              <RadixMenu.Separator key={i} className="my-1 h-px bg-slate-100 dark:bg-ink-line" />
+              <RadixMenu.Separator key={i} className="mx-2.5 my-1 h-px bg-line" />
             ) : (
               <RadixMenu.Item
                 key={item.label}
                 disabled={item.disabled}
                 onSelect={item.onSelect}
                 className={cn(
-                  "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40",
+                  "flex cursor-pointer items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-sm font-medium outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40",
                   item.danger
-                    ? "text-rose-600 data-[highlighted]:bg-rose-50 dark:text-rose-300 dark:data-[highlighted]:bg-rose-500/10"
-                    : "text-slate-700 data-[highlighted]:bg-slate-100 dark:text-slate-200 dark:data-[highlighted]:bg-white/8",
+                    ? "text-rose-600 data-[highlighted]:bg-rose-600 data-[highlighted]:text-white dark:text-rose-300"
+                    : "text-ink data-[highlighted]:bg-brand data-[highlighted]:text-white",
                 )}
               >
                 {item.icon && <item.icon className="h-4 w-4 flex-shrink-0 opacity-80" />}
                 <span className="flex-1">{item.label}</span>
-                {item.hint && <span className="text-xs text-slate-400">{item.hint}</span>}
+                {item.hint && <span className="text-xs opacity-60">{item.hint}</span>}
               </RadixMenu.Item>
             ),
           )}

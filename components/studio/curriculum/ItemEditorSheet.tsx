@@ -56,7 +56,7 @@ function PanelCard({ title, aside, children }: { title: string; aside?: React.Re
   return (
     <Card padded={false} className="p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h3 className="font-display text-sm font-bold tracking-tight text-slate-900 dark:text-white">{title}</h3>
+        <h3 className="font-display text-sm font-bold tracking-tight text-ink">{title}</h3>
         {aside}
       </div>
       {children}
@@ -122,13 +122,13 @@ function DocumentPanel({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 dark:border-ink-line dark:bg-white/[0.02]">
-        <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-white text-sky-600 shadow-sm ring-1 ring-slate-200 dark:bg-ink-raised dark:text-sky-300 dark:ring-ink-line">
+      <div className="flex items-center gap-3 rounded-xl border border-line bg-slate-50/60 p-3.5 dark:bg-white/[0.02]">
+        <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-card text-sky-600 shadow-sm ring-1 ring-slate-200 dark:text-sky-300 dark:ring-ink-line">
           <FileText className="h-5 w-5" strokeWidth={1.9} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{doc.file_name || "Untitled file"}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="truncate text-sm font-semibold text-ink">{doc.file_name || "Untitled file"}</p>
+          <p className="text-xs text-ink-3">
             {[formatBytes(doc.file_size_bytes), doc.mime_type?.split("/").pop()?.toUpperCase()].filter(Boolean).join(" · ") || "No file details yet"}
           </p>
         </div>
@@ -309,7 +309,7 @@ function ItemEditorBody({
       }
       description={
         <>
-          {meta.label} in <span className="font-medium text-slate-700 dark:text-slate-200">{section.title}</span>
+          {meta.label} in <span className="font-medium text-ink-2">{section.title}</span>
         </>
       }
       headerExtra={
@@ -561,7 +561,7 @@ function ItemEditorBody({
         {item.item_type === "ASSESSMENT" && <AssessmentEditor item={item} sectionId={section.id} />}
 
         {readOnly && kind !== "LIVE_SESSION" && (
-          <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="flex items-center gap-1.5 text-xs text-ink-3">
             <Lock className="h-3.5 w-3.5" /> Editing is paused for this course, so this lesson is view-only.
           </p>
         )}

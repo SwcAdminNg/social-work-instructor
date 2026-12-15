@@ -81,7 +81,7 @@ export function AnswersTree({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-ink-3">
           Correct answers are marked <span className="font-semibold text-emerald-700 dark:text-emerald-300">green</span>. Learners never see this view.
         </p>
         <Button size="sm" variant={assessmentsOnly ? "secondary" : "outline"} icon={ClipboardCheck} onClick={() => setAssessmentsOnly((v) => !v)}>
@@ -94,9 +94,9 @@ export function AnswersTree({
           .filter((i) => !assessmentsOnly || i.item_type === "ASSESSMENT");
         if (assessmentsOnly && !items.length) return null;
         return (
-          <section key={m.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-ink-line dark:bg-ink-surface">
-            <header className="border-b border-slate-100 bg-slate-50/70 px-4 py-3 sm:px-5 dark:border-ink-line dark:bg-white/[0.02]">
-              <p className="font-semibold text-slate-900 dark:text-white">
+          <section key={m.id} className="overflow-hidden rounded-2xl border border-line bg-card">
+            <header className="border-b border-line bg-slate-50/70 px-4 py-3 sm:px-5 dark:bg-white/[0.02]">
+              <p className="font-semibold text-ink">
                 <span className="text-slate-400">Module {mi + 1} · </span>
                 {m.title}
               </p>
@@ -104,7 +104,7 @@ export function AnswersTree({
             {items.length === 0 ? (
               <p className="px-5 py-4 text-sm text-slate-500">Empty module.</p>
             ) : (
-              <ul className="divide-y divide-slate-100 dark:divide-ink-line">
+              <ul className="divide-y divide-line">
                 {items.map((item) => (
                   <ItemNode key={item.id} item={item} revisionId={revisionId} defaultOpen={item.item_type === "ASSESSMENT"} />
                 ))}
@@ -135,8 +135,8 @@ function ItemNode({ item, defaultOpen, revisionId }: { item: Item; defaultOpen: 
           <Icon className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{item.title}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="truncate text-sm font-semibold text-ink">{item.title}</p>
+          <p className="text-xs text-ink-3">
             {typeLabel}
             {item.estimated_minutes ? ` · ${formatMinutes(item.estimated_minutes)}` : ""}
           </p>
@@ -181,7 +181,7 @@ function Fact({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="rounded-lg bg-slate-50 px-3 py-2 dark:bg-white/[0.03]">
       <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{value}</p>
+      <p className="text-sm font-semibold text-ink">{value}</p>
     </div>
   );
 }
@@ -240,9 +240,9 @@ function ItemDetail({ item }: { item: Item }) {
               <Fact label="Submission" value={humanize(a.essay?.submission_mode) || "—"} />
               <Fact label="Moderated" value={a.essay?.requires_moderation ? "Yes" : "No"} />
             </div>
-            <div className="rounded-xl border border-slate-200 p-3.5 dark:border-ink-line">
-              <p className="whitespace-pre-wrap text-sm font-semibold text-slate-900 dark:text-white">{a.essay?.question || "No question"}</p>
-              {a.essay?.description && <p className="mt-1 whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">{a.essay.description}</p>}
+            <div className="rounded-xl border border-line p-3.5">
+              <p className="whitespace-pre-wrap text-sm font-semibold text-ink">{a.essay?.question || "No question"}</p>
+              {a.essay?.description && <p className="mt-1 whitespace-pre-wrap text-sm text-ink-2">{a.essay.description}</p>}
             </div>
           </div>
         );
@@ -267,8 +267,8 @@ function ItemDetail({ item }: { item: Item }) {
             <Fact label="Time limit" value={a.quiz_group?.time_limit_seconds ? `${Math.round(a.quiz_group.time_limit_seconds / 60)} min` : "None"} />
           </div>
           {(a.quiz_group?.sections ?? []).map((g) => (
-            <div key={g.id} className="rounded-xl border border-slate-200 p-3 dark:border-ink-line">
-              <p className="mb-2 text-sm font-semibold text-slate-900 dark:text-white">
+            <div key={g.id} className="rounded-xl border border-line p-3">
+              <p className="mb-2 text-sm font-semibold text-ink">
                 {g.title}{" "}
                 <span className="font-normal text-slate-500">
                   · asks {g.questions_to_ask ?? g.questions?.length ?? 0} of {g.questions?.length ?? 0}
@@ -294,7 +294,7 @@ function QuestionList({ questions }: { questions?: QuizQuestion[] }) {
         const noCorrect = !options.some((o) => o.is_correct);
         return (
           <li key={q.id}>
-            <p className="text-sm font-medium text-slate-900 dark:text-white">
+            <p className="text-sm font-medium text-ink">
               {i + 1}. {q.text}
               {q.allow_multiple_answers && (
                 <Badge size="xs" className="ml-2 align-middle">
@@ -311,7 +311,7 @@ function QuestionList({ questions }: { questions?: QuizQuestion[] }) {
                     "flex items-start gap-2 rounded-lg border px-2.5 py-1.5 text-[13px]",
                     o.is_correct
                       ? "border-emerald-300 bg-emerald-50 font-semibold text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-200"
-                      : "border-slate-200 text-slate-600 dark:border-ink-line dark:text-slate-300",
+                      : "border-line text-slate-600 dark:text-slate-300",
                   )}
                 >
                   {o.is_correct ? <Check className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" strokeWidth={2.6} /> : <X className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 opacity-40" />}

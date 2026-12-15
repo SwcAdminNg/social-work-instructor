@@ -214,7 +214,7 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
 
   if (!capabilities.can_edit_content) {
     return (
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6">
         <PageHeader eyebrow="Workspace" title="My courses" />
         <EmptyState
           icon={Lock}
@@ -254,7 +254,7 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
       : `${allCourses.length} course${allCourses.length === 1 ? "" : "s"}`;
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6">
       <PageHeader
         eyebrow="Workspace"
         title="My courses"
@@ -323,6 +323,7 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
             />
             <Segmented
               size="md"
+              className="justify-self-start"
               value={view}
               onChange={storeView}
               options={[
@@ -333,10 +334,10 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="-mx-1 max-w-full overflow-x-auto px-1">
+          <div className="lms-scroll-x -mx-1 max-w-full overflow-x-auto px-1">
             <Segmented size="sm" value={status} onChange={setStatus} options={statusOptions} />
           </div>
-          <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-3 text-xs text-ink-3">
             {coursesQuery.isFetching && !coursesQuery.isLoading ? <span>Updating…</span> : <span>{totalLabel}</span>}
             {filtersActive && (
               <button type="button" onClick={clearFilters} className="cursor-pointer font-semibold text-brand-700 hover:underline dark:text-brand-300">
@@ -420,7 +421,7 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
 
       {meta && meta.total_pages > 1 && (
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-ink-3">
             Page {meta.page} of {meta.total_pages}
           </p>
           <div className="flex gap-2">
@@ -441,7 +442,7 @@ export function CourseLibrary({ initialCourses, initialDrafts, initialReturned }
         description={
           toDelete ? (
             <>
-              <span className="font-semibold text-slate-700 dark:text-slate-200">“{toDelete.title}”</span> and everything in it
+              <span className="font-semibold text-ink-2">“{toDelete.title}”</span> and everything in it
               will be removed. It has never been published, so no learners are affected. This can&apos;t be undone.
             </>
           ) : undefined

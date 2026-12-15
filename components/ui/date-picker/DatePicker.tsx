@@ -52,12 +52,12 @@ function PickerModal({
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-[80] animate-fade-in bg-slate-950/50 backdrop-blur-[2px]" />
+        <RadixDialog.Overlay className="fixed inset-0 z-[80] animate-fade-in bg-[rgba(10,18,14,0.42)] backdrop-blur-[3px]" />
         <RadixDialog.Content
           style={{ "--picker-w": width } as React.CSSProperties}
           onOpenAutoFocus={(e) => e.preventDefault() /* the calendar focuses the selected day itself */}
           className={cn(
-            "fixed z-[81] flex flex-col overflow-hidden border-slate-200 bg-white shadow-[0_32px_80px_-24px_rgba(15,23,42,0.5)] outline-none dark:border-ink-line dark:bg-ink-surface",
+            "fixed z-[81] flex flex-col overflow-hidden border-line bg-card shadow-[0_32px_80px_-24px_rgba(14,31,23,0.5)] outline-none",
             // phones: bottom sheet, full width, at most the full dynamic viewport height
             "inset-x-0 bottom-0 max-h-[100dvh] w-full rounded-t-3xl border-t pb-[env(safe-area-inset-bottom)]",
             // sm+: centred card, inset 1rem from every edge at most
@@ -68,7 +68,7 @@ function PickerModal({
             <div className="mx-auto mt-2 h-1 w-10 flex-shrink-0 rounded-full bg-slate-200 sm:hidden dark:bg-white/15" aria-hidden="true" />
             <div className="flex flex-shrink-0 items-center gap-3 px-4 pb-2 pt-3 sm:px-5 sm:pt-4">
               <div className="min-w-0 flex-1">
-                <RadixDialog.Title className="truncate font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">
+                <RadixDialog.Title className="truncate font-display text-base font-bold tracking-tight text-ink">
                   {title}
                 </RadixDialog.Title>
                 <RadixDialog.Description className="sr-only">{description}</RadixDialog.Description>
@@ -78,7 +78,7 @@ function PickerModal({
               </RadixDialog.Close>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 sm:px-5">{children}</div>
-            <div className="flex flex-shrink-0 flex-col gap-2.5 border-t border-slate-100 bg-slate-50/70 px-4 py-3 sm:px-5 dark:border-ink-line dark:bg-white/[0.02]">
+            <div className="flex flex-shrink-0 flex-col gap-2.5 border-t border-line bg-slate-50/70 px-4 py-3 sm:px-5 dark:bg-white/[0.02]">
               {footer}
             </div>
           </div>
@@ -113,8 +113,8 @@ function TimeField({
   const setHour12 = (h: number, isPm = pm) => onChange({ ...value, hour: (h % 12) + (isPm ? 12 : 0) });
 
   return (
-    <div className="min-w-0 rounded-xl border border-slate-200 p-3 dark:border-ink-line">
-      <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+    <div className="min-w-0 rounded-xl border border-line p-3">
+      <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-ink-2">
         <Clock className="h-3.5 w-3.5 text-slate-400" />
         {label}
       </p>
@@ -150,7 +150,7 @@ function TimeField({
                 onClick={() => setHour12(h12, p === "PM")}
                 className={cn(
                   "h-8 cursor-pointer rounded-md px-2 text-xs font-bold transition sm:px-2.5",
-                  active ? "bg-white text-slate-900 shadow-sm dark:bg-ink-raised dark:text-white" : "text-slate-500 dark:text-slate-400",
+                  active ? "bg-card text-ink shadow-sm" : "text-ink-3",
                 )}
               >
                 {p}
@@ -171,7 +171,7 @@ function TimeField({
                 className={cn(
                   "h-7 cursor-pointer rounded-full px-2.5 text-[11px] font-semibold transition",
                   active
-                    ? "bg-brand-600 text-white dark:bg-brand-400 dark:text-[#06130d]"
+                    ? "bg-deep text-white dark:bg-brand"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10",
                 )}
               >
@@ -203,7 +203,7 @@ function Chip({ active, disabled, onClick, children }: { active?: boolean; disab
         "h-8 flex-shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40",
         active
           ? "border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-400 dark:bg-brand-400/12 dark:text-brand-300"
-          : "border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-ink-line dark:text-slate-300 dark:hover:bg-white/5",
+          : "border-line text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-white/5",
       )}
     >
       {children}
@@ -214,7 +214,7 @@ function Chip({ active, disabled, onClick, children }: { active?: boolean; disab
 /* ───────────────────────── Trigger ───────────────────────── */
 
 const TRIGGER =
-  "flex w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-white text-left text-sm shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition hover:border-slate-300 focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 dark:border-ink-line dark:bg-ink-page/60 dark:hover:border-white/20 dark:disabled:bg-white/[0.03]";
+  "flex w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-card text-left text-sm outline-none transition hover:border-slate-300 focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 dark:hover:border-white/20 dark:disabled:bg-white/[0.03]";
 
 function ClearButton({ onClick, label }: { onClick: () => void; label: string }) {
   return (
@@ -284,7 +284,7 @@ export function DatePicker({
         className={cn(TRIGGER, "h-10 pl-3", clearable && parsed && !disabled ? "pr-10" : "pr-3", invalid && "border-rose-400 dark:border-rose-500/60")}
       >
         <CalendarDays className="h-4 w-4 flex-shrink-0 text-slate-400" />
-        <span className={cn("min-w-0 truncate", parsed ? "font-medium text-slate-900 dark:text-white" : "text-slate-400")}>
+        <span className={cn("min-w-0 truncate", parsed ? "font-medium text-ink" : "text-slate-400")}>
           {parsed ? formatParsed(parsed, includeTime) : (placeholder ?? (includeTime ? "Pick a date and time" : "Pick a date"))}
         </span>
       </button>
@@ -367,7 +367,7 @@ function SinglePickerModal({
       width="23.5rem"
       footer={
         <>
-          <p className={cn("min-h-5 truncate text-[13px]", tooEarly || tooLate ? "font-medium text-rose-600 dark:text-rose-300" : "text-slate-600 dark:text-slate-300")}>
+          <p className={cn("min-h-5 truncate text-[13px]", tooEarly || tooLate ? "font-medium text-rose-600 dark:text-rose-300" : "text-ink-2")}>
             {tooEarly
               ? `Choose a time after ${formatParsed(minP!, true)}`
               : tooLate
@@ -484,7 +484,7 @@ export function DateRangePicker({
     >
       <span className="min-w-0">
         <span className={cn("block text-[11px] font-semibold uppercase tracking-wider", bad ? "text-rose-500" : "text-slate-400 dark:text-slate-500")}>{label}</span>
-        <span className={cn("block truncate text-sm", p ? "font-medium text-slate-900 dark:text-white" : "text-slate-400")}>
+        <span className={cn("block truncate text-sm", p ? "font-medium text-ink" : "text-slate-400")}>
           {p ? fmt(p) : "Not set"}
         </span>
       </span>
@@ -496,7 +496,7 @@ export function DateRangePicker({
       <div
         className={cn(
           // Stacked on phones, side by side from sm.
-          "flex w-full min-w-0 flex-col gap-0 rounded-lg border border-slate-200 bg-white p-1 pr-9 text-sm shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-400/15 sm:flex-row sm:items-center sm:pr-1 dark:border-ink-line dark:bg-ink-page/60",
+          "flex w-full min-w-0 flex-col gap-0 rounded-lg border border-line bg-card p-1 pr-9 text-sm transition focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-400/15 sm:flex-row sm:items-center sm:pr-1",
           (badStart || badEnd) && "border-rose-400 dark:border-rose-500/60",
           disabled && "bg-slate-50 dark:bg-white/[0.03]",
         )}
@@ -520,7 +520,7 @@ export function DateRangePicker({
         )}
       </div>
       {s && e && !badStart && !badEnd && compareDay(e.day, s.day) >= 0 && (
-        <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1.5 text-xs text-ink-3">
           {daysBetween(s.day, e.day) + 1} days
         </p>
       )}
@@ -639,13 +639,13 @@ function RangePickerModal({
           "min-w-0 flex-1 cursor-pointer rounded-xl border px-3 py-2 text-left transition",
           active
             ? "border-brand-500 bg-brand-50/70 ring-4 ring-brand-400/15 dark:border-brand-400 dark:bg-brand-400/10"
-            : "border-slate-200 hover:border-slate-300 dark:border-ink-line dark:hover:border-white/20",
+            : "border-line hover:border-slate-300 dark:hover:border-white/20",
         )}
       >
         <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
           {which === "start" ? startLabel : endLabel}
         </span>
-        <span className={cn("block truncate text-sm", day ? "font-semibold text-slate-900 dark:text-white" : "text-slate-400")}>
+        <span className={cn("block truncate text-sm", day ? "font-semibold text-ink" : "text-slate-400")}>
           {day ? formatDay(day, { weekday: "short", day: "numeric", month: "short" }) : active ? "Pick a day" : "Not set"}
         </span>
       </button>
@@ -661,7 +661,7 @@ function RangePickerModal({
       width="43rem"
       footer={
         <>
-          <p className={cn("min-h-5 truncate text-[13px]", backwards ? "font-medium text-rose-600 dark:text-rose-300" : "text-slate-600 dark:text-slate-300")}>
+          <p className={cn("min-h-5 truncate text-[13px]", backwards ? "font-medium text-rose-600 dark:text-rose-300" : "text-ink-2")}>
             {backwards
               ? `${endLabel} must be after ${startLabel.toLowerCase()}`
               : startDay && endDay

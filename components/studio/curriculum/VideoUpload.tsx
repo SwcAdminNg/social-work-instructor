@@ -11,7 +11,7 @@ import { useUploads, type UploadState } from "./uploads";
 export function UploadProgressCard({ upload, onCancel, onRetry }: { upload: UploadState; onCancel?: () => void; onRetry?: () => void }) {
   const failed = upload.phase === "error";
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-ink-line dark:bg-ink-surface">
+    <div className="rounded-xl border border-line bg-card p-4">
       <div className="flex items-center gap-3">
         <span
           className={
@@ -23,8 +23,8 @@ export function UploadProgressCard({ upload, onCancel, onRetry }: { upload: Uplo
           {failed ? <AlertTriangle className="h-5 w-5" /> : <Loader2 className="h-5 w-5 animate-spin" />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{upload.fileName}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="truncate text-sm font-semibold text-ink">{upload.fileName}</p>
+          <p className="text-xs text-ink-3">
             {failed
               ? upload.error ?? "Upload failed"
               : upload.phase === "preparing"
@@ -69,7 +69,7 @@ export function VideoPanel({ item, readOnly }: { item: Item; readOnly: boolean }
         <div className="relative aspect-video overflow-hidden rounded-xl bg-black ring-1 ring-slate-200 dark:ring-ink-line">
           <HlsVideoPlayer url={video.playback_url} />
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-3">
           <Badge tone="success" size="xs" icon={CheckCircle2}>
             Ready to watch
           </Badge>
@@ -83,13 +83,13 @@ export function VideoPanel({ item, readOnly }: { item: Item; readOnly: boolean }
   if (status === "PROCESSING") {
     return (
       <div className="flex items-center gap-4 rounded-xl border border-sky-200 bg-sky-50/70 p-5 dark:border-sky-500/25 dark:bg-sky-500/[0.07]">
-        <span className="relative grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-white text-sky-600 shadow-sm dark:bg-ink-raised dark:text-sky-300">
+        <span className="relative grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-card text-sky-600 shadow-sm dark:text-sky-300">
           <Film className="h-5 w-5" />
           <span className="absolute -right-1 -top-1 h-3 w-3 animate-ping rounded-full bg-sky-400/70" />
         </span>
         <div className="min-w-0 text-sm">
-          <p className="font-semibold text-slate-900 dark:text-white">Processing your video</p>
-          <p className="mt-0.5 text-slate-600 dark:text-slate-300">
+          <p className="font-semibold text-ink">Processing your video</p>
+          <p className="mt-0.5 text-ink-2">
             This usually takes a few minutes. The page updates on its own when it&apos;s ready.
           </p>
         </div>
@@ -114,7 +114,7 @@ export function VideoPanel({ item, readOnly }: { item: Item; readOnly: boolean }
   return (
     <div className="flex flex-col gap-3">
       {video.bunny_video_guid && (
-        <p className="flex items-start gap-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
+        <p className="flex items-start gap-2 text-xs leading-5 text-ink-3">
           <Clock3 className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
           Waiting for a video. If you&apos;ve just uploaded one it will show as processing shortly.
         </p>

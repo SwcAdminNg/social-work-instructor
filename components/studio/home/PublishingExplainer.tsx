@@ -28,7 +28,7 @@ export function PublishingExplainer({ governanceEnabled, className }: { governan
         return (
           <li
             key={s.title}
-            className="relative rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-ink-line dark:bg-white/[0.02]"
+            className="rounded-[18px] bg-card p-4 shadow-[inset_0_0_0_1px_var(--sw-line)]"
           >
             <div className="flex items-center gap-3">
               <span
@@ -41,10 +41,10 @@ export function PublishingExplainer({ governanceEnabled, className }: { governan
               >
                 <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
               </span>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Step {i + 1}</span>
+              <span className="text-[0.8rem] font-medium text-ink-3">Step {i + 1}</span>
             </div>
-            <p className="mt-3 font-display text-sm font-bold text-slate-900 dark:text-white">{s.title}</p>
-            <p className="mt-1 text-[13px] leading-5 text-slate-500 dark:text-slate-400">{s.body}</p>
+            <p className="mt-3 font-display text-sm font-bold text-ink">{s.title}</p>
+            <p className="mt-1 text-[0.84rem] leading-5 text-ink-2">{s.body}</p>
           </li>
         );
       })}
@@ -55,16 +55,15 @@ export function PublishingExplainer({ governanceEnabled, className }: { governan
 /** First-run block: no courses yet. */
 export function FirstRun({ governanceEnabled, canCreate }: { governanceEnabled: boolean; canCreate: boolean }) {
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 dark:border-ink-line dark:bg-ink-surface">
-      <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-100/60 blur-3xl dark:bg-brand-400/10" />
-      <div className="relative flex flex-col gap-6">
+    <section className="lms-milk p-5 sm:p-8">
+      <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-300">Get started</p>
-            <h2 className="mt-1.5 font-display text-xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-2xl">
+            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-clay-ink">Get started</p>
+            <h2 className="mt-1.5 font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink sm:text-[1.8rem]">
               Create your first course
             </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">
               {governanceEnabled
                 ? "Share your practice with social workers across Nigeria. Here's how a course goes from idea to live — nothing is visible to learners until it has been reviewed and published."
                 : "Share your practice with social workers across Nigeria. Build at your own pace — nothing is visible to learners until you publish."}

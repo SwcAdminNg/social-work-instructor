@@ -56,8 +56,8 @@ export function AiDraftCard({
       className={cn(
         "rounded-xl border p-3 transition sm:p-4",
         draft.selected
-          ? "border-slate-200 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-ink-line dark:bg-ink-surface"
-          : "border-dashed border-slate-200 bg-slate-50/50 dark:border-ink-line dark:bg-white/[0.015]",
+          ? "border-line bg-card"
+          : "border-dashed border-line bg-slate-50/50 dark:bg-white/[0.015]",
       )}
     >
       <div className="flex items-start gap-2.5">
@@ -78,7 +78,7 @@ export function AiDraftCard({
               disabled={disabled}
               rows={Math.min(5, Math.max(1, Math.ceil(draft.text.length / 80)))}
               onChange={(e) => patch({ text: e.target.value })}
-              className={cn(BARE, "text-sm font-semibold leading-6 text-slate-900 dark:text-white")}
+              className={cn(BARE, "text-sm font-semibold leading-6 text-ink")}
             />
             <Button
               variant="ghost"
@@ -107,7 +107,7 @@ export function AiDraftCard({
                     "grid h-5 w-5 flex-shrink-0 cursor-pointer place-items-center border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60",
                     draft.multiple ? "rounded-md" : "rounded-full",
                     o.correct
-                      ? "border-brand-600 bg-brand-600 text-white dark:border-brand-400 dark:bg-brand-400 dark:text-[#06130d]"
+                      ? "border-deep bg-deep text-white dark:border-brand dark:bg-brand"
                       : "border-slate-300 bg-white text-transparent hover:border-brand-400 hover:text-brand-300 dark:border-white/20 dark:bg-transparent",
                   )}
                 >
@@ -123,7 +123,7 @@ export function AiDraftCard({
                   className={cn(
                     BARE,
                     "h-8 text-[13px]",
-                    o.correct ? "font-medium text-brand-800 dark:text-brand-200" : "text-slate-600 dark:text-slate-300",
+                    o.correct ? "font-medium text-brand-800 dark:text-brand-200" : "text-ink-2",
                   )}
                 />
                 <Button

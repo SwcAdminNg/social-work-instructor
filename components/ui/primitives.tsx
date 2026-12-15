@@ -1,11 +1,12 @@
 "use client";
 
 // Shared design-system primitives for the instructor workspace.
-// Brand: green (brand-600 light / brand-400 dark). Surfaces: white / ink-surface.
+// Same language as the learning dashboard: paper page, white and milk surfaces,
+// forest pill buttons, ink text. Tokens live in app/globals.css and app/lms.css.
 
 import Link from "next/link";
 import { forwardRef, useId } from "react";
-import { Loader2, type LucideIcon } from "lucide-react";
+import { ChevronRight, Loader2, type LucideIcon } from "lucide-react";
 import type { Tone } from "@/lib/studio/labels";
 import { initials } from "@/lib/studio/labels";
 
@@ -20,21 +21,21 @@ type Size = "xs" | "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-[0_8px_20px_-12px_rgba(45,106,79,0.9)] hover:bg-brand-700 dark:bg-brand-400 dark:text-[#06130d] dark:hover:bg-brand-300",
+    "bg-deep text-white hover:bg-brand dark:bg-brand dark:hover:bg-[#367d5d]",
   secondary:
-    "bg-brand-50 text-brand-700 hover:bg-brand-100 dark:bg-brand-400/12 dark:text-brand-300 dark:hover:bg-brand-400/20",
+    "bg-[color-mix(in_srgb,var(--sw-green)_11%,transparent)] text-accent hover:bg-[color-mix(in_srgb,var(--sw-green)_18%,transparent)] dark:bg-brand-400/12 dark:hover:bg-brand-400/20",
   outline:
-    "border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 dark:border-ink-line dark:bg-ink-surface dark:text-slate-200 dark:hover:bg-white/5",
-  ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/8 dark:hover:text-white",
-  danger: "bg-rose-600 text-white shadow-[0_8px_20px_-12px_rgba(225,29,72,0.9)] hover:bg-rose-700",
+    "text-ink shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--sw-ink)_18%,transparent)] hover:shadow-[inset_0_0_0_1.5px_var(--sw-ink)]",
+  ghost: "text-ink-2 hover:bg-[color-mix(in_srgb,var(--sw-ink)_7%,transparent)] hover:text-ink",
+  danger: "bg-rose-600 text-white hover:bg-rose-700",
   "soft-danger": "text-rose-600 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-500/10",
 };
 
 const SIZES: Record<Size, string> = {
-  xs: "h-7 gap-1 rounded-md px-2 text-xs",
-  sm: "h-8 gap-1.5 rounded-lg px-3 text-[13px]",
-  md: "h-10 gap-2 rounded-lg px-4 text-sm",
-  lg: "h-12 gap-2 rounded-xl px-5 text-[15px]",
+  xs: "h-7 gap-1 px-2.5 text-xs",
+  sm: "h-9 gap-1.5 px-3.5 text-[13px]",
+  md: "h-11 gap-2 px-5 text-sm",
+  lg: "h-12 gap-2 px-6 text-[15px]",
 };
 
 const ICON_SIZES: Record<Size, string> = { xs: "h-3.5 w-3.5", sm: "h-4 w-4", md: "h-4 w-4", lg: "h-5 w-5" };
@@ -51,7 +52,7 @@ type ButtonBaseProps = {
 
 function buttonClass({ variant = "primary", size = "md", iconOnly }: ButtonBaseProps, className?: string) {
   return cn(
-    "inline-flex flex-shrink-0 cursor-pointer items-center justify-center whitespace-nowrap font-semibold no-underline transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 dark:focus-visible:ring-offset-ink-page",
+    "inline-flex flex-shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full font-semibold no-underline transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],
     iconOnly && "aspect-square px-0",
@@ -101,7 +102,7 @@ export function ButtonLink({
 /* ───────────────────────── Badge ───────────────────────── */
 
 const TONES: Record<Tone, string> = {
-  neutral: "bg-slate-100 text-slate-600 ring-slate-200/70 dark:bg-white/8 dark:text-slate-300 dark:ring-white/10",
+  neutral: "bg-slate-100 text-ink-2 ring-slate-200/70 dark:bg-white/8 dark:ring-white/10",
   brand: "bg-brand-50 text-brand-700 ring-brand-200/70 dark:bg-brand-400/12 dark:text-brand-300 dark:ring-brand-400/20",
   info: "bg-sky-50 text-sky-700 ring-sky-200/70 dark:bg-sky-500/12 dark:text-sky-300 dark:ring-sky-400/20",
   success: "bg-emerald-50 text-emerald-700 ring-emerald-200/70 dark:bg-emerald-500/12 dark:text-emerald-300 dark:ring-emerald-400/20",
@@ -177,9 +178,9 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-18px_rgba(16,24,40,0.18)] dark:border-ink-line dark:bg-ink-surface dark:shadow-none",
+        "min-w-0 rounded-[24px] border border-line bg-card shadow-[0_1px_2px_rgba(14,31,23,0.04)]",
         padded && "p-5 sm:p-6",
-        interactive && "transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_18px_40px_-24px_rgba(45,106,79,0.45)] dark:hover:border-brand-500/40",
+        interactive && "transition-[transform,box-shadow,border-color] duration-500 ease-sw hover:-translate-y-[3px] hover:border-[color-mix(in_srgb,var(--sw-green)_40%,transparent)] hover:shadow-[0_30px_50px_-36px_rgba(14,31,23,0.55)] motion-reduce:transform-none",
         className,
       )}
       {...rest}
@@ -206,13 +207,13 @@ export function CardHeader({
     <div className={cn("mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between", className)}>
       <div className="flex min-w-0 items-start gap-3">
         {Icon && (
-          <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-400/12 dark:text-brand-300">
+          <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-[12px] bg-mint text-accent shadow-[inset_0_0_0_1px_var(--sw-line)] dark:bg-white/[0.06]">
             <Icon className="h-5 w-5" strokeWidth={1.9} />
           </span>
         )}
         <div className="min-w-0">
-          <h2 className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">{title}</h2>
-          {description && <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{description}</p>}
+          <h2 className="text-[1.1rem] font-bold leading-snug text-ink">{title}</h2>
+          {description && <p className="mt-1 text-sm leading-6 text-ink-2">{description}</p>}
         </div>
       </div>
       {actions && <div className="flex flex-shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -237,13 +238,13 @@ export function PageHeader({
     <div className={cn("flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between", className)}>
       <div className="min-w-0">
         {eyebrow && (
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-300">{eyebrow}</p>
+          <p className="mb-2 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-clay-ink">{eyebrow}</p>
         )}
-        <h1 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-[1.75rem]">
+        <h1 className="sw-display m-0 text-[clamp(1.9rem,4vw,2.75rem)] leading-[1.02] text-ink">
           {title}
         </h1>
         {description && (
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">{description}</p>
+          <p className="mt-2.5 max-w-2xl text-[0.98rem] leading-relaxed text-ink-2">{description}</p>
         )}
       </div>
       {actions && <div className="flex flex-shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -268,28 +269,35 @@ export function StatCard({
 }) {
   const body = (
     <>
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-[13px] font-medium text-slate-500 dark:text-slate-400">{label}</p>
-        {Icon && (
-          <span className={cn("grid h-9 w-9 place-items-center rounded-xl ring-1 ring-inset", TONES[tone])}>
-            <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
+      <span className="flex items-center justify-between gap-2">
+        {Icon ? (
+          <span
+            className={cn(
+              "grid h-9 w-9 place-items-center rounded-[11px] bg-card shadow-[inset_0_0_0_1px_var(--sw-line)] dark:bg-white/[0.06]",
+              tone === "brand" ? "text-accent" : CALLOUT_ICON_TONES[tone],
+            )}
+          >
+            <Icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
           </span>
+        ) : (
+          <span />
         )}
-      </div>
-      <p className="mt-2 font-display text-[1.75rem] font-extrabold leading-none tracking-tight text-slate-950 dark:text-white">
-        {value}
-      </p>
-      {hint && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{hint}</p>}
+        {href && <ChevronRight className="h-4 w-4 text-ink-3" aria-hidden="true" />}
+      </span>
+      <span>
+        <span className="lms-num block text-[1.9rem] text-ink sm:text-[2.2rem]">{value}</span>
+        <span className="mt-1 block text-[0.85rem] text-ink-2">{label}</span>
+        {hint && <span className="mt-0.5 block text-xs text-ink-3">{hint}</span>}
+      </span>
     </>
   );
+  const tile = "lms-milk flex h-full flex-col gap-4 p-4 text-inherit no-underline sm:p-5";
   return href ? (
-    <Link href={href} className="block no-underline">
-      <Card interactive className="h-full">
-        {body}
-      </Card>
+    <Link href={href} className={cn(tile, "lms-milk-hover")}>
+      {body}
     </Link>
   ) : (
-    <Card className="h-full">{body}</Card>
+    <div className={tile}>{body}</div>
   );
 }
 
@@ -330,7 +338,7 @@ export function Callout({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center", CALLOUT_TONES[tone], className)}>
+    <div className={cn("flex flex-col gap-3 rounded-[18px] border p-4 sm:flex-row sm:items-center", CALLOUT_TONES[tone], className)}>
       <div className="flex min-w-0 flex-1 gap-3">
         {Icon && <Icon className={cn("mt-0.5 h-5 w-5 flex-shrink-0", CALLOUT_ICON_TONES[tone])} strokeWidth={2} />}
         <div className="min-w-0 text-sm leading-6">
@@ -361,18 +369,18 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white/60 text-center dark:border-ink-line dark:bg-white/[0.02]",
-        compact ? "gap-2 px-6 py-8" : "gap-3 px-6 py-14",
+        "lms-milk flex flex-col items-center justify-center text-center",
+        compact ? "gap-2 px-6 py-9" : "gap-3 px-6 py-14 sm:py-16",
         className,
       )}
     >
       {Icon && (
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-600 ring-1 ring-brand-200/60 dark:from-brand-400/15 dark:to-brand-400/5 dark:text-brand-300 dark:ring-brand-400/20">
+        <span className="mb-1 grid h-14 w-14 place-items-center rounded-[18px] bg-card text-accent shadow-[inset_0_0_0_1px_var(--sw-line)] dark:bg-white/[0.06]">
           <Icon className="h-6 w-6" strokeWidth={1.8} />
         </span>
       )}
-      <p className="font-display text-[15px] font-bold text-slate-900 dark:text-white">{title}</p>
-      {description && <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">{description}</p>}
+      <p className="font-display text-[1.1rem] font-bold tracking-[-0.02em] text-ink">{title}</p>
+      {description && <p className="max-w-md text-[0.92rem] leading-relaxed text-ink-2">{description}</p>}
       {action && <div className="mt-2 flex flex-wrap justify-center gap-2">{action}</div>}
     </div>
   );
@@ -382,7 +390,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "animate-shimmer rounded-lg bg-[linear-gradient(90deg,rgba(148,163,184,0.12)_0%,rgba(148,163,184,0.24)_50%,rgba(148,163,184,0.12)_100%)] bg-[length:800px_100%]",
+        "animate-shimmer rounded-lg bg-[linear-gradient(90deg,color-mix(in_srgb,var(--sw-ink)_6%,transparent)_0%,color-mix(in_srgb,var(--sw-ink)_12%,transparent)_50%,color-mix(in_srgb,var(--sw-ink)_6%,transparent)_100%)] bg-[length:800px_100%]",
         className,
       )}
     />
@@ -396,7 +404,7 @@ export function Spinner({ className }: { className?: string }) {
 export function ProgressBar({ value, tone = "brand", className }: { value: number; tone?: Tone; className?: string }) {
   const bar: Record<Tone, string> = {
     neutral: "bg-slate-400",
-    brand: "bg-gradient-to-r from-brand-500 to-brand-400",
+    brand: "bg-brand dark:bg-leaf",
     info: "bg-sky-500",
     success: "bg-emerald-500",
     warning: "bg-amber-500",
@@ -417,12 +425,12 @@ export function Avatar({ name, src, size = "md", className }: { name?: string; s
   const s = { xs: "h-6 w-6 text-[10px]", sm: "h-8 w-8 text-xs", md: "h-10 w-10 text-sm", lg: "h-12 w-12 text-base" }[size];
   return src ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={name ?? ""} className={cn("flex-shrink-0 rounded-full object-cover ring-2 ring-white dark:ring-ink-surface", s, className)} />
+    <img src={src} alt={name ?? ""} className={cn("flex-shrink-0 rounded-full object-cover ring-2 ring-card", s, className)} />
   ) : (
     <span
       title={name}
       className={cn(
-        "grid flex-shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 font-bold text-white ring-2 ring-white dark:from-brand-400 dark:to-brand-600 dark:ring-ink-surface",
+        "grid flex-shrink-0 place-items-center rounded-full bg-brand font-bold text-white ring-2 ring-card",
         s,
         className,
       )}
@@ -433,7 +441,7 @@ export function Avatar({ name, src, size = "md", className }: { name?: string; s
 }
 
 export function Divider({ className }: { className?: string }) {
-  return <div className={cn("h-px w-full bg-slate-100 dark:bg-ink-line", className)} />;
+  return <div className={cn("h-px w-full bg-line", className)} />;
 }
 
 /* ───────────────────────── Tabs & segmented ───────────────────────── */
@@ -453,8 +461,8 @@ export function Tabs<K extends string>({
   className?: string;
 }) {
   return (
-    <div className={cn("-mx-1 overflow-x-auto px-1", className)}>
-      <div role="tablist" className="flex min-w-max gap-1 border-b border-slate-200 dark:border-ink-line">
+    <div className={cn("-mx-1 overflow-x-auto px-1 [scrollbar-width:none]", className)}>
+      <div role="tablist" className="flex min-w-max gap-1 border-b border-line">
         {tabs
           .filter((t) => !t.hidden)
           .map((t) => {
@@ -470,8 +478,8 @@ export function Tabs<K extends string>({
                 className={cn(
                   "relative inline-flex h-11 cursor-pointer items-center gap-2 px-3 text-sm font-semibold transition-colors",
                   active
-                    ? "text-brand-700 dark:text-brand-300"
-                    : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200",
+                    ? "text-ink"
+                    : "text-ink-3 hover:text-ink",
                 )}
               >
                 {Icon && <Icon className="h-4 w-4" strokeWidth={2} />}
@@ -489,7 +497,7 @@ export function Tabs<K extends string>({
                 <span
                   className={cn(
                     "absolute inset-x-2 -bottom-px h-0.5 rounded-full transition-all",
-                    active ? "bg-brand-600 dark:bg-brand-400" : "bg-transparent",
+                    active ? "bg-accent" : "bg-transparent",
                   )}
                 />
               </button>
@@ -515,7 +523,7 @@ export function Segmented<K extends string>({
   className?: string;
 }) {
   return (
-    <div className={cn("inline-flex rounded-xl bg-slate-100 p-1 dark:bg-white/5", className)}>
+    <div className={cn("lms-segmented lms-scroll-x", className)}>
       {options.map((o) => {
         const active = o.key === value;
         const Icon = o.icon;
@@ -523,16 +531,11 @@ export function Segmented<K extends string>({
           <button
             key={o.key}
             type="button"
+            aria-pressed={active}
             onClick={() => onChange(o.key)}
-            className={cn(
-              "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg font-semibold transition-all",
-              size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[13px]",
-              active
-                ? "bg-white text-slate-900 shadow-sm dark:bg-ink-raised dark:text-white"
-                : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200",
-            )}
+            className={cn("lms-segment justify-center", size === "sm" && "!h-8 !px-3 !text-[0.8rem]")}
           >
-            {Icon && <Icon className="h-3.5 w-3.5" />}
+            {Icon && <Icon className="h-4 w-4" strokeWidth={2} />}
             {o.label}
           </button>
         );
@@ -544,7 +547,7 @@ export function Segmented<K extends string>({
 /* ───────────────────────── Form controls ───────────────────────── */
 
 const CONTROL =
-  "w-full rounded-lg border border-slate-200 bg-white text-sm text-slate-900 shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 dark:border-ink-line dark:bg-ink-page/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-brand-400 dark:disabled:bg-white/[0.03]";
+  "w-full rounded-[14px] border border-line bg-card text-sm text-ink outline-none transition placeholder:text-ink-3 hover:border-[color-mix(in_srgb,var(--sw-ink)_24%,transparent)] focus:border-accent focus:ring-4 focus:ring-brand-400/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-ink-3 dark:bg-white/[0.04] dark:disabled:bg-white/[0.03]";
 
 export function Field({
   label,
@@ -597,17 +600,17 @@ export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTML
       return (
         <div className="relative">
           <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-slate-400">{leading}</span>
-          <input ref={ref} className={cn(CONTROL, "h-10 pl-9 pr-3", invalid && "border-rose-400", className)} {...rest} />
+          <input ref={ref} className={cn(CONTROL, "h-11 pl-9 pr-3", invalid && "border-rose-400", className)} {...rest} />
         </div>
       );
     }
-    return <input ref={ref} className={cn(CONTROL, "h-10 px-3", invalid && "border-rose-400", className)} {...rest} />;
+    return <input ref={ref} className={cn(CONTROL, "h-11 px-3.5", invalid && "border-rose-400", className)} {...rest} />;
   },
 );
 
 export const Textarea = forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean }>(
   function Textarea({ className, invalid, rows = 4, ...rest }, ref) {
-    return <textarea ref={ref} rows={rows} className={cn(CONTROL, "resize-y px-3 py-2.5 leading-6", invalid && "border-rose-400", className)} {...rest} />;
+    return <textarea ref={ref} rows={rows} className={cn(CONTROL, "resize-y px-3.5 py-2.5 leading-6", invalid && "border-rose-400", className)} {...rest} />;
   },
 );
 
@@ -639,7 +642,7 @@ export function Switch({
       onClick={() => onChange(!checked)}
       className={cn(
         "relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60 disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "bg-brand-600 dark:bg-brand-400" : "bg-slate-200 dark:bg-white/15",
+        checked ? "bg-[#34c759]" : "bg-[color-mix(in_srgb,var(--sw-ink)_16%,transparent)]",
       )}
     >
       <span
@@ -723,10 +726,10 @@ export function ChoiceCard({
       disabled={disabled}
       aria-pressed={selected}
       className={cn(
-        "group flex w-full cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-all disabled:cursor-not-allowed disabled:opacity-50",
+        "group flex w-full cursor-pointer items-start gap-3 rounded-[18px] border p-4 text-left transition-all disabled:cursor-not-allowed disabled:opacity-50",
         selected
           ? "border-brand-500 bg-brand-50/60 ring-4 ring-brand-400/15 dark:border-brand-400 dark:bg-brand-400/10"
-          : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60 dark:border-ink-line dark:bg-ink-surface dark:hover:border-white/20",
+          : "border-line bg-card hover:border-[color-mix(in_srgb,var(--sw-ink)_24%,transparent)] hover:bg-slate-50/60 dark:hover:bg-white/[0.04]",
         className,
       )}
     >
@@ -747,7 +750,7 @@ export function ChoiceCard({
 export function Meta({ label, children, className }: { label: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
     <div className={cn("min-w-0", className)}>
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{label}</p>
+      <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-ink-3">{label}</p>
       <div className="mt-1 truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{children}</div>
     </div>
   );

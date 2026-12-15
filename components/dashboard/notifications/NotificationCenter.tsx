@@ -1,48 +1,29 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import {
-  Bell,
-  CheckCheck,
-  Loader2,
-  RefreshCcw,
-  Wifi,
-  WifiOff,
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Bell, BellRing, Check, CheckCheck, Loader2, Maximize2 } from "lucide-react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { getWsBaseUrl } from "@/lib/wsUrl";
 import { qk } from "@/lib/studio/queryKeys";
+import type { NotificationItem, NotificationListResponse } from "./types";
+import {
+  formatNotificationDateTime,
+  formatNotificationTime,
+  notificationVisual,
+  type NotificationTone,
+  getSafeNotificationPath,
+  mergeNewest,
+  normalizeNotification,
+  unreadBadgeLabel,
+} from "./utils";
 
 // Governance and marking events change what studio screens show (stepper,
 // inbox counts, editor lock), so they refresh studio data as they arrive.
 const STUDIO_EVENT_PREFIXES = ["REVIEW_", "REVISION_", "MARKS_"];
-
-type NotificationItem = {
-  id: string;
-  created_at: string;
-  type: string;
-  title: string;
-  body?: string | null;
-  link?: string | null;
-  metadata_json?: Record<string, unknown> | null;
-  is_read: boolean;
-  read_at?: string | null;
-};
-
-type NotificationListResponse = {
-  data?: NotificationItem[];
-  message?: string;
-  meta?: {
-    page?: number;
-    page_size?: number;
-    total_items?: number;
-    total_pages?: number;
-    has_next?: boolean;
-  };
-};
 
 type AppSession = {
   accessToken?: string;
@@ -54,77 +35,40 @@ type DashboardOverviewCountEvent = CustomEvent<{
 }>;
 
 const PAGE_SIZE = 10;
+/** How many notifications the panel shows; the full page holds the rest. */
+const PANEL_LIMIT = 4;
+/** A list older than this is refreshed quietly when the panel opens. */
+const STALE_MS = 30_000;
+
+const TONES: Record<NotificationTone, string> = {
+  green: "bg-[color-mix(in_srgb,var(--sw-green)_12%,transparent)] text-accent",
+  gold: "bg-[color-mix(in_srgb,var(--sw-gold)_20%,transparent)] text-gold-ink",
+  clay: "bg-clay-wash text-clay-ink",
+  deep: "bg-deep text-white dark:bg-brand",
+  quiet: "bg-ink/[0.06] text-ink-2 dark:bg-white/[0.08]",
+  key: "lms-key-tile",
+};
+
 const RECONNECT_BASE_DELAY_MS = 2000;
 const RECONNECT_MAX_DELAY_MS = 30000;
 
-function unreadBadgeLabel(count: number) {
-  return count > 99 ? "99+" : String(count);
-}
-
-function formatNotificationTime(value: string) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-
-  const diffMs = Date.now() - date.getTime();
-  const minute = 60 * 1000;
-  const hour = 60 * minute;
-  const day = 24 * hour;
-
-  if (diffMs < minute) return "Just now";
-  if (diffMs < hour) return `${Math.floor(diffMs / minute)}m ago`;
-  if (diffMs < day) return `${Math.floor(diffMs / hour)}h ago`;
-  if (diffMs < 7 * day) return `${Math.floor(diffMs / day)}d ago`;
-
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-  }).format(date);
-}
-
-function normalizeNotification(input: unknown): NotificationItem | null {
-  const item = input as Partial<NotificationItem> | null;
-  if (!item?.id || !item.title || !item.created_at || !item.type) return null;
-
-  return {
-    id: item.id,
-    created_at: item.created_at,
-    type: item.type,
-    title: item.title,
-    body: item.body ?? null,
-    link: item.link ?? null,
-    metadata_json: item.metadata_json ?? null,
-    is_read: Boolean(item.is_read),
-    read_at: item.read_at ?? null,
-  };
-}
-
-function mergeNewest(
-  current: NotificationItem[],
-  incoming: NotificationItem[],
-) {
-  const byId = new Map<string, NotificationItem>();
-  for (const item of [...incoming, ...current]) {
-    byId.set(item.id, item);
-  }
-
-  return Array.from(byId.values()).sort(
-    (a, b) =>
-      new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-  );
-}
-
 export function NotificationCenter() {
   const router = useRouter();
+  const pathname = usePathname();
   const queryClient = useQueryClient();
   const { data: session } = useSession();
   const accessToken = (session as AppSession | null)?.accessToken;
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [page, setPage] = useState(1);
+  const [, setPage] = useState(1);
   const [hasNext, setHasNext] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [loadingMore, setLoadingMore] = useState(false);
+  // Whether page 1 has ever arrived, and when: the panel never opens with
+  // only the one live notification that happened to land first.
+  const [loaded, setLoaded] = useState(false);
+  const loadedAtRef = useRef(0);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const [markingAll, setMarkingAll] = useState(false);
   const [connection, setConnection] = useState<ConnectionState>("closed");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -152,12 +96,8 @@ export function NotificationCenter() {
     }
   }, []);
 
-  const loadNotifications = useCallback(async (nextPage = 1) => {
-    if (nextPage === 1) {
-      setLoading(true);
-    } else {
-      setLoadingMore(true);
-    }
+  const loadNotifications = useCallback(async (nextPage = 1, quiet = false) => {
+    if (nextPage === 1 && !quiet) setLoading(true);
 
     try {
       const res = await fetch(
@@ -182,7 +122,12 @@ export function NotificationCenter() {
       );
       setPage(nextPage);
       setHasNext(Boolean(json.meta?.has_next));
+      if (nextPage === 1) {
+        setLoaded(true);
+        loadedAtRef.current = Date.now();
+      }
     } catch (error) {
+      if (quiet) return;
       toast.error(
         error instanceof Error
           ? error.message
@@ -190,32 +135,72 @@ export function NotificationCenter() {
       );
     } finally {
       setLoading(false);
-      setLoadingMore(false);
     }
   }, []);
 
   const reconcile = useCallback(() => {
+    // The socket opens moments after the first-mount load; skip a repeat.
+    if (Date.now() - loadedAtRef.current < 5000) return;
     fetchUnreadCount();
-    if (openRef.current) {
-      loadNotifications(1);
-    }
+    // Keep page 1 current whether or not the panel is open.
+    loadNotifications(1, true);
   }, [fetchUnreadCount, loadNotifications]);
 
+  // Any press or focus outside the panel closes it, as does the window losing
+  // focus (a click into an embedded frame) or moving to another page.
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+    if (!open) return;
+    function outside(target: EventTarget | null) {
+      const node = target as Node | null;
+      if (!node || !rootRef.current || rootRef.current.contains(node)) return false;
+      // The sign-out confirmation and similar dialogs portal out of the panel.
+      return !(node instanceof Element && node.closest("[data-keep-popover]"));
+    }
+    function onPress(event: PointerEvent | TouchEvent) {
+      if (outside(event.target)) setOpen(false);
+    }
+    function onFocus(event: FocusEvent) {
+      if (outside(event.target)) setOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
         setOpen(false);
+        buttonRef.current?.focus();
       }
     }
+    function onBlur() {
+      setOpen(false);
+    }
+    document.addEventListener("pointerdown", onPress, true);
+    document.addEventListener("touchstart", onPress, true);
+    document.addEventListener("focusin", onFocus);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      document.removeEventListener("pointerdown", onPress, true);
+      document.removeEventListener("touchstart", onPress, true);
+      document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("blur", onBlur);
+    };
+  }, [open]);
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  // A new page closes the panel.
+  const [openedOn, setOpenedOn] = useState(pathname);
+  if (openedOn !== pathname) {
+    setOpenedOn(pathname);
+    if (open) setOpen(false);
+  }
 
+  // First mount: the count and the first page, so the bell is right at once
+  // and the panel opens with its list already there.
   useEffect(() => {
-    const timeout = setTimeout(fetchUnreadCount, 0);
+    const timeout = setTimeout(() => {
+      fetchUnreadCount();
+      loadNotifications(1, true);
+    }, 0);
     return () => clearTimeout(timeout);
-  }, [fetchUnreadCount]);
+  }, [fetchUnreadCount, loadNotifications]);
 
   useEffect(() => {
     function handleOverviewCounts(event: Event) {
@@ -233,11 +218,15 @@ export function NotificationCenter() {
       );
   }, []);
 
+  // Opening: load if nothing has arrived yet, otherwise refresh quietly when stale.
   useEffect(() => {
-    if (!open || items.length > 0) return;
-    const timeout = setTimeout(() => loadNotifications(1), 0);
+    if (!open) return;
+    const timeout = setTimeout(() => {
+      if (!loaded) loadNotifications(1);
+      else if (Date.now() - loadedAtRef.current > STALE_MS) loadNotifications(1, true);
+    }, 0);
     return () => clearTimeout(timeout);
-  }, [items.length, loadNotifications, open]);
+  }, [loaded, loadNotifications, open]);
 
   useEffect(() => {
     if (!accessToken) {
@@ -296,6 +285,9 @@ export function NotificationCenter() {
 
           setItems((current) => mergeNewest(current, [notification]));
           setUnreadCount((count) => count + 1);
+          window.dispatchEvent(
+            new CustomEvent("notifications:new", { detail: notification }),
+          );
           if (notification.type === "ROLE_CHANGED") {
             // Re-runs the dashboard layout, which re-reads /users/me (access).
             router.refresh();
@@ -303,9 +295,10 @@ export function NotificationCenter() {
           if (STUDIO_EVENT_PREFIXES.some((prefix) => notification.type.startsWith(prefix))) {
             queryClient.invalidateQueries({ queryKey: qk.all });
           }
+          const safePath = getSafeNotificationPath(notification.link);
           toast(notification.title, {
             description: notification.body || undefined,
-            action: notification.link
+            action: safePath
               ? {
                   label: "Open",
                   onClick: () => {
@@ -366,6 +359,11 @@ export function NotificationCenter() {
         setItems((current) =>
           current.map((item) => (item.id === updated.id ? updated : item)),
         );
+        window.dispatchEvent(
+          new CustomEvent("dashboard:overview-counts", {
+            detail: { unread_notifications_count: Math.max(0, previousUnread - 1) },
+          }),
+        );
         return updated;
       }
     } catch (error) {
@@ -388,8 +386,9 @@ export function NotificationCenter() {
   const markReadAndOpen = useCallback(async (notification: NotificationItem) => {
     const updated = await markRead(notification);
     setOpen(false);
-    if (updated.link) {
-      router.push(updated.link);
+    const safePath = getSafeNotificationPath(updated.link);
+    if (safePath) {
+      router.push(safePath);
     }
   }, [markRead, router]);
 
@@ -419,6 +418,11 @@ export function NotificationCenter() {
       if (!res.ok) {
         throw new Error(json.message || "Failed to mark notifications as read.");
       }
+      window.dispatchEvent(
+        new CustomEvent("dashboard:overview-counts", {
+          detail: { unread_notifications_count: 0 },
+        }),
+      );
     } catch (error) {
       setItems(previousItems);
       setUnreadCount(previousUnread);
@@ -432,137 +436,181 @@ export function NotificationCenter() {
     }
   }, [items, unreadCount]);
 
+  const visible = items.slice(0, PANEL_LIMIT);
+  const live = connection === "open";
+
   return (
     <div className="relative" ref={rootRef}>
       <button
+        ref={buttonRef}
+        type="button"
         onClick={() => setOpen((value) => !value)}
-        aria-label="Notifications"
+        aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ""}`}
         aria-expanded={open}
-        className="relative flex h-10 w-10 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-[#eef8f2] hover:text-[#2D6A4F] dark:text-slate-300 dark:hover:bg-[#52b788]/12 dark:hover:text-[#b7e4c7]"
+        aria-haspopup="dialog"
+        aria-controls="notification-panel"
+        className={`lms-icon-btn ${open ? "bg-[color-mix(in_srgb,var(--sw-green)_14%,transparent)] text-accent" : ""}`}
       >
-        <Bell className="h-5 w-5" strokeWidth={1.9} />
+        <Bell className="lms-duo h-5 w-5" strokeWidth={1.9} />
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#f43f5e] px-1 text-[10px] font-extrabold leading-none text-white ring-2 ring-white dark:ring-[#111525]">
+          <span className="lms-dot" aria-hidden="true">
             {unreadBadgeLabel(unreadCount)}
           </span>
         )}
       </button>
 
-      <div
-        hidden={!open}
-        className={`absolute right-0 z-50 mt-2 w-[23rem] max-w-[calc(100vw-2rem)] origin-top-right rounded-lg border border-[#e5e3ee] bg-white shadow-xl transition-all duration-150 dark:border-[#262a3d] dark:bg-[#111525] ${
-          open
-            ? "pointer-events-auto scale-100 opacity-100"
-            : "pointer-events-none scale-95 opacity-0"
-        }`}
-      >
-        <div className="flex items-center justify-between gap-3 border-b border-[#eceaf4] px-4 py-3 dark:border-[#262a3d]">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-950 dark:text-white">
-              Notifications
-            </p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-              {connection === "open" ? (
-                <Wifi className="h-3.5 w-3.5 text-[#2D6A4F] dark:text-[#74c69d]" />
-              ) : connection === "connecting" ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <WifiOff className="h-3.5 w-3.5" />
-              )}
-              {unreadCount} unread
-            </p>
-          </div>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => loadNotifications(1)}
-              disabled={loading}
-              className="grid h-8 w-8 place-items-center rounded-md text-slate-500 transition hover:bg-[#eef8f2] hover:text-[#2D6A4F] disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-400 dark:hover:bg-[#52b788]/12 dark:hover:text-[#b7e4c7]"
-              aria-label="Refresh notifications"
-              title="Refresh"
-            >
-              <RefreshCcw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-            </button>
-            <button
-              type="button"
-              onClick={markAllRead}
-              disabled={markingAll || unreadCount === 0}
-              className="grid h-8 w-8 place-items-center rounded-md text-slate-500 transition hover:bg-[#eef8f2] hover:text-[#2D6A4F] disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-400 dark:hover:bg-[#52b788]/12 dark:hover:text-[#b7e4c7]"
-              aria-label="Mark all as read"
-              title="Mark all as read"
-            >
-              {markingAll ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <CheckCheck className="h-4 w-4" />
-              )}
-            </button>
-          </div>
-        </div>
+      {open && (
+        <div
+          id="notification-panel"
+          role="dialog"
+          aria-label="Notifications"
+          className="lms-popover lms-gpop"
+          style={{ "--pop-w": "26rem" } as React.CSSProperties}
+        >
+          <div className="flex-none px-4 pb-3 pt-3.5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-2.5 pl-1">
+                <p className="m-0 text-[1.15rem] font-semibold tracking-[-0.01em] text-ink">Notifications</p>
+                <span
+                  title={
+                    live
+                      ? "Live: new notifications arrive instantly"
+                      : connection === "connecting"
+                        ? "Connecting"
+                        : "Offline: refreshes when you reopen"
+                  }
+                  className={`h-2 w-2 flex-none rounded-full ${
+                    live ? "lms-live-dot bg-leaf" : connection === "connecting" ? "bg-gold" : "bg-ink/25"
+                  }`}
+                >
+                  <span className="sr-only">{live ? "Live" : connection === "connecting" ? "Connecting" : "Offline"}</span>
+                </span>
+              </div>
+              <div className="flex flex-none items-center">
+                <Link
+                  href="/dashboard/notifications"
+                  onClick={() => setOpen(false)}
+                  aria-label="Open all notifications"
+                  title="Open all notifications"
+                  className="lms-gpop-x"
+                >
+                  <Maximize2 className="h-[17px] w-[17px]" strokeWidth={1.9} />
+                </Link>
+              </div>
+            </div>
 
-        <div className="max-h-96 overflow-y-auto p-2">
-          {loading && items.length === 0 ? (
-            <div className="flex items-center justify-center gap-2 px-4 py-10 text-sm font-semibold text-slate-500 dark:text-slate-400">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Loading notifications
-            </div>
-          ) : items.length === 0 ? (
-            <div className="px-4 py-10 text-center">
-              <p className="text-sm font-bold text-slate-900 dark:text-white">
-                Nothing new yet
+            <div className="mt-1 flex items-center justify-between gap-2 pl-1">
+              <p className="m-0 text-[0.8rem] text-ink-3">
+                {unreadCount > 0 ? `${unreadBadgeLabel(unreadCount)} unread` : "You’re all caught up"}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Instructor updates and account notifications will appear here.
-              </p>
+              <button
+                type="button"
+                onClick={markAllRead}
+                disabled={markingAll || unreadCount === 0}
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[0.8rem] font-semibold text-accent transition-colors hover:bg-[color-mix(in_srgb,var(--sw-green)_10%,transparent)] disabled:cursor-default disabled:text-ink-3 disabled:opacity-60 disabled:hover:bg-transparent"
+              >
+                {markingAll ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCheck className="h-3.5 w-3.5" />}
+                Mark all as read
+              </button>
             </div>
-          ) : (
-            <ul className="m-0 list-none p-0">
-              {items.map((notification) => (
-                <li key={notification.id}>
-                  <button
-                    type="button"
-                    onClick={() => markReadAndOpen(notification)}
-                    className="flex w-full cursor-pointer gap-3 rounded-md px-3 py-2.5 text-left transition-colors hover:bg-[#f7fcf9] dark:hover:bg-[#52b788]/12"
-                  >
-                    <span
-                      className={`mt-1 h-2 w-2 shrink-0 rounded-full ${
-                        notification.is_read
-                          ? "bg-slate-300 dark:bg-slate-700"
-                          : "bg-[#2D6A4F] dark:bg-[#74c69d]"
-                      }`}
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-bold text-slate-950 dark:text-gray-100">
-                        {notification.title}
-                      </span>
-                      {notification.body && (
-                        <span className="mt-0.5 line-clamp-2 block text-xs leading-5 text-gray-500 dark:text-gray-400">
-                          {notification.body}
-                        </span>
-                      )}
-                      <span className="mt-1 block text-[0.7rem] font-medium text-gray-400 dark:text-gray-600">
-                        {formatNotificationTime(notification.created_at)}
-                      </span>
+          </div>
+
+          <div className="lms-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-2">
+            {loading && !loaded ? (
+              <div aria-hidden="true" className="lms-gpop-group px-4 py-2">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="flex gap-3 py-3">
+                    <span className="lms-skel h-9 w-9 flex-none rounded-full" />
+                    <span className="flex-1 pt-1">
+                      <span className="lms-skel block h-3.5" style={{ width: `${78 - i * 12}%` }} />
+                      <span className="lms-skel mt-2 block h-3 w-[90%]" />
                     </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+                  </div>
+                ))}
+              </div>
+            ) : visible.length === 0 ? (
+              <div className="lms-gpop-group flex flex-col items-center px-6 py-10 text-center">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-[color-mix(in_srgb,var(--sw-green)_12%,transparent)] text-accent">
+                  <BellRing className="h-7 w-7" strokeWidth={1.7} />
+                </span>
+                <p className="m-0 mt-4 text-[0.98rem] font-semibold text-ink">
+                  No notifications yet
+                </p>
+                <p className="m-0 mt-1 max-w-[30ch] text-[0.82rem] leading-relaxed text-ink-3">
+                  Reviews, returned work, publishing updates and marking will appear here.
+                </p>
+              </div>
+            ) : (
+              <ul className="lms-gpop-group m-0 list-none p-0">
+                {visible.map((notification) => {
+                  const { icon: Icon, tone } = notificationVisual(notification.type);
+                  return (
+                    <li key={notification.id} className="group relative">
+                      <button
+                        type="button"
+                        onClick={() => markReadAndOpen(notification)}
+                        data-unread={notification.is_read ? undefined : ""}
+                        className="lms-notif"
+                      >
+                        <span className={`grid h-9 w-9 flex-none place-items-center rounded-full ${TONES[tone]}`}>
+                          <Icon className="h-[17px] w-[17px]" strokeWidth={tone === "key" ? 2.2 : 1.9} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-baseline gap-2">
+                            <span
+                              className={`min-w-0 flex-1 text-[0.875rem] leading-snug ${
+                                notification.is_read ? "font-medium text-ink-2" : "font-semibold text-ink"
+                              }`}
+                            >
+                              {notification.title}
+                            </span>
+                            <time
+                              dateTime={notification.created_at}
+                              title={formatNotificationDateTime(notification.created_at)}
+                              suppressHydrationWarning
+                              className={`flex-none text-[0.72rem] tabular-nums ${notification.is_read ? "text-ink-3" : "font-semibold text-accent"}`}
+                            >
+                              {formatNotificationTime(notification.created_at)}
+                            </time>
+                          </span>
+                          {notification.body && (
+                            <span className="mt-0.5 line-clamp-2 block pr-7 text-[0.8rem] leading-[1.45] text-ink-3">
+                              {notification.body}
+                            </span>
+                          )}
+                        </span>
+                        {!notification.is_read && <span className="sr-only">, unread</span>}
+                      </button>
+                      {!notification.is_read && (
+                        <button
+                          type="button"
+                          onClick={() => markRead(notification)}
+                          aria-label={`Mark “${notification.title}” as read`}
+                          title="Mark as read"
+                          className="absolute bottom-2.5 right-2.5 grid h-7 w-7 cursor-pointer place-items-center rounded-full bg-[var(--lms-gpop-bg)] text-accent opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
+                        >
+                          <Check className="h-3.5 w-3.5" strokeWidth={2.4} />
+                        </button>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
 
-          {hasNext && (
-            <button
-              type="button"
-              onClick={() => loadNotifications(page + 1)}
-              disabled={loadingMore}
-              className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-md border border-slate-200 text-xs font-bold text-slate-600 transition hover:border-[#2D6A4F]/50 hover:text-[#2D6A4F] disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:text-slate-300 dark:hover:border-[#74c69d] dark:hover:text-[#74c69d]"
+          <div className="flex-none px-2 pb-2">
+            <Link
+              href="/dashboard/notifications"
+              onClick={() => setOpen(false)}
+              className="lms-gpop-pill !rounded-[20px]"
             >
-              {loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              Load more
-            </button>
-          )}
+              {items.length > PANEL_LIMIT || hasNext ? "See all notifications" : "Open notifications"}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

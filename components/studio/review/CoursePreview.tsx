@@ -215,11 +215,11 @@ export function CoursePreview({ sections, course, fallbackTitle, loading, error,
       {(!!course?.what_you_will_learn?.length || !!course?.requirements?.length || !!course?.material_includes?.length || course?.prerequisite) && (
         <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           {!!course?.what_you_will_learn?.length && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-ink-line dark:bg-ink-surface">
-              <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">What you&apos;ll learn</h3>
+            <section className="rounded-2xl border border-line bg-card p-5">
+              <h3 className="font-display text-base font-bold text-ink">What you&apos;ll learn</h3>
               <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {course.what_you_will_learn.map((o, i) => (
-                  <li key={i} className="flex gap-2 text-sm leading-6 text-slate-700 dark:text-slate-200">
+                  <li key={i} className="flex gap-2 text-sm leading-6 text-ink-2">
                     <Check className="mt-1 h-4 w-4 flex-shrink-0 text-brand-600 dark:text-brand-300" strokeWidth={2.4} />
                     {o}
                   </li>
@@ -229,9 +229,9 @@ export function CoursePreview({ sections, course, fallbackTitle, loading, error,
           )}
           <div className="flex flex-col gap-4">
             {(!!course?.requirements?.length || course?.prerequisite) && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-ink-line dark:bg-ink-surface">
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">Requirements</h3>
-                {course?.prerequisite && <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{course.prerequisite}</p>}
+              <section className="rounded-2xl border border-line bg-card p-5">
+                <h3 className="font-display text-base font-bold text-ink">Requirements</h3>
+                {course?.prerequisite && <p className="mt-2 text-sm leading-6 text-ink-2">{course.prerequisite}</p>}
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-700 marker:text-slate-300 dark:text-slate-200">
                   {(course?.requirements ?? []).map((r, i) => (
                     <li key={i}>{r}</li>
@@ -240,9 +240,9 @@ export function CoursePreview({ sections, course, fallbackTitle, loading, error,
               </section>
             )}
             {!!course?.material_includes?.length && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-ink-line dark:bg-ink-surface">
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">This course includes</h3>
-                <ul className="mt-2 space-y-1.5 text-sm text-slate-700 dark:text-slate-200">
+              <section className="rounded-2xl border border-line bg-card p-5">
+                <h3 className="font-display text-base font-bold text-ink">This course includes</h3>
+                <ul className="mt-2 space-y-1.5 text-sm text-ink-2">
                   {course.material_includes.map((m, i) => (
                     <li key={i} className="flex gap-2">
                       <ListChecks className="mt-0.5 h-4 w-4 flex-shrink-0 text-slate-400" />
@@ -279,8 +279,8 @@ function CurriculumAccordion({
     <section>
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">Course content</h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <h3 className="font-display text-lg font-bold text-ink">Course content</h3>
+          <p className="text-sm text-ink-3">
             {modules.length} modules · {lessons} lessons{minutes > 0 ? ` · ${formatMinutes(minutes)} total` : ""}
           </p>
         </div>
@@ -294,14 +294,14 @@ function CurriculumAccordion({
       {modules.length === 0 ? (
         <EmptyState compact icon={Layers} title="No modules yet" description="Learners will see the modules and lessons here once you add them." />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-ink-line dark:bg-ink-surface">
+        <div className="overflow-hidden rounded-2xl border border-line bg-card">
           {modules.map((m, idx) => {
             const isOpen = !!open[m.id];
             const items = sortByOrder(m.items);
             const mins = items.reduce((n, i) => n + itemMinutes(i), 0);
             const guests = (m.guest_instructors ?? []).map((g) => g.name).filter(Boolean);
             return (
-              <div key={m.id} className={cn(idx > 0 && "border-t border-slate-200 dark:border-ink-line")}>
+              <div key={m.id} className={cn(idx > 0 && "border-t border-line")}>
                 <button
                   type="button"
                   onClick={() => setOpen((o) => ({ ...o, [m.id]: !o[m.id] }))}
@@ -310,7 +310,7 @@ function CurriculumAccordion({
                 >
                   <ChevronDown className={cn("h-4 w-4 flex-shrink-0 text-slate-400 transition-transform", isOpen && "rotate-180")} />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-slate-900 dark:text-white">
+                    <p className="font-semibold text-ink">
                       <span className="text-slate-400">Module {idx + 1} · </span>
                       {m.title || "Untitled module"}
                     </p>
@@ -320,13 +320,13 @@ function CurriculumAccordion({
                       </p>
                     )}
                   </div>
-                  <span className="flex-shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="flex-shrink-0 text-xs text-ink-3">
                     {items.length} {items.length === 1 ? "lesson" : "lessons"}
                     {mins > 0 && <span className="hidden sm:inline"> · {formatMinutes(mins)}</span>}
                   </span>
                 </button>
                 {isOpen && (
-                  <ul className="divide-y divide-slate-100 dark:divide-ink-line">
+                  <ul className="divide-y divide-line">
                     {items.length === 0 && <li className="px-5 py-4 text-sm text-slate-500">This module is empty.</li>}
                     {items.map((item) => (
                       <LessonRow key={item.id} item={item} revisionId={revisionId} />
@@ -376,8 +376,8 @@ function LessonRow({ item, revisionId }: { item: PreviewItem; revisionId?: strin
           <Icon className="h-4 w-4" strokeWidth={1.9} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{item.link?.label || item.title || "Untitled lesson"}</p>
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-sm font-medium text-ink">{item.link?.label || item.title || "Untitled lesson"}</p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-3">
             <span>{typeLabel}</span>
             {mins > 0 && type !== "LIVE_SESSION" && <span>· {formatMinutes(mins)}</span>}
             {sub && <span className="min-w-0 truncate">· {sub}</span>}
@@ -447,8 +447,8 @@ function lessonDetails(item: PreviewItem): React.ReactNode {
         <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">
           <PenLine className="h-3.5 w-3.5" /> Essay question
         </p>
-        <p className="mt-1 whitespace-pre-wrap font-medium text-slate-800 dark:text-slate-100">{a.essay.question || "—"}</p>
-        {a.essay.description && <p className="mt-1 whitespace-pre-wrap text-slate-600 dark:text-slate-300">{a.essay.description}</p>}
+        <p className="mt-1 whitespace-pre-wrap font-medium text-ink">{a.essay.question || "—"}</p>
+        {a.essay.description && <p className="mt-1 whitespace-pre-wrap text-ink-2">{a.essay.description}</p>}
         {typeof a.essay.pass_mark_percentage === "number" && <p className="mt-2 text-xs text-slate-500">Pass mark {a.essay.pass_mark_percentage}%</p>}
       </div>
     );
@@ -465,13 +465,13 @@ function lessonDetails(item: PreviewItem): React.ReactNode {
         <ol className="mt-2 space-y-3">
           {qs.map((q, i) => (
             <li key={q.id ?? i}>
-              <p className="flex gap-2 font-medium text-slate-800 dark:text-slate-100">
+              <p className="flex gap-2 font-medium text-ink">
                 <CircleHelp className="mt-0.5 h-4 w-4 flex-shrink-0 text-slate-400" />
                 {i + 1}. {q.text}
               </p>
               <ul className="mt-1.5 grid gap-1 pl-6 sm:grid-cols-2">
                 {(q.options ?? []).map((o, oi) => (
-                  <li key={o.id ?? oi} className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[13px] text-slate-700 dark:border-ink-line dark:bg-transparent dark:text-slate-200">
+                  <li key={o.id ?? oi} className="rounded-md border border-line bg-white px-2.5 py-1.5 text-[13px] text-slate-700 dark:bg-transparent dark:text-slate-200">
                     {o.text}
                   </li>
                 ))}
@@ -493,7 +493,7 @@ function lessonDetails(item: PreviewItem): React.ReactNode {
         </p>
         <ul className="mt-2 space-y-1">
           {groups.map((g, i) => (
-            <li key={g.id ?? i} className="flex justify-between gap-3 text-slate-700 dark:text-slate-200">
+            <li key={g.id ?? i} className="flex justify-between gap-3 text-ink-2">
               <span>{g.title}</span>
               <span className="text-xs text-slate-500">{g.question_count ?? g.questions_to_ask ?? g.questions?.length ?? 0} questions</span>
             </li>

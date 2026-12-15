@@ -75,7 +75,7 @@ export function InlineText({
             }
           }}
           className={cn(
-            "w-full min-w-0 rounded-lg border border-brand-300 bg-white px-2 py-1 pr-8 text-inherit outline-none ring-4 ring-brand-400/15 dark:border-brand-400/60 dark:bg-ink-page/60",
+            "w-full min-w-0 rounded-lg border border-brand-300 bg-card px-2 py-1 pr-8 text-inherit outline-none ring-4 ring-brand-400/15 dark:border-brand-400/60",
             inputClassName,
           )}
         />

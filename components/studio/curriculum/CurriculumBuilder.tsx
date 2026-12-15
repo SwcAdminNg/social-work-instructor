@@ -57,7 +57,7 @@ function AddModuleRow({ nextIndex, autoOpen }: { nextIndex: number; autoOpen?: b
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 px-4 py-4 text-sm font-semibold text-slate-500 transition hover:border-brand-300 hover:bg-brand-50/40 hover:text-brand-700 dark:border-ink-line dark:text-slate-400 dark:hover:border-brand-400/40 dark:hover:bg-brand-400/5 dark:hover:text-brand-300"
+        className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line px-4 py-4 text-sm font-semibold text-slate-500 transition hover:border-brand-300 hover:bg-brand-50/40 hover:text-brand-700 dark:text-slate-400 dark:hover:border-brand-400/40 dark:hover:bg-brand-400/5 dark:hover:text-brand-300"
       >
         <FolderPlus className="h-4 w-4 transition-transform group-hover:scale-110" /> Add module
       </button>
@@ -65,7 +65,7 @@ function AddModuleRow({ nextIndex, autoOpen }: { nextIndex: number; autoOpen?: b
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border-2 border-brand-300 bg-white p-3 sm:flex-row sm:items-center dark:border-brand-400/50 dark:bg-ink-surface">
+    <div className="flex flex-col gap-2 rounded-2xl border-2 border-brand-300 bg-card p-3 sm:flex-row sm:items-center dark:border-brand-400/50">
       <span className="hidden pl-1 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-600 sm:block dark:text-brand-300">
         Module {nextIndex + 1}
       </span>
@@ -87,7 +87,7 @@ function AddModuleRow({ nextIndex, autoOpen }: { nextIndex: number; autoOpen?: b
         }}
         placeholder="Module title, e.g. Foundations of safeguarding"
         aria-label="New module title"
-        className="h-10 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400 dark:text-white"
+        className="h-10 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-sm font-semibold text-ink outline-none placeholder:font-normal placeholder:text-slate-400"
       />
       <div className="flex items-center gap-2">
         {busy && <Spinner />}
@@ -117,10 +117,10 @@ function EmptyCurriculum({ readOnly }: { readOnly: boolean }) {
         <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_16px_32px_-16px_rgba(45,106,79,0.8)]">
           <LayoutList className="h-7 w-7" strokeWidth={1.8} />
         </span>
-        <h2 className="mt-5 font-display text-xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+        <h2 className="mt-5 font-display text-xl font-bold tracking-[-0.03em] text-ink">
           {readOnly ? "No modules yet" : "Start with your first module"}
         </h2>
-        <p className="mt-2 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
+        <p className="mt-2 max-w-md text-sm leading-6 text-ink-3">
           Modules are the chapters of your course. Learners work through them in order, one lesson at a time.
         </p>
         {!readOnly && (
@@ -140,12 +140,12 @@ function EmptyCurriculum({ readOnly }: { readOnly: boolean }) {
         )}
         <ol className="mt-9 grid w-full max-w-3xl gap-3 text-left sm:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s.title} className="rounded-xl border border-slate-200 bg-white/70 p-4 dark:border-ink-line dark:bg-white/[0.02]">
+            <li key={s.title} className="rounded-xl border border-line bg-white/70 p-4 dark:bg-white/[0.02]">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-50 text-xs font-bold text-brand-700 dark:bg-brand-400/12 dark:text-brand-300">
                 {i + 1}
               </span>
-              <p className="mt-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100">{s.title}</p>
-              <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{s.text}</p>
+              <p className="mt-2.5 text-sm font-semibold text-ink">{s.title}</p>
+              <p className="mt-0.5 text-xs leading-5 text-ink-3">{s.text}</p>
             </li>
           ))}
         </ol>
@@ -269,8 +269,8 @@ export function CurriculumBuilder({
         {sections.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">Curriculum</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <h2 className="font-display text-base font-bold tracking-tight text-ink">Curriculum</h2>
+              <p className="text-xs text-ink-3">
                 {readOnly ? (
                   <span className="inline-flex items-center gap-1">
                     <Lock className="h-3 w-3" /> View only
@@ -296,7 +296,7 @@ export function CurriculumBuilder({
         {sections.length === 0 ? (
           <EmptyCurriculum readOnly={readOnly} />
         ) : (
-          <DndContext sensors={sensors} collisionDetection={closestCenter} modifiers={[verticalOnly]} onDragEnd={onDragEnd}>
+          <DndContext id="course-modules" sensors={sensors} collisionDetection={closestCenter} modifiers={[verticalOnly]} onDragEnd={onDragEnd}>
             <SortableContext items={sections.map((s) => s.id)} strategy={verticalListSortingStrategy}>
               <div className={cn("flex flex-col gap-4", pendingOrder && "pointer-events-none")}>
                 {sections.map((s, i) => (
@@ -320,7 +320,7 @@ export function CurriculumBuilder({
         {!readOnly && sections.length > 0 && <AddModuleRow nextIndex={sections.length} />}
 
         {sections.length > 0 && totalItems === 0 && !readOnly && (
-          <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-center text-xs text-ink-3">
             Tip: start with a short {KIND_META.VIDEO.noun} that welcomes learners and explains what the course covers.
           </p>
         )}

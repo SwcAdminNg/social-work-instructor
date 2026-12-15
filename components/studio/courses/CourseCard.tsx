@@ -70,7 +70,7 @@ export function CourseCard({ course, view, governanceEnabled, knownRevision, onD
           type="button"
           aria-label={`Actions for ${course.title}`}
           className={cn(
-            "grid h-8 w-8 cursor-pointer place-items-center rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60",
+            "grid h-9 w-9 cursor-pointer place-items-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60",
             view === "grid"
               ? "bg-white/85 text-slate-700 shadow-sm backdrop-blur hover:bg-white dark:bg-ink-surface/85 dark:text-slate-200 dark:hover:bg-ink-surface"
               : "text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/8 dark:hover:text-white",
@@ -100,8 +100,8 @@ export function CourseCard({ course, view, governanceEnabled, knownRevision, onD
   );
 
   const facts = (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-      <span className={cn("font-semibold", course.is_free !== false ? "text-brand-700 dark:text-brand-300" : "text-slate-800 dark:text-slate-100")}>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-3">
+      <span className={cn("font-semibold", course.is_free !== false ? "text-brand-700 dark:text-brand-300" : "text-ink")}>
         {priceLabel(course)}
       </span>
       {duration && (
@@ -113,7 +113,7 @@ export function CourseCard({ course, view, governanceEnabled, knownRevision, onD
       {rating !== null && (
         <span className="inline-flex items-center gap-1">
           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" strokeWidth={2} />
-          <span className="font-semibold text-slate-700 dark:text-slate-200">{rating.toFixed(1)}</span>
+          <span className="font-semibold text-ink-2">{rating.toFixed(1)}</span>
           <span>({course.total_reviews})</span>
         </span>
       )}
@@ -124,7 +124,7 @@ export function CourseCard({ course, view, governanceEnabled, knownRevision, onD
     return (
       <div
         ref={ref}
-        className="group relative flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-3 pr-4 transition hover:border-brand-200 hover:shadow-[0_12px_32px_-24px_rgba(45,106,79,0.5)] dark:border-ink-line dark:bg-ink-surface dark:hover:border-brand-500/40"
+        className="lms-milk lms-milk-hover group relative flex items-center gap-4 p-2.5 pr-4"
       >
         <CourseCover
           title={course.title}
@@ -132,16 +132,16 @@ export function CourseCard({ course, view, governanceEnabled, knownRevision, onD
           thumbnailUrl={course.thumbnail_url}
           category={course.category}
           size="sm"
-          className="h-16 w-24 flex-shrink-0 rounded-xl sm:h-[72px] sm:w-32"
+          className="lms-art h-16 w-24 flex-shrink-0 sm:h-[72px] sm:w-32"
         />
         <div className="min-w-0 flex-1">
           <Link
             href={href}
-            className="line-clamp-1 font-display text-[15px] font-bold text-slate-900 no-underline after:absolute after:inset-0 after:rounded-2xl after:content-[''] hover:text-brand-700 dark:text-white dark:hover:text-brand-300"
+            className="line-clamp-1 font-display text-[15px] font-bold text-ink no-underline after:absolute after:inset-0 after:rounded-[24px] after:content-[''] hover:text-brand-700 dark:hover:text-brand-300"
           >
             {course.title || "Untitled course"}
           </Link>
-          {meta && <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{meta}</p>}
+          {meta && <p className="mt-0.5 truncate text-xs text-ink-3">{meta}</p>}
           <div className="mt-2 sm:hidden">{badges}</div>
         </div>
         <div className="hidden flex-shrink-0 sm:block">{badges}</div>
@@ -154,28 +154,28 @@ export function CourseCard({ course, view, governanceEnabled, knownRevision, onD
   return (
     <div
       ref={ref}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_18px_40px_-24px_rgba(45,106,79,0.45)] dark:border-ink-line dark:bg-ink-surface dark:hover:border-brand-500/40"
+      className="lms-milk lms-milk-hover group relative flex h-full flex-col p-2.5"
     >
       <CourseCover
         title={course.title}
         seed={course.id}
         thumbnailUrl={course.thumbnail_url}
         category={course.category}
-        className="aspect-[16/9] w-full"
+        className="lms-art aspect-[16/9] w-full"
       />
-      <div className="absolute right-3 top-3 z-10">{menu}</div>
-      <div className="flex flex-1 flex-col gap-3 p-4">
+      <div className="absolute right-4 top-4 z-10">{menu}</div>
+      <div className="flex flex-1 flex-col gap-3 px-2 pb-2 pt-3.5">
         <div className="min-w-0">
-          {meta && <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">{meta}</p>}
+          {meta && <p className="truncate text-xs font-medium text-ink-3">{meta}</p>}
           <Link
             href={href}
-            className="mt-1 line-clamp-2 font-display text-[15px] font-bold leading-snug text-slate-900 no-underline after:absolute after:inset-0 after:content-[''] group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300"
+            className="mt-1 line-clamp-2 font-display text-[1.05rem] font-bold leading-snug tracking-[-0.015em] text-ink no-underline after:absolute after:inset-0 after:rounded-[24px] after:content-['']"
           >
             {course.title || "Untitled course"}
           </Link>
         </div>
         {badges}
-        <div className="mt-auto border-t border-slate-100 pt-3 dark:border-ink-line">{facts}</div>
+        <div className="mt-auto border-t border-[var(--lms-milk-line)] pt-3">{facts}</div>
       </div>
     </div>
   );
@@ -184,7 +184,7 @@ export function CourseCard({ course, view, governanceEnabled, knownRevision, onD
 export function CourseCardSkeleton({ view }: { view: CourseView }) {
   if (view === "list") {
     return (
-      <div className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-3 dark:border-ink-line dark:bg-ink-surface">
+      <div className="lms-milk flex items-center gap-4 p-2.5">
         <Skeleton className="h-16 w-24 rounded-xl sm:h-[72px] sm:w-32" />
         <div className="flex-1 space-y-2">
           <Skeleton className="h-4 w-2/3" />
@@ -195,9 +195,9 @@ export function CourseCardSkeleton({ view }: { view: CourseView }) {
     );
   }
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-ink-line dark:bg-ink-surface">
-      <Skeleton className="aspect-[16/9] w-full rounded-none" />
-      <div className="space-y-3 p-4">
+    <div className="lms-milk p-2.5">
+      <Skeleton className="aspect-[16/9] w-full rounded-[16px]" />
+      <div className="space-y-3 px-2 pb-2 pt-3.5">
         <Skeleton className="h-3 w-1/3" />
         <Skeleton className="h-4 w-4/5" />
         <div className="flex gap-1.5">

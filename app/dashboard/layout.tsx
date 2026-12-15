@@ -1,6 +1,8 @@
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import type { DashboardUserProfile } from "@/components/dashboard/instructor/types";
 import { fetchApi } from "@/lib/fetchApi";
+import { preloadSiteFonts, siteFonts } from "@/lib/fonts";
+import "../lms.css";
 
 async function getDashboardUser(): Promise<DashboardUserProfile | null> {
   try {
@@ -19,10 +21,12 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  preloadSiteFonts();
   const user = await getDashboardUser();
 
   return (
     <DashboardShell
+      fontClassName={siteFonts}
       userHasProfilePicture={
         user ? Boolean(user.profile_picture_url) : undefined
       }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { closestCenter, DndContext, type DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -90,6 +90,7 @@ export function StringListEditor({
   emptyText?: string;
   id?: string;
 }) {
+  const dndId = useId();
   const sensors = useSortSensors();
   const [draft, setDraft] = useState("");
   const ids = value.map((_, i) => `row-${i}`);
@@ -107,9 +108,9 @@ export function StringListEditor({
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-1.5 dark:border-ink-line dark:bg-ink-page/40">
+    <div className="rounded-xl border border-line bg-card p-1.5">
       {value.length > 0 ? (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} modifiers={[verticalOnly]} onDragEnd={onDragEnd}>
+        <DndContext id={dndId} sensors={sensors} collisionDetection={closestCenter} modifiers={[verticalOnly]} onDragEnd={onDragEnd}>
           <SortableContext items={ids} strategy={verticalListSortingStrategy}>
             <ul className="flex flex-col">
               {value.map((v, i) => (
@@ -131,7 +132,7 @@ export function StringListEditor({
         disabled && <p className="px-2.5 py-2 text-sm text-slate-400">{emptyText}</p>
       )}
       {!disabled && (
-        <div className={cn("flex items-center gap-2 px-1", value.length > 0 && "mt-1 border-t border-slate-100 pt-1.5 dark:border-ink-line")}>
+        <div className={cn("flex items-center gap-2 px-1", value.length > 0 && "mt-1 border-t border-line pt-1.5")}>
           <input
             id={id}
             value={draft}
@@ -146,7 +147,7 @@ export function StringListEditor({
             placeholder={placeholder}
             className="h-9 min-w-0 flex-1 bg-transparent px-1.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 dark:text-slate-100"
           />
-          <kbd className="hidden items-center gap-1 rounded-md border border-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline-flex dark:border-ink-line">
+          <kbd className="hidden items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline-flex">
             <CornerDownLeft className="h-3 w-3" /> Enter
           </kbd>
         </div>

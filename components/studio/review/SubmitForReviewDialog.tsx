@@ -148,12 +148,12 @@ export function SubmitForReviewDialog({ open, onOpenChange }: { open: boolean; o
             <Sparkles aria-hidden className="absolute -right-3 -top-2 h-5 w-5 text-amber-400" />
             <Sparkles aria-hidden className="absolute -bottom-1 -left-4 h-4 w-4 text-brand-400" />
           </div>
-          <p className="mt-5 font-display text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Nice work — it&apos;s with the reviewers</p>
-          <p className="mt-2 max-w-md text-sm leading-6 text-slate-600 dark:text-slate-300">
+          <p className="mt-5 font-display text-xl font-bold tracking-[-0.03em] text-ink">Nice work — it&apos;s with the reviewers</p>
+          <p className="mt-2 max-w-md text-sm leading-6 text-ink-2">
             Submitted for review.{" "}
             {result.proposed_version_label ? (
               <>
-                Version <span className="font-semibold text-slate-900 dark:text-white">{result.proposed_version_label}</span> will be published once approved.
+                Version <span className="font-semibold text-ink">{result.proposed_version_label}</span> will be published once approved.
               </>
             ) : (
               "It will be published once approved."
@@ -164,7 +164,7 @@ export function SubmitForReviewDialog({ open, onOpenChange }: { open: boolean; o
             <VersionBadge label={result.proposed_version_label} />
           </div>
         </div>
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 dark:border-ink-line dark:bg-white/[0.02]">
+        <div className="mt-6 rounded-2xl border border-line bg-slate-50/60 p-4 sm:p-5 dark:bg-white/[0.02]">
           <p className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-400">Review path</p>
           <StageStepper stages={result.stages} round={round} currentStage={result.current_stage} planned={result.required_stages} />
         </div>
@@ -232,7 +232,7 @@ export function SubmitForReviewDialog({ open, onOpenChange }: { open: boolean; o
 
           {/* Health */}
           <section>
-            <h3 className="mb-2 text-sm font-bold text-slate-900 dark:text-white">Readiness check</h3>
+            <h3 className="mb-2 text-sm font-bold text-ink">Readiness check</h3>
             {health.length === 0 ? (
               <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-3.5 py-3 text-sm font-medium text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">
                 <CheckCircle2 className="h-4 w-4" /> Looks good — nothing a reviewer would bounce.
@@ -243,7 +243,7 @@ export function SubmitForReviewDialog({ open, onOpenChange }: { open: boolean; o
                 <IssueList tone="warning" title={`${warnings.length} ${warnings.length === 1 ? "thing" : "things"} worth a look`} items={warnings.map((e) => e.message)} />
                 {errors.length > 0 && (
                   <Checkbox
-                    className="mt-1 rounded-xl border border-slate-200 p-3 dark:border-ink-line"
+                    className="mt-1 rounded-xl border border-line p-3"
                     checked={acknowledged}
                     onChange={setAcknowledged}
                     label="Submit anyway"
@@ -256,7 +256,7 @@ export function SubmitForReviewDialog({ open, onOpenChange }: { open: boolean; o
 
           {/* What changed */}
           <section>
-            <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+            <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-ink">
               <GitCompareArrows className="h-4 w-4 text-slate-400" /> What changed
             </h3>
             {loadingReadiness ? (
@@ -270,7 +270,7 @@ export function SubmitForReviewDialog({ open, onOpenChange }: { open: boolean; o
                 This draft matches the live course. Make an edit first, then submit it for review.
               </Callout>
             ) : (
-              <div className="rounded-xl border border-slate-200 p-4 dark:border-ink-line">
+              <div className="rounded-xl border border-line p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   {isNew ? (
                     <Badge tone="brand">New course · everything is new</Badge>
@@ -336,15 +336,15 @@ export function SubmitForReviewDialog({ open, onOpenChange }: { open: boolean; o
           </Field>
 
           <section>
-            <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">Does it touch any of these?</p>
-            <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">Flagged changes always get the full review, including the Head of Learning.</p>
+            <p className="text-[13px] font-semibold text-ink-2">Does it touch any of these?</p>
+            <p className="mb-2 text-xs text-ink-3">Flagged changes always get the full review, including the Head of Learning.</p>
             <div className="grid gap-2 sm:grid-cols-2">
               {(Object.keys(RISK_FLAGS) as RiskFlag[]).map((f) => (
                 <Checkbox
                   key={f}
                   className={cn(
                     "rounded-xl border p-3 transition-colors",
-                    flags.includes(f) ? "border-rose-300 bg-rose-50/60 dark:border-rose-500/40 dark:bg-rose-500/[0.06]" : "border-slate-200 dark:border-ink-line",
+                    flags.includes(f) ? "border-rose-300 bg-rose-50/60 dark:border-rose-500/40 dark:bg-rose-500/[0.06]" : "border-line",
                   )}
                   checked={flags.includes(f)}
                   onChange={(v) => setFlags((cur) => (v ? [...cur, f] : cur.filter((x) => x !== f)))}
@@ -357,8 +357,8 @@ export function SubmitForReviewDialog({ open, onOpenChange }: { open: boolean; o
 
           {computed !== "HIGH" && !flags.length && (
             <section>
-              <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">Treat as higher risk?</p>
-              <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">You can ask for a fuller review than the system suggests, never a lighter one.</p>
+              <p className="text-[13px] font-semibold text-ink-2">Treat as higher risk?</p>
+              <p className="mb-2 text-xs text-ink-3">You can ask for a fuller review than the system suggests, never a lighter one.</p>
               <Segmented<Risk | "NONE">
                 size="sm"
                 value={declared}
@@ -376,7 +376,7 @@ export function SubmitForReviewDialog({ open, onOpenChange }: { open: boolean; o
               "rounded-xl border p-4 transition-colors",
               effective === "HIGH"
                 ? "border-rose-200 bg-rose-50/50 dark:border-rose-500/25 dark:bg-rose-500/[0.05]"
-                : "border-slate-200 bg-slate-50/50 dark:border-ink-line dark:bg-white/[0.02]",
+                : "border-line bg-slate-50/50 dark:bg-white/[0.02]",
             )}
             aria-live="polite"
           >
@@ -414,7 +414,7 @@ function IssueList({ tone, title, items }: { tone: "danger" | "warning"; title: 
       )}
     >
       <p className={cn("text-sm font-semibold", tone === "danger" ? "text-rose-800 dark:text-rose-200" : "text-amber-900 dark:text-amber-200")}>{title}</p>
-      <ul className="mt-1.5 space-y-1 text-sm text-slate-700 dark:text-slate-300">
+      <ul className="mt-1.5 space-y-1 text-sm text-ink-2">
         {shown.map((m, i) => (
           <li key={i} className="flex gap-2">
             <span className={cn("mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full", tone === "danger" ? "bg-rose-500" : "bg-amber-500")} />
@@ -437,7 +437,7 @@ function RoutingSummary({ risk, route, isNew, className }: { risk?: Risk; route:
     <div className={className}>
       <div className="flex flex-wrap items-center gap-2">
         <RiskBadge risk={risk} />
-        <span className="text-sm text-slate-600 dark:text-slate-300">
+        <span className="text-sm text-ink-2">
           {isNew ? "Every new course gets the full review." : RISK[risk].description}
         </span>
       </div>

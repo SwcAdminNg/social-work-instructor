@@ -357,7 +357,7 @@ export function AiQuestionGenerator({
                         "inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition",
                         used
                           ? "cursor-default border-brand-200 bg-brand-50 text-brand-700 dark:border-brand-500/30 dark:bg-brand-400/10 dark:text-brand-300"
-                          : "border-slate-200 text-slate-600 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 dark:border-ink-line dark:text-slate-300 dark:hover:border-violet-400/40 dark:hover:bg-violet-500/10 dark:hover:text-violet-300",
+                          : "border-line text-slate-600 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 dark:text-slate-300 dark:hover:border-violet-400/40 dark:hover:bg-violet-500/10 dark:hover:text-violet-300",
                       )}
                     >
                       {used ? <CheckCircle2 className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
@@ -387,7 +387,7 @@ export function AiQuestionGenerator({
             <p
               className={cn(
                 "-mt-2 flex items-start gap-2 text-xs leading-5",
-                existing.length + count <= drawCount ? "text-amber-700 dark:text-amber-300" : "text-slate-500 dark:text-slate-400",
+                existing.length + count <= drawCount ? "text-amber-700 dark:text-amber-300" : "text-ink-3",
               )}
             >
               <Lightbulb className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
@@ -396,7 +396,7 @@ export function AiQuestionGenerator({
             </p>
           ) : null}
 
-          <div className="rounded-xl border border-slate-200 p-4 dark:border-ink-line">
+          <div className="rounded-xl border border-line p-4">
             <Switch
               checked={review}
               onChange={setReview}
@@ -452,7 +452,7 @@ export function AiQuestionGenerator({
             )}
           </div>
 
-          <p className="flex items-start gap-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
+          <p className="flex items-start gap-2 text-xs leading-5 text-ink-3">
             <Sparkles className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-violet-500" />
             AI drafts can be wrong. You stay in control: every question can be edited or deleted, and it still goes through
             course review before learners see it.
@@ -482,7 +482,7 @@ export function AiQuestionGenerator({
 function Stepper({ value, min, max, onChange, label }: { value: number; min: number; max: number; onChange: (n: number) => void; label: string }) {
   const clamp = (n: number) => Math.min(max, Math.max(min, Number.isFinite(n) ? Math.round(n) : min));
   return (
-    <div className="flex h-10 items-stretch overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-ink-line dark:bg-ink-page/60">
+    <div className="flex h-10 items-stretch overflow-hidden rounded-lg border border-line bg-card">
       <button
         type="button"
         aria-label={`Fewer: ${label}`}
@@ -499,7 +499,7 @@ function Stepper({ value, min, max, onChange, label }: { value: number; min: num
         max={max}
         value={value}
         onChange={(e) => onChange(clamp(Number(e.target.value)))}
-        className="w-full min-w-0 border-x border-slate-200 bg-transparent text-center text-sm font-semibold tabular-nums text-slate-900 outline-none [appearance:textfield] dark:border-ink-line dark:text-white [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+        className="w-full min-w-0 border-x border-line bg-transparent text-center text-sm font-semibold tabular-nums text-ink outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
       />
       <button
         type="button"
@@ -543,8 +543,8 @@ function DocumentPicker({
       {file ? (
         <div
           className={cn(
-            "flex items-center gap-3 rounded-xl border bg-white p-3 dark:bg-ink-surface",
-            error ? "border-rose-300 dark:border-rose-500/40" : "border-slate-200 dark:border-ink-line",
+            "flex items-center gap-3 rounded-xl border bg-card p-3",
+            error ? "border-rose-300 dark:border-rose-500/40" : "border-line",
           )}
         >
           <span
@@ -556,8 +556,8 @@ function DocumentPicker({
             {error ? <AlertTriangle className="h-5 w-5" /> : <FileText className="h-5 w-5" strokeWidth={1.9} />}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{file.name}</p>
-            <p className={cn("text-xs", error ? "text-rose-600 dark:text-rose-300" : "text-slate-500 dark:text-slate-400")}>
+            <p className="truncate text-sm font-semibold text-ink">{file.name}</p>
+            <p className={cn("text-xs", error ? "text-rose-600 dark:text-rose-300" : "text-ink-3")}>
               {error ?? formatBytes(file.size)}
             </p>
           </div>
@@ -590,8 +590,8 @@ function DocumentPicker({
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-violet-600 dark:bg-violet-500/12 dark:text-violet-300">
             <FileUp className="h-5 w-5" strokeWidth={1.9} />
           </span>
-          <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">Drop your notes, a policy or a past paper</span>
-          <span className="text-xs text-slate-500 dark:text-slate-400">or click to browse · PDF or Word (.docx) · up to 10 MB</span>
+          <span className="text-sm font-semibold text-ink">Drop your notes, a policy or a past paper</span>
+          <span className="text-xs text-ink-3">or click to browse · PDF or Word (.docx) · up to 10 MB</span>
         </button>
       )}
       <ul className="grid gap-1 text-xs leading-5 text-slate-500 sm:grid-cols-2 dark:text-slate-400">
@@ -656,14 +656,14 @@ function GeneratingState({ mode, provider, persist }: { mode: Mode; provider: Ai
         </span>
       </div>
       <div>
-        <p className="font-display text-base font-bold text-slate-900 dark:text-white">{text}</p>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="font-display text-base font-bold text-ink">{text}</p>
+        <p className="mt-1 text-sm text-ink-3">
           {providerLabel(provider)} · {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")} · usually under a minute
         </p>
       </div>
       <ProgressBar value={Math.min(95, (seconds / 60) * 100)} tone="violet" className="max-w-xs" />
       {seconds > 45 && (
-        <p className="max-w-sm text-xs leading-5 text-slate-500 dark:text-slate-400">
+        <p className="max-w-sm text-xs leading-5 text-ink-3">
           Taking a little longer than usual. You can keep waiting, or cancel and try fewer questions or another provider.
           {persist && " If you cancel, some questions may still be added."}
         </p>
@@ -676,8 +676,8 @@ function SourceInfo({ result }: { result: AiGenerateResult }) {
   return (
     <div className="flex flex-col gap-3">
       {result.extracted_text_preview && (
-        <details className="group rounded-xl border border-slate-200 bg-slate-50/70 dark:border-ink-line dark:bg-white/[0.02]">
-          <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
+        <details className="group rounded-xl border border-line bg-slate-50/70 dark:bg-white/[0.02]">
+          <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold text-ink-2">
             <FileText className="h-4 w-4 text-violet-500" />
             <span className="min-w-0 truncate">What the AI read{result.source_file_name ? ` from ${result.source_file_name}` : ""}</span>
             <span className="ml-auto flex-shrink-0 text-xs font-normal text-slate-400">
@@ -685,7 +685,7 @@ function SourceInfo({ result }: { result: AiGenerateResult }) {
               <span className="hidden group-open:inline">Hide</span>
             </span>
           </summary>
-          <p className="max-h-48 overflow-y-auto whitespace-pre-wrap border-t border-slate-200 px-4 py-3 text-xs leading-5 text-slate-600 dark:border-ink-line dark:text-slate-300">
+          <p className="max-h-48 overflow-y-auto whitespace-pre-wrap border-t border-line px-4 py-3 text-xs leading-5 text-slate-600 dark:text-slate-300">
             {result.extracted_text_preview}
             <span className="mt-2 block text-slate-400">If this looks garbled or isn&apos;t your document, start over with a different file.</span>
           </p>
@@ -743,9 +743,9 @@ function ReviewPhase({
       <SourceInfo result={result} />
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-ink-2">
           <span>
-            <span className="font-semibold text-slate-900 dark:text-white">{kept}</span> of {drafts.length} selected
+            <span className="font-semibold text-ink">{kept}</span> of {drafts.length} selected
           </span>
           {result.model && (
             <Badge size="xs" tone="violet" title={providerLabel(result.provider)}>
@@ -798,8 +798,8 @@ function AddedPhase({ result, created, where }: { result: AiGenerateResult; crea
   const questions = useMemo(() => byOrder(created), [created]);
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-        <span className="font-semibold text-slate-900 dark:text-white">
+      <p className="text-sm leading-6 text-ink-2">
+        <span className="font-semibold text-ink">
           {questions.length} question{questions.length === 1 ? "" : "s"}
         </span>{" "}
         {questions.length === 1 ? "is" : "are"} now at the end of the {where}. Edit them like any other question, or undo the whole batch.
@@ -807,8 +807,8 @@ function AddedPhase({ result, created, where }: { result: AiGenerateResult; crea
       <SourceInfo result={result} />
       <ol className="flex flex-col gap-2">
         {questions.map((q, i) => (
-          <li key={q.id} className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-ink-line dark:bg-ink-surface">
-            <p className="text-sm font-semibold leading-6 text-slate-900 dark:text-white">
+          <li key={q.id} className="rounded-xl border border-line bg-card p-3.5">
+            <p className="text-sm font-semibold leading-6 text-ink">
               <span className="mr-1.5 text-slate-400">{i + 1}.</span>
               {q.text}
             </p>
@@ -818,7 +818,7 @@ function AddedPhase({ result, created, where }: { result: AiGenerateResult; crea
                   key={o.id}
                   className={cn(
                     "flex items-start gap-2 text-[13px] leading-5",
-                    o.is_correct ? "font-medium text-brand-800 dark:text-brand-200" : "text-slate-600 dark:text-slate-300",
+                    o.is_correct ? "font-medium text-brand-800 dark:text-brand-200" : "text-ink-2",
                   )}
                 >
                   <CorrectMark correct={o.is_correct} multiple={!!q.allow_multiple_answers} />

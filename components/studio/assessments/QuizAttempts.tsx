@@ -223,8 +223,8 @@ function AttemptCard({ attempt }: { attempt: QuizAttemptReview }) {
         >
           <Avatar name={attempt.user_full_name} size="sm" />
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-semibold text-slate-900 dark:text-white">{attempt.user_full_name}</span>
-            <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+            <span className="block truncate font-semibold text-ink">{attempt.user_full_name}</span>
+            <span className="block truncate text-xs text-ink-3">
               {attempt.user_email} · Attempt {attempt.attempt_number}
               {when ? ` · ${formatDateTime(when)}` : ""}
             </span>
@@ -255,7 +255,7 @@ function AttemptCard({ attempt }: { attempt: QuizAttemptReview }) {
 
         {open && (
           <div className="flex flex-col gap-3 border-t border-slate-200/80 bg-slate-50/60 px-4 py-4 sm:px-5 dark:border-white/10 dark:bg-white/[0.02]">
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-ink-3">
               {correct} of {attempt.questions.length} questions fully correct
               {attempt.paraphrased && attempt.paraphrase_model ? ` · reworded with ${attempt.paraphrase_model}` : ""}
             </p>
@@ -286,9 +286,9 @@ function QuestionReview({ index, question }: { index: number; question: QuizAtte
         : { label: "Incorrect", tone: "danger" as const };
 
   return (
-    <div className="rounded-xl bg-white p-4 ring-1 ring-slate-200/80 dark:bg-ink-surface dark:ring-white/10">
+    <div className="rounded-xl bg-card p-4 ring-1 ring-slate-200/80 dark:ring-white/10">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <p className="text-xs font-semibold text-ink-3">
           Question {index + 1}
           {question.section_title ? ` · ${question.section_title}` : ""}
           {question.allow_multiple_answers ? " · choose all that apply" : ""}
@@ -297,9 +297,9 @@ function QuestionReview({ index, question }: { index: number; question: QuizAtte
           {verdict.label}
         </Badge>
       </div>
-      <p className="mt-1.5 text-[15px] font-semibold leading-6 text-slate-900 dark:text-white">{question.text}</p>
+      <p className="mt-1.5 text-[15px] font-semibold leading-6 text-ink">{question.text}</p>
       {reworded && (
-        <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs leading-5 text-ink-3">
           <span className="font-semibold">Original:</span> {question.original_text}
         </p>
       )}
@@ -326,14 +326,14 @@ function QuestionReview({ index, question }: { index: number; question: QuizAtte
               >
                 {option.is_correct ? <Check className="h-3 w-3" strokeWidth={3} /> : option.selected ? <X className="h-3 w-3" strokeWidth={3} /> : null}
               </span>
-              <span className="min-w-0 flex-1 text-sm text-slate-800 dark:text-slate-100">{option.text}</span>
+              <span className="min-w-0 flex-1 text-sm text-ink">{option.text}</span>
               <span className="flex flex-none gap-1.5 text-[11px] font-semibold">
-                {option.selected && <span className="text-slate-700 dark:text-slate-200">Chosen</span>}
+                {option.selected && <span className="text-ink-2">Chosen</span>}
                 {option.is_correct && <span className="text-emerald-700 dark:text-emerald-300">Correct</span>}
               </span>
             </div>
             {option.text !== option.original_text && (
-              <p className="mt-0.5 pl-[26px] text-xs text-slate-500 dark:text-slate-400">Original: {option.original_text}</p>
+              <p className="mt-0.5 pl-[26px] text-xs text-ink-3">Original: {option.original_text}</p>
             )}
           </li>
         ))}
