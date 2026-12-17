@@ -51,13 +51,13 @@ export default function Contact({ initialTopic }: { initialTopic?: string }) {
               </h2>
               <ul className="m-0 mt-6 grid list-none gap-4 p-0">
                 <li>
-                  <a href="mailto:support@socialworknigeria.org" className="group flex items-center gap-4 text-white no-underline">
+                  <a href="mailto:info@socialworknigeria.org" className="group flex items-center gap-4 text-white no-underline">
                     <span className={`${DETAIL_ICON} bg-swc-gold text-swc-forest`}>
                       <Mail className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
                       <span className="block text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white/70">Email</span>
-                      <span className="block [overflow-wrap:anywhere] group-hover:underline">support@socialworknigeria.org</span>
+                      <span className="block [overflow-wrap:anywhere] group-hover:underline">info@socialworknigeria.org</span>
                     </span>
                   </a>
                 </li>

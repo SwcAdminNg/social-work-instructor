@@ -65,10 +65,10 @@ export default function SiteFooter() {
               +234 803 447 1063
             </a>
             <a
-              href="mailto:support@socialworknigeria.org"
+              href="mailto:info@socialworknigeria.org"
               className="inline-flex min-h-9 items-center text-swc-ink-2 [overflow-wrap:anywhere] no-underline hover:text-swc-ink hover:underline"
             >
-              support@socialworknigeria.org
+              info@socialworknigeria.org
             </a>
           </address>
         </div>

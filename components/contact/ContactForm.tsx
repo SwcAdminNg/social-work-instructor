@@ -19,7 +19,7 @@ export type TopicValue = (typeof TOPICS)[number]["value"];
 /** Event other parts of the page dispatch to pre-select a topic. */
 export const TOPIC_EVENT = "swcl:contact-topic";
 
-const SUPPORT_EMAIL = "support@socialworknigeria.org";
+const SUPPORT_EMAIL = "info@socialworknigeria.org";
 const MESSAGE_MAX = 2000;
 const MESSAGE_MIN = 10;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

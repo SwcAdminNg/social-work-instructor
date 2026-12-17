@@ -9,7 +9,7 @@ export const site = {
     "The instructor platform of Social Work Consultancy Ltd: build, submit and teach practice-led social work courses for learners in Nigeria and beyond.",
   /** Set NEXT_PUBLIC_BASE_URL to the live origin in each environment. */
   url: (process.env.NEXT_PUBLIC_BASE_URL || "https://socialworknigeria.org").replace(/\/$/, ""),
-  email: "support@socialworknigeria.org",
+  email: "info@socialworknigeria.org",
   phone: "+234 803 447 1063",
   locale: "en_NG",
 };
